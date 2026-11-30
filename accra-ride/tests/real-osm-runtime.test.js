@@ -30,7 +30,8 @@ test("Lapaz runtime loads only the approved open Lapaz–Madina OSM corridor", a
   assert.equal(runtime.minimap.raceCircuit.closed,false);
   assert.deepEqual(runtime.minimap.raceCircuit.outboundEdgeIds,runtime.raceCircuit.steps.map(step=>step.edgeId));
   assert.deepEqual(runtime.minimap.raceCircuit.returnEdgeIds,runtime.returnHighwayRoute.steps.map(step=>step.edgeId));
-  assert.deepEqual(runtime.minimap.roads.map(road=>road.id),[...new Set(runtime.raceCircuit.steps.map(step=>step.edgeId))]);
+  assert.deepEqual(runtime.minimap.roads.map(road=>road.id).sort(),[...new Set([...runtime.raceCircuit.steps,...runtime.returnHighwayRoute.steps].map(step=>step.edgeId))].sort(),
+    "Lapaz live minimap must render the outbound and return road geometry");
   assert.ok(runtime.minimap.raceCircuit.edgeIds.every(id=>runtime.network.edges.some(edge=>edge.id===id)));
   assert.equal(runtime.playerRoute.startNodeId,route.startNodeId);
   assert.equal(runtime.sample(runtime.raceCircuit,0)?.edge?.selection?.role,"route");
