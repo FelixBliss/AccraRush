@@ -122,11 +122,9 @@ export async function loadRoadNetworkRuntime({
     const startNode = network.nodes.find(node => node.id === routeManifest.startNodeId);
     const endNode = network.nodes.find(node => node.id === routeManifest.endNodeId);
     if (!startNode || !endNode) throw new Error("The " + routeManifest.title + " minimap endpoints are missing from the selected route graph");
-    // Route 2 has two distinct carriageways which must both appear on its map.
-    // Keep the established single-spine minimap for Lapaz–Madina unchanged.
-    const displayedEdgeIds = areaId === "accra-central"
-      ? [...outboundEdgeIds, ...returnEdgeIds]
-      : outboundEdgeIds;
+    // Both selectable highway corridors must show the complete two-way journey
+    // on the live minimap, not merely retain the return edges in route metadata.
+    const displayedEdgeIds = [...outboundEdgeIds, ...returnEdgeIds];
     const corridorIds = new Set(displayedEdgeIds);
     minimap.roads = minimap.roads.filter(road => corridorIds.has(road.id));
     const points = minimap.roads.flatMap(road => road.centerline);
