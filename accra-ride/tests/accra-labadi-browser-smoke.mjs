@@ -27,6 +27,9 @@ try{
   page.on("pageerror",error=>pageErrors.push(error.message));
   await page.goto("http://127.0.0.1:4174/accrarush.html?debug=1",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>window.THREE&&window.THREE.WebGLRenderer,null,{timeout:30000});
+  await page.waitForFunction(()=>window.AccraRushMenuConfig?.area==="accra-central",null,{timeout:15000});
+  assert.equal(await page.evaluate(()=>window.AccraRushMenuConfig?.area),"accra-central",
+    "a fresh setup must default to the Accra–Labadi map");
   await page.locator("#menu-play").click();
   await page.waitForFunction(()=>document.querySelector('[data-area-map="accra-central"] svg path'),null,{timeout:60000,polling:250});
   const preview=await page.locator('[data-area-map="accra-central"]').evaluate(host=>({
@@ -53,7 +56,11 @@ try{
       start:runtime.raceCircuit?.startNodeId,end:runtime.raceCircuit?.destinationNodeId,
       returnStart:runtime.returnHighwayRoute?.startNodeId,returnEnd:runtime.returnHighwayRoute?.destinationNodeId,
       names:runtime.featuredRoadNames||[],returnNames:runtime.returnHighwayRoute?.namedRoads||[],outbound,returning,
+      outboundEdgeIds:runtime.raceCircuit?.steps?.map(step=>step.edgeId)||[],
+      returnEdgeIds:runtime.returnHighwayRoute?.steps?.map(step=>step.edgeId)||[],
       minimapRoads:runtime.minimap?.roads?.length||0,
+      minimapRoadIds:(runtime.minimap?.roads||[]).map(road=>road.id),
+      minimapRoadGeometryCount:(runtime.minimap?.roads||[]).filter(road=>Array.isArray(road.centerline)&&road.centerline.length>=2).length,
       minimapOutboundRoads:runtime.minimap?.raceCircuit?.outboundEdgeIds?.length||0,
       minimapReturnRoads:runtime.minimap?.raceCircuit?.returnEdgeIds?.length||0,
       minimapMissingDirectionalEdges:[...(runtime.minimap?.raceCircuit?.outboundEdgeIds||[]),...(runtime.minimap?.raceCircuit?.returnEdgeIds||[])].filter(id=>!(runtime.minimap?.roads||[]).some(road=>road.id===id)),
@@ -77,6 +84,11 @@ try{
     "Route 2 minimap must include both directional carriageways");
   assert.deepEqual(result.minimapMissingDirectionalEdges,[],
     "Every outbound and return corridor edge must be represented on the minimap");
+  const expectedMinimapEdges=[...new Set([...result.outboundEdgeIds,...result.returnEdgeIds])].sort();
+  assert.deepEqual([...result.minimapRoadIds].sort(),expectedMinimapEdges,
+    "actual live minimap road geometry must include every outbound and return edge");
+  assert.ok(result.minimapRoadGeometryCount>=expectedMinimapEdges.length,
+    "every Accra–Labadi minimap road must have drawable centerline geometry");
   assert.ok(result.featureCount>0);
   assert.deepEqual(pageErrors,[],"Route 2 browser smoke must not report uncaught page errors");
   await page.screenshot({path:resolve(evidenceDir,"accra-labadi-route2-gameplay.png"),fullPage:false});

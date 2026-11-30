@@ -3,9 +3,9 @@
   const validPaints={"taxi-yellow":"#e7b83d",white:"#e9edf0","midnight-blue":"#18364d",red:"#b93632",green:"#24784c"};
   const paintNames={"taxi-yellow":"Taxi Yellow",white:"White","midnight-blue":"Midnight Blue",red:"Red",green:"Green"};
   const screens=["home","areas","garage","settings"];
-  let selectedArea="lapaz",selectedRoute="osm-free-drive",selectedPaint="taxi-yellow";
-  // Migrate devices carrying the former Accra Central default to the newly approved Lapaz–Madina route.
-  // Version 2 preserves any deliberate area choice made after this corridor update.
+  let selectedArea="accra-central",selectedRoute="osm-free-drive",selectedPaint="taxi-yellow";
+  // Accra–Labadi is the default map for new setups. Preserve an existing v2
+  // area choice when the player has already saved their setup.
   try{const saved=JSON.parse(localStorage.getItem("accrarush.setup")||"{}");if(saved.version===2){if(["accra-central","lapaz"].includes(saved.area))selectedArea=saved.area;if(typeof saved.route==="string")selectedRoute=saved.route;if(Object.hasOwn(validPaints,saved.paint))selectedPaint=saved.paint}}catch{}
   const vehicleName="Toyota Corolla Taxi";
   const areaInfo={

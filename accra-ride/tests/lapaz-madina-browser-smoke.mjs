@@ -83,6 +83,9 @@ try {
       outboundEdges:runtime.raceCircuit?.steps?.map(step=>step.edgeId) || [],
       returnEdges:runtime.returnHighwayRoute?.steps?.map(step=>step.edgeId) || [],
       minimapEdges:runtime.minimap?.raceCircuit?.edgeIds || [],
+      minimapRoadIds:(runtime.minimap?.roads || []).map(road=>road.id),
+      minimapRoadGeometryCount:(runtime.minimap?.roads || []).filter(road=>Array.isArray(road.centerline)&&road.centerline.length>=2).length,
+      minimapMissingDirectionalEdges:[...(runtime.raceCircuit?.steps || []).map(step=>step.edgeId),...(runtime.returnHighwayRoute?.steps || []).map(step=>step.edgeId)].filter(id=>!(runtime.minimap?.roads || []).some(road=>road.id===id)),
       graphEdges:runtime.network?.edges?.map(edge=>edge.id) || [],
       routeGraphEdges:(runtime.network?.edges || []).filter(edge=>edge.selection?.role==="route").map(edge=>edge.id),
       connectorGraphEdges:(runtime.network?.edges || []).filter(edge=>edge.selection?.role==="connector").map(edge=>edge.id),
@@ -115,7 +118,10 @@ try {
   assert.equal(state.returnEnd,state.startNodeId,"opposing AI return route must end at Lapaz");
   assert.ok(state.outboundEdges.length>=20 && state.returnEdges.length>=20,"both legal directions must contain real OSM edges");
   const expectedMapEdges=[...new Set([...state.outboundEdges,...state.returnEdges])].sort();
-  assert.deepEqual([...state.minimapEdges].sort(),expectedMapEdges,"minimap must expose the exact outbound and return corridor graph");
+  assert.deepEqual([...state.minimapEdges].sort(),expectedMapEdges,"minimap route metadata must expose outbound and return edges");
+  assert.deepEqual([...state.minimapRoadIds].sort(),expectedMapEdges,"actual live minimap road geometry must include every outbound and return edge");
+  assert.deepEqual(state.minimapMissingDirectionalEdges,[],"no directional route edge may be missing from the live minimap");
+  assert.ok(state.minimapRoadGeometryCount>=expectedMapEdges.length,"every minimap road must contain drawable centerline geometry");
   assert.deepEqual([...state.routeGraphEdges].sort(),expectedMapEdges,"route edges must contain only the selected outbound and return corridor");
   assert.ok(state.connectorGraphEdges.length>=20,"Tetteh Quarshie ramps and crossing roads must be included as local render context");
   assert.deepEqual(state.connectorZoneIds,["tetteh-quarshie-interchange"],"all context roads must remain inside the named interchange zone");
