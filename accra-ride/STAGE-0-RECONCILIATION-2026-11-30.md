@@ -172,3 +172,50 @@ PR #53's current changed-file list does **not** include `lapaz-madina-route.json
 3. Do not merge #57 or #53 wholesale. Select one coherent road base only after a full source/data comparison against the accepted route baseline.
 4. Keep the road rendering acceptance criteria explicit: asphalt at correct elevation; terrain conforming without floating gaps; markings below vehicle geometry; continuous boundaries; median openings and guardrails correctly placed; vehicle wheels on the road; no pass-through boundaries; stable frame rate on Samsung Android Chrome.
 5. Stage 0 remains IN PROGRESS. No clean-checkout test execution, current master CI confirmation, Cloudflare production configuration inspection, or physical-device acceptance has been completed by this audit.
+
+
+## 12. Direct #53 vs #57 comparison and current-master route check (2026-11-30)
+
+### Commit ancestry and divergence
+
+GitHub compare results:
+
+- `master...0bf761e`: #53 head is **135 commits ahead and 6 commits behind** the current master reference; comparison status `diverged`.
+- `master...c26c964`: #57 head is **174 commits ahead and 6 commits behind** current master; comparison status `diverged`.
+- `0bf761e...288c661`: #54 is **6 commits ahead of #53's head**, with no commits behind; it is a continuation of #53.
+- `0bf761e...c26c964`: #57 is **39 commits ahead of #53**, with no commits behind. It is not an unrelated road system: it builds on #53 and adds a further renderer/runtime integration layer.
+
+### Shared road foundation
+
+Both #53 and #57 add the same principal new DEM/elevation and roadside-access files and share the same core road-data/runtime scope: `road-elevation.js`, `road-terrain.js`, `roadside-access.js`, `road-network-runtime.js`, `road-feature-renderer.js`, OSM feature data, elevation generation, and route-focused tests. Both use `applyRoadElevationProfile(network, profile)` and `createRoadTerrainMesh(THREE, network, options)` in the runtime. There is no evidence here of two incompatible public function names for those two new modules; the major integration risk is the much larger runtime/renderer/entry changes and assumptions about render order, terrain, feature augmentation, and data.
+
+### What #57 adds over #53
+
+The direct compare shows #57 adds 39 commits and changes 13 files relative to #53. Main additions include:
+
+- `accrarush.html` receives further launch/runtime integration changes.
+- `three-road-renderer.js` has a substantial additional 119 additions / 62 deletions relative to #53, including expanded road/median/signal rendering logic.
+- `road-terrain.js` adds the #54 engineering corrections (0.05m default corridor cut, finite/non-negative validation, and `depthWrite: true`).
+- `road-network-runtime.js` and `road-features.js` receive small follow-up changes; #57 adds a `game-entry-approved-roads.test.js` guard and further road renderer/terrain tests.
+- #57 adds the two road-engineering audit documents.
+
+This makes #57 the more developed descendant of #53, but its extra commits do not establish that it is visually or operationally correct. The expanded renderer and entry integration also increase regression surface. #57 should be the preferred *candidate for further controlled validation*, not an approved merge.
+
+### Current master route-data finding
+
+The current master already contains `accra-ride/data/osm/lapaz-madina-route.json` with the approved corridor identity and reference values: Lapaz start node `osm-node-5.6095021_-0.2507127`, Madina endpoint `osm-node-5.6732173_-0.1661282`, outbound distance 18,738m / 125 steps, return distance 16,716m / 112 steps, and the route title “Lapaz to Madina”. The fetched route manifest content on #53 also shows the same identifiers and distance/step values. The current master runtime already selects that manifest for the Lapaz area.
+
+The important distinction is that current master runtime does **not** yet import/apply `road-elevation.js` or create the DEM terrain mesh. Those files exist on #53/#57, not master. Thus the route definition is already on master; the DEM/terrain and infrastructure runtime additions are not.
+
+Current master runtime also supports both `accra-central` and `lapaz`, and its route-selection logic uses the Accra–Labadi route manifest for Accra Central while retaining Lapaz–Madina as the separate Lapaz option. Do not replace or relabel the current Accra–Labadi selection as Lapaz–Madina. Any road integration must preserve both area-specific manifest paths and the current menu/game-entry contracts.
+
+### Decision after direct comparison
+
+1. **Do not select #53 as the final road base.** It is the earlier ancestor and lacks the 39-commit renderer/engineering follow-up present in #57.
+2. **Advance #57 as the single road candidate for the next validation pass**, because it contains #53's DEM/access foundation plus #54's depth-order/corridor-cut corrections and later renderer/test changes. This is a candidate selection for audit, not authorization to merge.
+3. Do not cherry-pick #54 separately if #57 is the selected candidate; #57 already contains the #54 corrections in its ancestry.
+4. Before any port or rebase, validate #57 against current master with a controlled integration branch, resolving the six-commit baseline divergence without changing route manifests or entry-point contracts. The route manifest already exists on current master and should be treated as immutable input during this work.
+5. Require tests that verify both route manifests remain selectable and that the Lapaz route's exact start/end nodes, step counts and distances remain unchanged. Also verify the Accra–Labadi route remains unaffected.
+6. Require browser render evidence for the road/terrain/vehicle depth stack and a Samsung Android Chrome performance check before considering the road stage accepted.
+
+**Stage 0 remains IN PROGRESS.** No local clean-checkout commands or device tests were run during this GitHub source comparison.
