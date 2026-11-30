@@ -98,3 +98,50 @@ The branch search returned a large number of historical and experimental branche
 - Obtain the user's Samsung Android Chrome landscape acceptance before marking the current baseline fully accepted.
 
 **Stop condition:** Stage 0 remains open. No Stage 1 or feature implementation is authorized until the remaining checks are completed and the report is reviewed.
+
+
+## 9. Follow-up PR metadata inspection (2026-11-30)
+
+The current master baseline can be identified from the latest PR base that tracks master: **`1daf55eaec1feba96c4be90b43c5f6c444ef8fe7`**. Its commit message is "Add files via upload" and it adds `Brake.png` and `Steer.png`. The repository search's latest commits are not sufficient on their own to prove branch HEAD, so this baseline is cross-checked against PR #65's `base_sha`.
+
+### Exact PR relationships
+
+| PR | Base branch / SHA | Head branch / SHA | Mergeable flag | Changed files |
+|---|---|---|---|---:|
+| #65 | master / `1daf55e` | `feat/master-hud-png-controls-rework` / `19ff04e` | true | 4 |
+| #63 | master / `510dc02` | `feat/hud-modern-cockpit-tilt` / `77b7848` | true | 3 |
+| #64 | master / `510dc02` | `feat/garage-settings-qwen` / `b0209dc` | true | 5 |
+| #57 | master / `d8dcd55` | `fix/road-median-vehicle-elevation` / `c26c964` | false | 29 |
+| #53 | master / `d8dcd55` | `feature/lapaz-madina-road-design` / `0bf761e` | false | 26 |
+| #54 | #53 head / `0bf761e` | `fix/road-3d-engineering` / `288c661` | true | 5 |
+| #55 | master / `d8dcd55` | `fix/play-game-launch-feedback` / `a135b3b` | true | 2 |
+| #59 | master / `c50a31f` | `feature/second-vehicle-suv` / `d173b58` | true | 5 |
+| #60 | master / `c50a31f` | `feat/rav4-corolla-performance` / `660d260` | true | 3 |
+
+A GitHub `mergeable=true` value means GitHub sees no merge conflict at that snapshot; it does **not** mean tests pass or the feature is accepted. PR #57 and #53 are explicitly reported as not mergeable. PR #54 is stacked on #53, not on master, so it cannot be evaluated as an independent master-ready road PR.
+
+### Important corrections to the preliminary disposition
+
+- **PR #57 is a focused road correction candidate but not a clean integration candidate today.** Its 29-file / 174-commit branch includes DEM generation, OSM feature refresh workflows, road terrain/elevation, roadside access, road runtime, renderer and tests. It is based on the older `d8dcd55` baseline, not current master `1daf55e`, and GitHub reports `mergeable=false`. Its description claims Core and browser smoke pass and Cloudflare preview deployment succeeded, but physical Android-browser acceptance remains outstanding.
+- **PR #53 has essentially the same core road implementation surface as #57** (same terrain/elevation/feature/runtime/rendering files), is also based on `d8dcd55`, and is also `mergeable=false`. It has 135 commits and 26 files. Treat #53 and #57 as competing overlapping road stacks, not separate road features to combine wholesale.
+- **PR #54 is a small five-file continuation stacked on #53** (road-terrain, three-road-renderer, tests and audit docs). It should be evaluated only after a road base is chosen; it must not be merged directly into master.
+- **PR #65 is the closest HUD candidate to current master.** It is based on the current master SHA and changes only `accrarush.html`, the new PNG control CSS/JS and a focused test. Its Cloudflare Pages bot comment reports a successful preview deployment at `https://feat-master-hud-png-controls.accrarush.pages.dev` for commit `19ff04e`. It is still draft and has not had the user's physical Android Chrome acceptance.
+- **PR #63 and #64 are based on `510dc02`, not current master `1daf55e`.** Both require a baseline refresh/review before any later integration. PR #63 is the alternative cockpit HUD; #64 is garage/settings. Neither is accepted.
+- **PR #59 and #60 are based on `c50a31f`**, predating current master. Their reported mergeable flag does not remove the need to rebase/reconcile them against current master and resolve overlap.
+- PR #55 has a Cloudflare preview trail in its comments but is based on `d8dcd55`. It remains a candidate for launch reliability only after verifying whether the current master launch path still reproduces the reported issue.
+
+### CI / deployment evidence refinement
+
+- Fetching workflow runs associated with `1daf55e` returned an empty list because the connector wrapper only reports PR-triggered workflow runs; this is **not evidence that master CI passed or failed**.
+- PR #65 includes a Cloudflare Pages bot comment reporting a successful preview deployment at the branch URL above. PR #63, #64, #57, #53, #51 and #59 also contain historical Cloudflare preview-success comments. These are branch-preview deployment records, not proof of production deployment or device acceptance.
+- The #65 PR discussion also includes Vercel deployment-rate-limit failures. Treat the Cloudflare Pages preview as the relevant preview evidence; do not treat the Vercel rate-limit message as a code build failure.
+- A fresh clean-checkout build/test execution and current workflow-run status are still not available from this read-only repository inspection.
+
+## 10. Updated recommendation
+
+1. Keep Stage 0 open. Do not merge or close PRs.
+2. Make #65 the first candidate for a controlled HUD device review because it is based on current master and preserves the master HUD design. Review its exact diff, then test its Cloudflare preview in Samsung Android Chrome in landscape.
+3. Do not start the road merge by choosing either #53 or #57 solely on description. Both share most of the road file surface, both target an older master base and both currently report merge conflicts. Compare their actual implementation deltas and retain only one coherent road foundation, then selectively port any unique safe corrections.
+4. Do not integrate #54 until its parent road foundation is selected.
+5. Refresh #63/#64/#59/#60 against the current master only when their respective stages are authorized; do not bulk merge them.
+6. Continue the remaining Stage 0 tasks: clean checkout test execution, current master workflow status via the appropriate Actions listing, complete PR file/commit/review audit, Cloudflare Pages production configuration verification, and physical Android Chrome baseline acceptance.
