@@ -81,8 +81,8 @@ test("feature meshes build valid indexed geometry for every kind", () => {
   ] }, network);
   assert.ok(kept.every(f => f.side === 1 || f.side === -1));
   const group = createRoadFeatureMeshes(THREE, kept, network);
-  assert.equal(group.children.length, 1);
-  const g = group.children[0].geometry, pos = g.attributes.position.array;
+  assert.deepEqual(group.children.map(m => m.name).sort(), ["osm-road-feature-decals", "osm-road-features"], "solid furniture and paint decals are separate meshes (decals carry depth bias)");
+  const g = group.children.find(m => m.name === "osm-road-features").geometry, pos = g.attributes.position.array;
   assert.equal(g.attributes.color.array.length, pos.length);
   assert.ok(g.index.length % 3 === 0 && g.index.every(i => i < pos.length / 3));
   const ia=g.index[0]*3, ib=g.index[1]*3, ic=g.index[2]*3;
@@ -117,6 +117,6 @@ for (const areaId of ["accra-central", "lapaz"]) {
       assert.ok(kept.some(f => f.kind === "crossing") && kept.some(f => f.kind === "traffic_signals"));
     }
     const group = createRoadFeatureMeshes(THREE, kept, network);
-    assert.equal(group.children.length, 1);
+    assert.ok(group.children.some(m => m.name === "osm-road-features"));
   });
 }
