@@ -145,3 +145,30 @@ A GitHub `mergeable=true` value means GitHub sees no merge conflict at that snap
 4. Do not integrate #54 until its parent road foundation is selected.
 5. Refresh #63/#64/#59/#60 against the current master only when their respective stages are authorized; do not bulk merge them.
 6. Continue the remaining Stage 0 tasks: clean checkout test execution, current master workflow status via the appropriate Actions listing, complete PR file/commit/review audit, Cloudflare Pages production configuration verification, and physical Android Chrome baseline acceptance.
+
+
+## 11. Renderer patch inspection update (2026-11-30)
+
+A further source-level patch inspection was completed for PRs #53, #54 and #57. This is static diff inspection only; it does not execute Three.js or prove rendered behaviour.
+
+### Confirmed source changes
+
+- **#53 `road-elevation.js`** adds a DEM profile application path, constrains node-to-node grades, updates node and centerline heights, and reports applied nodes/edges and grade statistics.
+- **#53 `road-terrain.js`** builds a terrain grid interpolated from road graph nodes and edge centerlines. It caps the grid at a configurable vertex budget (default 180,000) and cuts the terrain corridor below the road surface. This is a proposed terrain reconstruction from sparse road samples, not a surveyed continuous terrain dataset. Its output, boundary behaviour and Samsung-device performance remain unverified.
+- **#53 `three-road-renderer.js`** adds shoulder resolution, median styling (tiles, metal guardrails, flowers), generated junction signals, procedural asphalt texture, and additional renderer diagnostics. These are code-level additions; actual visual correctness, collision, junction clearance and frame rate are NOT TESTED here.
+- **#54 `road-terrain.js`** changes the default corridor cut from 0.55m to 0.05m, validates non-negative finite cut values, and changes terrain material `depthWrite` from false to true. The comments explain the intended ground-plane occlusion correction, but the fix has not been reproduced in a browser test.
+- **#54 `three-road-renderer.js`** adds polygon offset settings to asphalt and junction materials. This is a z-fighting mitigation, not proof that road markings, cars, terrain and road surfaces now render in the correct depth order.
+
+### Current PR status correction
+
+A fresh metadata read reports PR #65 as **`mergeable=false`**, still draft, despite its successful Cloudflare preview record. The previous section's `mergeable=true` value was a prior snapshot and is superseded. Re-check mergeability immediately before any integration attempt.
+
+PR #53's current changed-file list does **not** include `lapaz-madina-route.json` or `lapaz-madina-sections.json`. Therefore the older PR discussion comment alleging those files were modified is not corroborated by the current changed-file listing. This does not prove route preservation: the actual route data and runtime selection still require a direct baseline comparison before road integration.
+
+### Updated technical disposition
+
+1. Keep #53 as a source candidate only; its terrain approach needs browser visual verification and mobile performance measurement.
+2. Treat #54's depth-write/corridor-cut changes as candidate corrections to test on the chosen road foundation, not as an accepted fix.
+3. Do not merge #57 or #53 wholesale. Select one coherent road base only after a full source/data comparison against the accepted route baseline.
+4. Keep the road rendering acceptance criteria explicit: asphalt at correct elevation; terrain conforming without floating gaps; markings below vehicle geometry; continuous boundaries; median openings and guardrails correctly placed; vehicle wheels on the road; no pass-through boundaries; stable frame rate on Samsung Android Chrome.
+5. Stage 0 remains IN PROGRESS. No clean-checkout test execution, current master CI confirmation, Cloudflare production configuration inspection, or physical-device acceptance has been completed by this audit.
