@@ -11,6 +11,7 @@ on:
       - feature/lapaz-ten-road-circuit
       - feature/lapaz-madina-corridor-clean
       - feature/route-2-accra-labadi
+      - fix/same-corridor-reverse-routes
     paths:
       - '.github/workflows/import-accra-osm.yml'
       - 'accra-ride/scripts/import-osm-areas.js'
