@@ -1,5 +1,6 @@
 name: Import Accra–Labadi and Lapaz OSM road networks
 # Shared bidirectional lanes are now valid in the canonical road graph schema.
+# Reverse-route corridor tolerance now accounts for divided primary carriageways.
 on:
   workflow_dispatch:
   push:
