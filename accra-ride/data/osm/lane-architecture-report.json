@@ -1,22 +1,22 @@
 {
   "validator": "independent-rd-02-lane-audit",
-  "generatedAt": "2026-11-26T11:52:57.957Z",
+  "generatedAt": "2026-12-01T19:44:35.960Z",
   "areas": {
     "accra-central": {
       "status": "passed",
       "errors": [],
       "metrics": {
-        "edges": 196,
-        "uniqueLaneIds": 620,
-        "physicalRoads": 66,
-        "carriageways": 67,
+        "edges": 193,
+        "uniqueLaneIds": 535,
+        "physicalRoads": 65,
+        "carriageways": 69,
         "corridorGroupingSourceCounts": {
-          "osm:single-way": 159,
-          "osm:paired-oneway-carriageways": 37
+          "osm:single-way": 158,
+          "osm:paired-oneway-carriageways": 35
         },
-        "pairedCorridors": 7,
-        "pairedCorridorsWithBothCarriageways": 1,
-        "partialPairedCorridors": 6,
+        "pairedCorridors": 4,
+        "pairedCorridorsWithBothCarriageways": 4,
+        "partialPairedCorridors": 0,
         "pairedCorridorSamples": [
           {
             "physicalRoadId": "osm-corridor-w11152422-w11658655",
@@ -65,65 +65,27 @@
             "highway": "primary",
             "meanDistanceM": 15.819267036504105,
             "overlapRatio": 0.8771929824561403
-          },
-          {
-            "physicalRoadId": "osm-corridor-w591033503-w591033505",
-            "pairedWayIds": [
-              "w591033503",
-              "w591033505"
-            ],
-            "name": "La Road",
-            "ref": null,
-            "highway": "primary",
-            "meanDistanceM": 17.017069769544058,
-            "overlapRatio": 0.8571428571428571
-          },
-          {
-            "physicalRoadId": "osm-corridor-w514290544-w515937839",
-            "pairedWayIds": [
-              "w514290544",
-              "w515937839"
-            ],
-            "name": "Lokko Street",
-            "ref": null,
-            "highway": "secondary",
-            "meanDistanceM": 9.78653006209391,
-            "overlapRatio": 1
-          },
-          {
-            "physicalRoadId": "osm-corridor-w11661835-w447738499",
-            "pairedWayIds": [
-              "w11661835",
-              "w447738499"
-            ],
-            "name": "Castle Road",
-            "ref": null,
-            "highway": "secondary",
-            "meanDistanceM": 7.424537010295214,
-            "overlapRatio": 0.75
           }
         ],
         "directionalLaneTotals": {
-          "forward": 549,
-          "reverse": 71,
+          "forward": 535,
+          "reverse": 0,
           "shared": 0,
-          "total": 620
+          "total": 535
         },
         "laneLayoutSourceCounts": {
-          "osm:lanes": 61,
-          "inferred:highway-class": 120,
-          "osm:lanes+inferred:direction-split": 15
+          "osm:lanes": 113,
+          "inferred:highway-class": 80
         },
         "laneConfidenceCounts": {
-          "tagged": 61,
-          "inferred": 120,
-          "mixed": 15
+          "tagged": 113,
+          "inferred": 80
         },
         "widthSourceCounts": {
-          "inferred:default-lane-width": 196
+          "inferred:default-lane-width": 193
         },
-        "taggedLaneEdges": 76,
-        "inferredLaneEdges": 120,
+        "taggedLaneEdges": 113,
+        "inferredLaneEdges": 80,
         "taggedWidthEdges": 0,
         "classificationWarningCount": 0
       }
@@ -132,12 +94,12 @@
       "status": "passed",
       "errors": [],
       "metrics": {
-        "edges": 38743,
-        "uniqueLaneIds": 79627,
-        "physicalRoads": 18907,
-        "carriageways": 19130,
+        "edges": 38742,
+        "uniqueLaneIds": 79634,
+        "physicalRoads": 18906,
+        "carriageways": 19129,
         "corridorGroupingSourceCounts": {
-          "osm:single-way": 37907,
+          "osm:single-way": 37906,
           "osm:paired-oneway-carriageways": 836
         },
         "pairedCorridors": 223,
@@ -386,34 +348,34 @@
           }
         ],
         "directionalLaneTotals": {
-          "forward": 43158,
-          "reverse": 36425,
+          "forward": 43153,
+          "reverse": 36437,
           "shared": 44,
-          "total": 79627
+          "total": 79634
         },
         "laneLayoutSourceCounts": {
-          "osm:lanes": 1345,
-          "inferred:highway-class": 36071,
-          "osm:lanes+inferred:direction-split": 1263,
+          "osm:lanes": 1362,
+          "inferred:highway-class": 36043,
+          "osm:lanes+inferred:direction-split": 1273,
           "osm:lanes+shared-bidirectional": 44,
           "osm:lanes:forward+backward": 20
         },
         "laneConfidenceCounts": {
-          "tagged": 1409,
-          "inferred": 36071,
-          "mixed": 1263
+          "tagged": 1426,
+          "inferred": 36043,
+          "mixed": 1273
         },
         "widthSourceCounts": {
-          "inferred:default-lane-width": 38713,
+          "inferred:default-lane-width": 38712,
           "osm:width": 30
         },
-        "taggedLaneEdges": 2672,
-        "inferredLaneEdges": 36071,
+        "taggedLaneEdges": 2699,
+        "inferredLaneEdges": 36043,
         "taggedWidthEdges": 30,
         "classificationWarningCount": 0
       }
     }
   },
   "status": "passed",
-  "completedAt": "2026-11-26T11:52:58.726Z"
+  "completedAt": "2026-12-01T19:44:36.698Z"
 }
