@@ -91,7 +91,19 @@ for (const areaId of ["accra-central", "lapaz"]) {
     const group = createRoadMeshes(THREE, network);
     assert.equal(group.userData.skippedEdges, 0, "every selected edge must render");
     assert.equal(group.userData.edgeCount, network.edges.length);
-    assert.ok(group.userData.junctionCount > 0 && group.userData.stopLines > 0 && group.userData.arrows > 0 && group.userData.markingSegments > 0);
+    // A selected route graph is intentionally corridor-only: it may omit side-road
+    // edges at real-world intersections. Require stop lines only when the selected
+    // graph actually contains a 3+ edge junction; never demand fabricated junctions.
+    const selectedDegree = new Map();
+    for (const edge of network.edges) {
+      selectedDegree.set(edge.fromNodeId, (selectedDegree.get(edge.fromNodeId) || 0) + 1);
+      selectedDegree.set(edge.toNodeId, (selectedDegree.get(edge.toNodeId) || 0) + 1);
+    }
+    const hasSelectedJunction = [...selectedDegree.values()].some(degree => degree >= 3);
+    assert.ok(group.userData.arrows > 0, areaId + " direction arrows must render");
+    assert.ok(group.userData.markingSegments > 0, areaId + " lane and edge markings must render");
+    if (hasSelectedJunction) assert.ok(group.userData.stopLines > 0, areaId + " selected junctions must receive stop lines");
+    else assert.equal(group.userData.stopLines, 0, areaId + " corridor-only graph must not invent junction stop lines");
     const sourceBridgeEdges=network.edges.filter(edge=>edge.osm?.bridge&&edge.osm.bridge!=="no");
     assert.equal(group.userData.bridgeEdges,sourceBridgeEdges.length,areaId+" bridge tags must reach the renderer");
     if(sourceBridgeEdges.length){
