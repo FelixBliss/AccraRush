@@ -37,15 +37,20 @@ function pointSegmentDistance(point, a, b) {
 }
 
 function isInsideApprovedCorridor(edge, outboundEdges, radiusM = 85) {
-  // The reverse journey must use the opposite carriageway of the SAME selected
-  // Google Maps corridor, not a fresh shortest path through unrelated streets.
+  // Opposing carriageways on wide divided roads can be separated by medians,
+  // service lanes and interchange geometry. Keep ordinary streets tightly bound,
+  // but allow a wider envelope for the named primary carriageway and its ramps.
+  // Road-name filtering below remains mandatory, so this does not admit a new
+  // parallel residential route or an unrelated shortcut.
+  const highway = edge.osm?.highway;
+  const effectiveRadiusM = ["primary", "primary_link", "trunk", "trunk_link"].includes(highway)
+    ? Math.max(radiusM, 300) : radiusM;
   const line = edge.centerline || [];
-  if (line.length < 2) return false;
-  if (!outboundEdges.length) return false;
+  if (line.length < 2 || !outboundEdges.length) return false;
   return line.every(point => outboundEdges.some(referenceEdge => {
     const reference = referenceEdge.centerline || [];
     for (let i = 1; i < reference.length; i++) {
-      if (pointSegmentDistance(point, reference[i - 1], reference[i]) <= radiusM) return true;
+      if (pointSegmentDistance(point, reference[i - 1], reference[i]) <= effectiveRadiusM) return true;
     }
     return false;
   }));
