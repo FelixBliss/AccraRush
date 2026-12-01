@@ -81,6 +81,8 @@ jobs:
         with:
           path: accra-ride/data/osm/ghana-latest.osm.pbf
           key: ghana-osm-pbf-${{ steps.pbf-date.outputs.date }}-v1
+          restore-keys: |
+            ghana-osm-pbf-
       - name: Download and verify Geofabrik Ghana PBF
         if: steps.pbf-cache.outputs.cache-hit != 'true'
         run: |
