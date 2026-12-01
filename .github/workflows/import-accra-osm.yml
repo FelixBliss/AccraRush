@@ -145,6 +145,7 @@ jobs:
           name: accrarush-osm-networks
           path: |
             accra-ride/data/osm/accra-central.network.json
+            accra-ride/data/osm/accra-central-routing.network.json
             accra-ride/data/osm/accra-central.features.json
             accra-ride/data/osm/accra-labadi-route.json
             accra-ride/data/osm/lapaz.network.json
