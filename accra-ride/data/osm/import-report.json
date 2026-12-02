@@ -3,10 +3,10 @@
     "provider": "Geofabrik",
     "url": "https://download.geofabrik.de/africa/ghana-latest.osm.pbf",
     "format": "OSM PBF",
-    "pbfBytes": 117339569,
-    "pbfSha256": "9cdb9e6ca7928f190d87a0c1d3c9220b366ecbd9d065ce5ceed2ac3bf743bfd7"
+    "pbfBytes": 117249262,
+    "pbfSha256": "fc846948afa2651f4a4735391acf2d6bf1111945f2ffd57f59307aa3549d6394"
   },
-  "startedAt": "2026-12-01T19:41:06.850Z",
+  "startedAt": "2026-12-02T08:22:45.939Z",
   "areas": {
     "accra-central": {
       "status": "success",
@@ -70,20 +70,20 @@
         "north": 5.7,
         "east": -0.145
       },
-      "osmWays": 19142,
-      "nodes": 13441,
-      "edges": 15497,
-      "sourceEdges": 38742,
+      "osmWays": 19143,
+      "nodes": 13442,
+      "edges": 15498,
+      "sourceEdges": 38744,
       "retainedRatio": 0.4,
       "reductionRatio": 0.6,
       "connectedComponents": 59,
-      "junctions": 21340,
-      "deadEnds": 7828,
+      "junctions": 21341,
+      "deadEnds": 7829,
       "highwayClassCounts": {
         "unclassified": 387,
         "residential": 10516,
         "tertiary": 600,
-        "service": 6615,
+        "service": 6616,
         "secondary": 386,
         "trunk": 252,
         "motorway_link": 17,
@@ -96,30 +96,30 @@
       },
       "laneLayoutSourceCounts": {
         "osm:lanes": 1362,
-        "inferred:highway-class": 36043,
-        "osm:lanes+inferred:direction-split": 1273,
+        "inferred:highway-class": 36044,
+        "osm:lanes+inferred:direction-split": 1274,
         "osm:lanes+shared-bidirectional": 44,
         "osm:lanes:forward+backward": 20
       },
       "laneConfidenceCounts": {
         "tagged": 1426,
-        "inferred": 36043,
-        "mixed": 1273
+        "inferred": 36044,
+        "mixed": 1274
       },
       "widthSourceCounts": {
-        "inferred:default-lane-width": 38712,
+        "inferred:default-lane-width": 38714,
         "osm:width": 30
       },
       "directionalLaneTotals": {
-        "forward": 43153,
-        "reverse": 36437,
+        "forward": 43156,
+        "reverse": 36440,
         "shared": 44,
-        "total": 79634
+        "total": 79640
       },
       "classificationWarningCount": 0
     }
   },
-  "updatedAt": "2026-12-01T19:44:20.776Z",
+  "updatedAt": "2026-12-02T08:26:01.657Z",
   "status": "success",
-  "completedAt": "2026-12-01T19:44:20.776Z"
+  "completedAt": "2026-12-02T08:26:01.657Z"
 }
