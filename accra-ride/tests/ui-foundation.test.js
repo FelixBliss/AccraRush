@@ -167,3 +167,18 @@ test("area menu offers real OSM networks instead of fictional landmark loops", (
   assert.ok(theme.includes(".ar-road-map-panel") && theme.includes("backdrop-filter:blur(3px)"));
   assert.ok(theme.includes("#menu-garage:not([hidden])") && menu.includes('next.style.display="block"'));
 });
+
+
+test("both route selection previews and live minimaps trace outbound and return carriageways", () => {
+  const menu = readFileSync(new URL("../src/ui/phase-2-navigation.js", import.meta.url), "utf8");
+  const runtime = readFileSync(new URL("../src/map/road-network-runtime.js", import.meta.url), "utf8");
+  const hud = readFileSync(new URL("../src/ui/standalone-game-hud.js", import.meta.url), "utf8");
+  assert.ok(menu.includes("new Set([...manifest.steps,...(manifest.returnSteps||[])].map(step=>step.edgeId))"),
+    "both selectable route previews must include outbound and return OSM edges");
+  assert.ok(runtime.includes("const displayedEdgeIds = [...outboundEdgeIds, ...returnEdgeIds]"),
+    "live minimap must include both corridor directions");
+  assert.ok(runtime.includes("returnEdgeIds, distanceM: raceCircuit.distanceM"),
+    "runtime must retain return edge identity for direction-aware route state");
+  assert.ok(hud.includes("function setMap(map)") && hud.includes("function drawMinimap("),
+    "live HUD must render the runtime-provided corridor map and player marker");
+});
