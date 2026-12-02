@@ -1,6 +1,6 @@
 {
   "validator": "independent-rd-02-lane-audit",
-  "generatedAt": "2026-12-01T19:44:35.960Z",
+  "generatedAt": "2026-12-02T21:15:13.444Z",
   "areas": {
     "accra-central": {
       "status": "passed",
@@ -94,12 +94,12 @@
       "status": "passed",
       "errors": [],
       "metrics": {
-        "edges": 38742,
-        "uniqueLaneIds": 79634,
-        "physicalRoads": 18906,
-        "carriageways": 19129,
+        "edges": 38744,
+        "uniqueLaneIds": 79640,
+        "physicalRoads": 18907,
+        "carriageways": 19130,
         "corridorGroupingSourceCounts": {
-          "osm:single-way": 37906,
+          "osm:single-way": 37908,
           "osm:paired-oneway-carriageways": 836
         },
         "pairedCorridors": 223,
@@ -348,34 +348,34 @@
           }
         ],
         "directionalLaneTotals": {
-          "forward": 43153,
-          "reverse": 36437,
+          "forward": 43156,
+          "reverse": 36440,
           "shared": 44,
-          "total": 79634
+          "total": 79640
         },
         "laneLayoutSourceCounts": {
           "osm:lanes": 1362,
-          "inferred:highway-class": 36043,
-          "osm:lanes+inferred:direction-split": 1273,
+          "inferred:highway-class": 36044,
+          "osm:lanes+inferred:direction-split": 1274,
           "osm:lanes+shared-bidirectional": 44,
           "osm:lanes:forward+backward": 20
         },
         "laneConfidenceCounts": {
           "tagged": 1426,
-          "inferred": 36043,
-          "mixed": 1273
+          "inferred": 36044,
+          "mixed": 1274
         },
         "widthSourceCounts": {
-          "inferred:default-lane-width": 38712,
+          "inferred:default-lane-width": 38714,
           "osm:width": 30
         },
-        "taggedLaneEdges": 2699,
-        "inferredLaneEdges": 36043,
+        "taggedLaneEdges": 2700,
+        "inferredLaneEdges": 36044,
         "taggedWidthEdges": 30,
         "classificationWarningCount": 0
       }
     }
   },
   "status": "passed",
-  "completedAt": "2026-12-01T19:44:36.698Z"
+  "completedAt": "2026-12-02T21:15:14.225Z"
 }

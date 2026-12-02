@@ -10,8 +10,8 @@
     "provider": "Geofabrik",
     "url": "https://download.geofabrik.de/africa/ghana-latest.osm.pbf",
     "format": "OSM PBF",
-    "pbfBytes": 117339569,
-    "pbfSha256": "9cdb9e6ca7928f190d87a0c1d3c9220b366ecbd9d065ce5ceed2ac3bf743bfd7"
+    "pbfBytes": 117249262,
+    "pbfSha256": "fc846948afa2651f4a4735391acf2d6bf1111945f2ffd57f59307aa3549d6394"
   },
   "elementCount": 5661,
   "network": {
@@ -21,7 +21,7 @@
       "provider": "OpenStreetMap via Geofabrik",
       "license": "ODbL-1.0",
       "attribution": "© OpenStreetMap contributors",
-      "retrievedAt": "2026-12-01T19:41:12.642Z",
+      "retrievedAt": "2026-12-02T21:10:49.507Z",
       "bounds": {
         "south": 5.535,
         "west": -0.215,
