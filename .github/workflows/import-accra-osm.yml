@@ -60,7 +60,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: accra-osm-import
+  group: accra-osm-import-${{ github.ref_name }}
   cancel-in-progress: true
 jobs:
   import:
