@@ -235,16 +235,22 @@ export function buildDirectedRoute(index, manifest) {
       candidate.edge.id === step.edgeId && candidate.lane.id === step.laneId &&
       candidate.direction === step.direction && candidate.to === step.toNodeId);
     let routeScopedOverride = false;
-    if (!arc && manifest.routeScopedOverride?.enabled === true &&
+    if (!arc && manifest.routeId === "circle-kaneshie" &&
+        manifest.routeScopedOverride?.enabled === true &&
         manifest.routeScopedOverride.routeId === manifest.routeId &&
         manifest.routeScopedOverride.scope === "route-only" &&
         manifest.routeScopedOverride.allowOppositeDirection === true &&
         manifest.routeScopedOverride.edgeIds?.includes(step.edgeId)) {
       const edge = index.edges?.get(step.edgeId);
       const lane = edge?.lanes?.find(item => item.id === step.laneId);
+      const directionIsValid = step.direction === "forward" || step.direction === "reverse";
       const expectedFrom = step.direction === "reverse" ? edge?.toNodeId : edge?.fromNodeId;
       const expectedTo = step.direction === "reverse" ? edge?.fromNodeId : edge?.toNodeId;
-      if (edge && lane && expectedFrom === step.fromNodeId && expectedTo === step.toNodeId) {
+      const laneAllowsDirection = lane?.direction === "both" ||
+        (step.direction === "forward" && lane?.direction === "forward") ||
+        (step.direction === "reverse" && (lane?.direction === "reverse" || lane?.direction === "backward"));
+      if (edge && lane && directionIsValid && !laneAllowsDirection &&
+          expectedFrom === step.fromNodeId && expectedTo === step.toNodeId) {
         // Route-local traversal overlay: source edge/lane tags and the global
         // navigation index remain untouched. This arc exists only for this manifest.
         arc = { edge, lane, direction: step.direction, from: step.fromNodeId, to: step.toNodeId };
