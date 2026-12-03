@@ -76,7 +76,7 @@ export function routeRightLaneOffset(pose, laneIndex = 0, adjustmentM = 0) {
 
   // For a divided cross-section, lane records are ordered from median outward.
   // For a single carriageway, records are ordered across the centreline.
-  const rightToLeft = hasOpposing || sharedOnly
+  const rightToLeft = hasOpposing
     ? [...centres].reverse()
     : direction === "forward" ? centres : [...centres].reverse();
   const maxIndex = rightToLeft.length - 1;
