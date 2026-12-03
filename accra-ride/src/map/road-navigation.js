@@ -204,9 +204,8 @@ export function buildClosedCircuitRoute(index, circuit) {
     segments.push({ edgeId: arc.edge.id, laneId: arc.lane.id, direction: arc.direction,
       fromNodeId: arc.from, toNodeId: arc.to, startM: distanceM,
       lengthM: geometry.lengthM, edge: arc.edge, points: geometry.points,
-      cumulative: geometry.cumulative, routeScopedOverride });
-    steps.push({ edgeId: arc.edge.id, laneId: arc.lane.id, direction: arc.direction,
-      ...(routeScopedOverride ? { routeScopedOverride: true } : {}) });
+      cumulative: geometry.cumulative });
+    steps.push({ edgeId: arc.edge.id, laneId: arc.lane.id, direction: arc.direction });
     distanceM += geometry.lengthM;
     current = arc.to;
   }
@@ -258,8 +257,9 @@ export function buildDirectedRoute(index, manifest) {
     segments.push({ edgeId: arc.edge.id, laneId: arc.lane.id, direction: arc.direction,
       fromNodeId: arc.from, toNodeId: arc.to, startM: distanceM,
       lengthM: geometry.lengthM, edge: arc.edge, points: geometry.points,
-      cumulative: geometry.cumulative });
-    steps.push({ edgeId: arc.edge.id, laneId: arc.lane.id, direction: arc.direction });
+      cumulative: geometry.cumulative, routeScopedOverride });
+    steps.push({ edgeId: arc.edge.id, laneId: arc.lane.id, direction: arc.direction,
+      ...(routeScopedOverride ? { routeScopedOverride: true } : {}) });
     distanceM += geometry.lengthM;
     current = arc.to;
   }
