@@ -506,19 +506,16 @@ export function selectHighwayRouteGraph(sourceNetwork, manifest) {
           const returnStep = manifest.returnSteps.find(item => item.edgeId === edge.id);
           if (outboundStep && returnStep) {
             const reverseDirection = outboundStep.direction === "forward" ? "reverse" : "forward";
-            const outboundLanes = (edge.lanes || []).filter(item =>
-              item.direction === outboundStep.direction || item.direction === "both"
-            );
-            const alreadyLegal = (edge.lanes || []).some(item =>
-              item.direction === returnStep.direction || item.direction === "both"
-            );
-            if (returnStep.direction === reverseDirection && !alreadyLegal && outboundLanes.length) {
-              // Duplicate only the mapped outbound lane group for route rendering.
-              // edge.lanes stays byte-for-byte source OSM data and remains the
-              // only input to global navigation/AI/free-drive legality.
+            const outboundLanes = (edge.lanes || []).filter(item => item.direction === outboundStep.direction);
+            const sharedLanes = (edge.lanes || []).filter(item => item.direction === "both");
+            if (returnStep.direction === reverseDirection && outboundLanes.length && !sharedLanes.length) {
+              // The playable return carriageway mirrors the outbound mapped lane
+              // count exactly, even if the source way has a different reverse
+              // allocation. This is render-only: edge.lanes remains untouched and
+              // is still the only input to global navigation/AI/free-drive legality.
               selectedEdge.routeScopedLanes = [
-                ...(edge.lanes || []),
-                ...outboundLanes.filter(item => item.direction !== "both").map(item => ({
+                ...outboundLanes,
+                ...outboundLanes.map(item => ({
                   ...item,
                   id: "route-only:" + manifest.routeId + ":" + item.id + ":" + returnStep.direction,
                   direction: returnStep.direction,
@@ -531,6 +528,8 @@ export function selectHighwayRouteGraph(sourceNetwork, manifest) {
                 scope: "route-only-rendering",
                 outboundDirection: outboundStep.direction,
                 returnDirection: returnStep.direction,
+                sourceOutboundLaneCount: outboundLanes.length,
+                sourceReturnLaneCount: (edge.lanes || []).filter(item => item.direction === returnStep.direction).length,
                 outboundLaneCount: outboundLanes.length,
                 returnLaneCount: outboundLanes.length,
                 preserveSourceLaneRecords: true
