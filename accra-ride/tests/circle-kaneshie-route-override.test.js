@@ -124,7 +124,7 @@ test("Circle–Kaneshie route builder and game entry are wired to the scoped cor
   const menu = await readFile(new URL("../src/ui/phase-2-navigation.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../accrarush.html", import.meta.url), "utf8");
   assert.match(importer, /id: "circle-kaneshie"/);
-  assert.match(importer, /circle-kaneshie-routing\.network\.json/);
+  assert.match(importer, /area\.id \+ "\-routing\.network\.json"/);
   assert.match(builder, /\[\.\.\.outbound\.steps\]\.reverse\(\)/,
     "the return builder must reverse the exact outbound physical edge sequence");
   assert.match(builder, /direction: step\.direction === "forward" \? "reverse" : "forward"/);
