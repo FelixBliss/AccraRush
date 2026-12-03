@@ -175,7 +175,7 @@ jobs:
           AUDIT_OUTCOME: ${{ steps.audit.outcome }}
           LANE_AUDIT_OUTCOME: ${{ steps.lane-audit.outcome }}
           ROUTE_OUTCOME: ${{ steps.route.outcome }}
-          ROUTE2_OUTCOME: ${{ steps.route2.outcome }}
+          ROUTE2_OUTCOME: ${{ steps.route2.outcome }}\n          ROUTE3_OUTCOME: ${{ steps.route3.outcome }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
