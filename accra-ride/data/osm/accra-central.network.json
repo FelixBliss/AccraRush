@@ -21,7 +21,7 @@
       "provider": "OpenStreetMap via Geofabrik",
       "license": "ODbL-1.0",
       "attribution": "© OpenStreetMap contributors",
-      "retrievedAt": "2026-12-03T23:16:20.752Z",
+      "retrievedAt": "2026-12-03T23:21:49.387Z",
       "bounds": {
         "south": 5.535,
         "west": -0.215,
@@ -13095,8 +13095,8 @@
           "returnDirection": "forward",
           "outboundLaneCount": 0,
           "returnLaneCount": 3,
-          "matchedOutboundLaneCount": 3,
-          "laneCountMatchApplied": true,
+          "matchedOutboundLaneCount": null,
+          "laneCountMatchApplied": false,
           "physicalRoadId": "osm-road-w591037070",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
@@ -13236,8 +13236,8 @@
           "returnDirection": "forward",
           "outboundLaneCount": 0,
           "returnLaneCount": 3,
-          "matchedOutboundLaneCount": 3,
-          "laneCountMatchApplied": true,
+          "matchedOutboundLaneCount": null,
+          "laneCountMatchApplied": false,
           "physicalRoadId": "osm-road-w591037070",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true

@@ -1,6 +1,6 @@
 {
   "validator": "independent-rd-02-lane-audit",
-  "generatedAt": "2026-12-03T23:20:14.369Z",
+  "generatedAt": "2026-12-03T23:24:48.789Z",
   "areas": {
     "accra-central": {
       "status": "passed",
@@ -676,7 +676,7 @@
           "2": 44,
           "3": 47
         },
-        "pairedRoadsCompared": 37,
+        "pairedRoadsCompared": 30,
         "pairedRoadLaneCountMismatches": 0,
         "routeScopedEdges": 199
       }
@@ -697,7 +697,7 @@
           "2": 65,
           "3": 48
         },
-        "pairedRoadsCompared": 5,
+        "pairedRoadsCompared": 4,
         "pairedRoadLaneCountMismatches": 0,
         "routeScopedEdges": 193
       }
@@ -718,12 +718,12 @@
           "2": 42,
           "3": 15
         },
-        "pairedRoadsCompared": 59,
+        "pairedRoadsCompared": 11,
         "pairedRoadLaneCountMismatches": 0,
         "routeScopedEdges": 97
       }
     }
   },
   "status": "passed",
-  "completedAt": "2026-12-03T23:20:15.815Z"
+  "completedAt": "2026-12-03T23:24:49.844Z"
 }

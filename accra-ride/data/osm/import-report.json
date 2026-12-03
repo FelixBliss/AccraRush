@@ -6,7 +6,7 @@
     "pbfBytes": 117249262,
     "pbfSha256": "fc846948afa2651f4a4735391acf2d6bf1111945f2ffd57f59307aa3549d6394"
   },
-  "startedAt": "2026-12-03T23:16:14.844Z",
+  "startedAt": "2026-12-03T23:21:45.457Z",
   "areas": {
     "accra-central": {
       "status": "success",
@@ -170,7 +170,7 @@
       "classificationWarningCount": 0
     }
   },
-  "updatedAt": "2026-12-03T23:19:53.620Z",
+  "updatedAt": "2026-12-03T23:24:34.923Z",
   "status": "success",
-  "completedAt": "2026-12-03T23:19:53.620Z"
+  "completedAt": "2026-12-03T23:24:34.923Z"
 }
