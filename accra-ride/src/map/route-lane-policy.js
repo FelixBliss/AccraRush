@@ -1,3 +1,12 @@
+export const PLAYABLE_ROUTE_LANE_POLICY = Object.freeze({
+  enabled: true,
+  scope: "playable-route-only",
+  maxLanesPerDirection: 3,
+  allowedLaneCounts: Object.freeze([1, 2, 3]),
+  preserveOsmSourceTags: true,
+  preserveGlobalNavigation: true
+});
+
 /**
  * Route-local lane placement policy.
  *
