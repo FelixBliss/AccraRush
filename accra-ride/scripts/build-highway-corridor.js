@@ -27,6 +27,30 @@ function distanceM(a, b) {
   return 2 * EARTH_RADIUS_M * Math.asin(Math.sqrt(h));
 }
 
+const normalise = name => String(name).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+function pointSegmentDistance(point, a, b) {
+  const dx = b.x - a.x, dz = b.z - a.z;
+  const lengthSq = dx * dx + dz * dz || 1;
+  const t = Math.max(0, Math.min(1, ((point.x - a.x) * dx + (point.z - a.z) * dz) / lengthSq));
+  return Math.hypot(point.x - (a.x + dx * t), point.z - (a.z + dz * t));
+}
+
+function isInsideApprovedCorridor(edge, outboundEdges, radiusM = 85) {
+  const highway = edge.osm?.highway;
+  const effectiveRadiusM = ["primary", "primary_link", "trunk", "trunk_link"].includes(highway)
+    ? Math.max(radiusM, 300) : radiusM;
+  const line = edge.centerline || [];
+  if (line.length < 2 || !outboundEdges.length) return false;
+  return line.every(point => outboundEdges.some(referenceEdge => {
+    const reference = referenceEdge.centerline || [];
+    for (let i = 1; i < reference.length; i++) {
+      if (pointSegmentDistance(point, reference[i - 1], reference[i]) <= effectiveRadiusM) return true;
+    }
+    return false;
+  }));
+}
+
 function nearestRoadNodes(network, waypoint, maxDistanceM = 1400, limit = 40) {
   const roadNodes = new Set();
   for (const edge of network.edges) {
@@ -140,16 +164,17 @@ async function main() {
     waypointAfterSteps.push(steps.length);
     for (const step of leg) totalDistanceM += source.edges.find(edge => edge.id === step.edgeId).lengthM;
   }
-  // Return legs may use only the same physical OSM road IDs as outbound.
-  // Paired one-way carriageways share physicalRoadId; ordinary two-way roads
-  // retain their own bidirectional lane arcs. No nearby parallel street is eligible.
-  const outboundPhysicalRoadIds = new Set(steps.map(step =>
-    source.edges.find(edge => edge.id === step.edgeId)?.roadModel?.physicalRoadId
-  ).filter(Boolean));
-  if (!outboundPhysicalRoadIds.size) throw new Error("Outbound route has no physical-road provenance");
-  const corridorEdgeIds = new Set(source.edges.filter(edge =>
-    outboundPhysicalRoadIds.has(edge.roadModel?.physicalRoadId)
-  ).map(edge => edge.id));
+  // Build the reverse direction inside the outbound road corridor.
+  // Opposing one-way carriageways may be separate OSM ways and therefore have
+  // different physicalRoadIds; use mapped geometry plus road identity to pair them.
+  const outboundEdgeIds = new Set(steps.map(step => step.edgeId));
+  const outboundEdges = source.edges.filter(edge => outboundEdgeIds.has(edge.id));
+  const outboundRoadNames = new Set(steps.map(step => normalise(step.name)).filter(Boolean));
+  const corridorEdgeIds = new Set(source.edges.filter(edge => {
+    const name = normalise(edge.osm?.name);
+    return (!name || outboundRoadNames.has(name)) && isInsideApprovedCorridor(edge, outboundEdges, 85);
+  }).map(edge => edge.id));
+  for (const id of outboundEdgeIds) corridorEdgeIds.add(id);
   const returnSteps = [];
   const returnWaypointAfterSteps = [0];
   let returnDistanceM = 0;
