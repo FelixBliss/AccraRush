@@ -170,6 +170,7 @@ for (const item of PLAYABLE_ROUTES) {
     const selectedEdges = new Map(selectedDocument.network.edges.map(edge => [edge.id, edge]));
     const sourceEdges = new Map(sourceDocument.network.edges.map(edge => [edge.id, edge]));
     const counts = { outbound: { 1: 0, 2: 0, 3: 0 }, return: { 1: 0, 2: 0, 3: 0 } };
+    const physicalRoadCounts = { outbound: new Map(), return: new Map() };
     if (route.lanePolicy?.enabled !== true || route.lanePolicy.scope !== "playable-route-only" ||
         route.lanePolicy.maxLanesPerDirection !== 3 ||
         JSON.stringify(route.lanePolicy.allowedLaneCounts) !== JSON.stringify([1, 2, 3]) ||
@@ -191,6 +192,11 @@ for (const item of PLAYABLE_ROUTES) {
         const laneCount = edge.routeScopedLanes.filter(lane =>
           lane.direction === step.direction || lane.direction === "both"
         ).length;
+        const physicalRoadId = edge.roadModel?.physicalRoadId;
+        if (physicalRoadId) {
+          if (!physicalRoadCounts[label].has(physicalRoadId)) physicalRoadCounts[label].set(physicalRoadId, new Set());
+          physicalRoadCounts[label].get(physicalRoadId).add(laneCount);
+        }
         if (![1, 2, 3].includes(laneCount)) {
           errors.push(step.edgeId + ": " + label + " rendered lane count " + laneCount + " is outside 1–3");
         } else counts[label][laneCount]++;
@@ -199,6 +205,20 @@ for (const item of PLAYABLE_ROUTES) {
             edge.routeScopedLanePolicy.preserveGlobalNavigation !== true) {
           errors.push(step.edgeId + ": route-scoped lane policy metadata is invalid");
         }
+      }
+    }
+    let pairedRoadsCompared = 0;
+    let pairedRoadLaneCountMismatches = 0;
+    for (const [physicalRoadId, outboundCounts] of physicalRoadCounts.outbound) {
+      const returnCounts = physicalRoadCounts.return.get(physicalRoadId);
+      if (!returnCounts || outboundCounts.size !== 1 || returnCounts.size !== 1) continue;
+      pairedRoadsCompared++;
+      const outboundCount = [...outboundCounts][0];
+      const returnCount = [...returnCounts][0];
+      if (outboundCount !== returnCount) {
+        pairedRoadLaneCountMismatches++;
+        errors.push(physicalRoadId + ": paired return lane count " + returnCount +
+          " does not match outbound lane count " + outboundCount);
       }
     }
     if (item.id === "circle-kaneshie") {
@@ -223,6 +243,8 @@ for (const item of PLAYABLE_ROUTES) {
         returnSteps: route.returnSteps.length,
         outboundLaneCountDistribution: counts.outbound,
         returnLaneCountDistribution: counts.return,
+        pairedRoadsCompared,
+        pairedRoadLaneCountMismatches,
         routeScopedEdges: [...selectedEdges.values()].filter(edge => edge.routeScopedLanePolicy?.routeId === route.routeId).length
       }
     };
