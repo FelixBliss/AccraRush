@@ -484,6 +484,19 @@ export function selectHighwayRouteGraph(sourceNetwork, manifest) {
   const sourceEdges = new Map(sourceNetwork.edges.map(edge => [edge.id, edge]));
   const sourceNodes = new Map(sourceNetwork.nodes.map(node => [node.id, node]));
   const selectedEdges = new Map();
+  const outboundCountsByPhysicalRoad = new Map();
+  if (routeLanePolicyEnabled) {
+    for (const step of manifest.steps) {
+      const edge = sourceEdges.get(step.edgeId);
+      const physicalRoadId = edge?.roadModel?.physicalRoadId;
+      if (!physicalRoadId) continue;
+      const count = Math.min(PLAYABLE_ROUTE_LANE_POLICY.maxLanesPerDirection,
+        (edge.lanes || []).filter(item => item.direction === step.direction || item.direction === "both").length);
+      if (!count) continue;
+      if (!outboundCountsByPhysicalRoad.has(physicalRoadId)) outboundCountsByPhysicalRoad.set(physicalRoadId, new Set());
+      outboundCountsByPhysicalRoad.get(physicalRoadId).add(count);
+    }
+  }
   const sequences = [
     { start: manifest.startNodeId, end: manifest.endNodeId, steps: manifest.steps, label: "outbound" },
     { start: manifest.endNodeId, end: manifest.startNodeId, steps: manifest.returnSteps, label: "return" }
@@ -526,6 +539,11 @@ export function selectHighwayRouteGraph(sourceNetwork, manifest) {
           let routeScopedLanes = [...forward, ...reverse, ...shared];
           const outboundStep = manifest.steps.find(item => item.edgeId === edge.id);
           const returnStep = manifest.returnSteps.find(item => item.edgeId === edge.id);
+          const physicalRoadId = edge.roadModel?.physicalRoadId;
+          const outboundCountSet = physicalRoadId ? outboundCountsByPhysicalRoad.get(physicalRoadId) : null;
+          const pairedOutboundCount = outboundCountSet?.size === 1 ? [...outboundCountSet][0] : null;
+          let matchedOutboundLaneCount = null;
+          let laneCountMatchApplied = false;
           if (routeScopedOverrideEnabled && outboundStep && returnStep) {
             const reverseDirection = outboundStep.direction === "forward" ? "reverse" :
               outboundStep.direction === "reverse" ? "forward" : null;
@@ -543,6 +561,36 @@ export function selectHighwayRouteGraph(sourceNetwork, manifest) {
                   sourceLaneId: item.id
                 }))
               ];
+              matchedOutboundLaneCount = outboundGroup.length;
+              laneCountMatchApplied = true;
+            }
+          } else if (returnStep && !shared.length) {
+            const sameEdgeOutboundCount = outboundStep && outboundStep.direction !== returnStep.direction
+              ? Math.min(max, (outboundStep.direction === "forward" ? sourceForward : sourceReverse).length)
+              : null;
+            const targetReturnCount = sameEdgeOutboundCount || pairedOutboundCount;
+            const returnSourceGroup = returnStep.direction === "forward" ? sourceForward :
+              returnStep.direction === "reverse" ? sourceReverse : sourceShared;
+            if (targetReturnCount && returnSourceGroup.length) {
+              const adjustedReturnGroup = returnSourceGroup.slice(0, targetReturnCount);
+              while (adjustedReturnGroup.length < targetReturnCount) {
+                const sourceLane = returnSourceGroup.at(-1);
+                adjustedReturnGroup.push({
+                  ...sourceLane,
+                  id: "route-only-match:" + manifest.routeId + ":" + edge.id + ":" +
+                    returnStep.direction + ":" + (adjustedReturnGroup.length + 1),
+                  direction: returnStep.direction,
+                  routeScopedOverride: true,
+                  laneCountMatchOverride: true,
+                  sourceLaneId: sourceLane.id
+                });
+              }
+              routeScopedLanes = [
+                ...routeScopedLanes.filter(item => item.direction !== returnStep.direction),
+                ...adjustedReturnGroup
+              ];
+              matchedOutboundLaneCount = targetReturnCount;
+              laneCountMatchApplied = returnSourceGroup.length !== targetReturnCount;
             }
           }
           if (!routeScopedLanes.length) {
@@ -566,6 +614,9 @@ export function selectHighwayRouteGraph(sourceNetwork, manifest) {
             returnDirection: returnStep?.direction || null,
             outboundLaneCount: outboundStep ? count(outboundStep.direction) : 0,
             returnLaneCount: returnStep ? count(returnStep.direction) : 0,
+            matchedOutboundLaneCount,
+            laneCountMatchApplied,
+            physicalRoadId: physicalRoadId || null,
             preserveSourceLaneRecords: true,
             preserveGlobalNavigation: true
           };
