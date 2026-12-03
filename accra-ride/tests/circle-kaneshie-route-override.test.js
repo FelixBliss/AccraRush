@@ -73,10 +73,13 @@ test("Circle–Kaneshie permits reverse traversal only through its explicit rout
   assert.deepEqual(returning.steps.map(step => step.direction), ["reverse", "reverse"]);
   assert.ok(returning.steps.every(step => step.routeScopedOverride === true));
   assert.equal(returning.distanceM, outbound.distanceM);
+  const outboundPose = sampleDirectedRoute(outbound, 50);
   const reversePose = sampleDirectedRoute(returning, 50);
+  assert.equal(outboundPose.direction, "forward");
   assert.equal(reversePose.direction, "reverse");
   assert.equal(reversePose.routeScopedOverride, true);
-  assert.equal(reversePose.forwardZ, -1);
+  assert.equal(outboundPose.leftX, 1);
+  assert.equal(reversePose.leftX, -1, "the route-local return pose mirrors the lateral lane side without changing source lane data");
   assert.equal(network.edges[0].lanes[0].direction, "forward");
   assert.equal(selected.network.edges[0].lanes[0].direction, "forward");
   assert.equal(index.outgoing.get("B").some(arc => arc.edge.id === "edge-AB" && arc.direction === "reverse"), false);
