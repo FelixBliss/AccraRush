@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { selectHighwayRouteGraph } from "../src/map/selected-road-graph.js";
 import { buildNavigationIndex, buildDirectedRoute, sampleDirectedRoute } from "../src/map/road-navigation.js";
 
-function fixture(laneCount = 1) {
+function fixture(laneCount = 1, reverseLaneCount = 0) {
   const laneId = (edge, index) => laneCount === 1 ? `lane-${edge}-forward` : `lane-${edge}-forward-${index + 1}`;
   const network = {
     id: "circle-kaneshie-test-network",
@@ -17,13 +17,19 @@ function fixture(laneCount = 1) {
       {
         id: "edge-AB", fromNodeId: "A", toNodeId: "B", lengthM: 100,
         centerline: [{ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 100 }],
-        lanes: Array.from({ length: laneCount }, (_, index) => ({ id: laneId("AB", index), direction: "forward", widthM: 3.5 })),
+        lanes: [
+          ...Array.from({ length: laneCount }, (_, index) => ({ id: laneId("AB", index), direction: "forward", widthM: 3.5 })),
+          ...Array.from({ length: reverseLaneCount }, (_, index) => ({ id: "lane-AB-reverse-" + (index + 1), direction: "reverse", widthM: 3.5 }))
+        ],
         osm: { highway: "primary", name: "Test Road", oneway: "yes", wayId: "1001" }
       },
       {
         id: "edge-BC", fromNodeId: "B", toNodeId: "C", lengthM: 100,
         centerline: [{ x: 0, y: 0, z: 100 }, { x: 0, y: 0, z: 200 }],
-        lanes: Array.from({ length: laneCount }, (_, index) => ({ id: laneId("BC", index), direction: "forward", widthM: 3.5 })),
+        lanes: [
+          ...Array.from({ length: laneCount }, (_, index) => ({ id: laneId("BC", index), direction: "forward", widthM: 3.5 })),
+          ...Array.from({ length: reverseLaneCount }, (_, index) => ({ id: "lane-BC-reverse-" + (index + 1), direction: "reverse", widthM: 3.5 }))
+        ],
         osm: { highway: "primary", name: "Test Road", oneway: "yes", wayId: "1002" }
       }
     ]
@@ -147,13 +153,14 @@ test("Circle–Kaneshie route builder and game entry are wired to the scoped cor
 });
 
 test("route-only rendering duplicates the full outbound lane count without mutating OSM", () => {
-  const { network, manifest } = fixture(3);
+  const { network, manifest } = fixture(3, 2);
   const selected = selectHighwayRouteGraph(network, manifest);
   const edge = selected.network.edges.find(item => item.id === "edge-AB");
   assert.equal(edge.lanes.filter(lane => lane.direction === "forward").length, 3);
-  assert.equal(edge.lanes.filter(lane => lane.direction === "reverse").length, 0);
+  assert.equal(edge.lanes.filter(lane => lane.direction === "reverse").length, 2);
   assert.equal(edge.routeScopedLanes.filter(lane => lane.direction === "forward").length, 3);
   assert.equal(edge.routeScopedLanes.filter(lane => lane.direction === "reverse").length, 3);
+  assert.equal(edge.routeScopedLanePolicy.sourceReturnLaneCount, 2);
   assert.equal(edge.routeScopedLanePolicy.outboundLaneCount, 3);
   assert.equal(edge.routeScopedLanePolicy.returnLaneCount, 3);
   assert.ok(edge.routeScopedLanes.filter(lane => lane.direction === "reverse")
