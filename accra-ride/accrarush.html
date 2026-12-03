@@ -320,7 +320,7 @@ function update(dt){
     const opposingNear=nearestOpposingGap<38;
     const roadClass=before.edge.osm?.highway;
     if(leadGap>6&&u.cruiseSpeed>lead.userData.speed+6&&(oneWayMultiLane||(wideTwoWay&&!opposingNear))&&["primary","secondary","tertiary","trunk"].includes(roadClass)){
-     u.overtaking=true;u.targetLateralOffset=2.1;
+     u.overtaking=true;u.targetLateralOffset=3.5;
     }
    }
   }
