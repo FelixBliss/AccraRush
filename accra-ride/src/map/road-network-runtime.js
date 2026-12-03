@@ -59,7 +59,7 @@ export async function loadRoadNetworkRuntime({
         waypoints: routeManifest.returnWaypoints,
         routeScopedOverride: routeManifest.directionPolicy?.oneWayOverride?.enabled === true ? {
           enabled: true,
-          routeId: routeManifest.routeId,
+          routeId: routeManifest.returnRouteId || routeManifest.routeId,
           scope: "route-only",
           allowOppositeDirection: true,
           edgeIds: routeManifest.steps.map(step => step.edgeId)
