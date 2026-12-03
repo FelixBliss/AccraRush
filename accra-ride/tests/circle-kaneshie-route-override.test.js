@@ -136,5 +136,5 @@ test("Circle–Kaneshie route builder and game entry are wired to the scoped cor
   assert.match(menu, /"circle-kaneshie"/);
   assert.match(menu, /circle-kaneshie-route\.json/);
   assert.match(html, /data-area-card="circle-kaneshie"/);
-  assert.match(hud, /map\.areaId===\x27circle-kaneshie\x27\?\x27CIRCLE TO KANESHIE\x27/);
+  assert.ok(hud.includes("map.areaId==='circle-kaneshie'?'CIRCLE TO KANESHIE'"));
 });
