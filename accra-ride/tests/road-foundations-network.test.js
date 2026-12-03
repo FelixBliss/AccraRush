@@ -19,7 +19,7 @@ for (const areaId of areas) {
         foundations.set(edge.id, foundation);
         assert.equal(foundation.edgeId, edge.id);
         assert.ok(foundation.measurements.horizontalLengthM > 0);
-        assert.equal(foundation.laneCentrelines.length, edge.lanes.length);
+        assert.equal(foundation.laneCentrelines.length, (edge.routeScopedLanes || edge.lanes).length);
         assert.equal(foundation.crossSection.widthProvenance, edge.roadModel.widthSource);
         assert.equal(foundation.crossSection.laneLayoutProvenance, edge.roadModel.laneLayoutSource);
         assert.equal(foundation.elevation.verified, false, "2D OSM import must not be represented as verified terrain elevation");
