@@ -153,7 +153,85 @@ for (const id of AREAS) {
     report.areas[id] = { status: "failed", errors: [error.message] };
   }
 }
-report.status = AREAS.every(id => report.areas[id]?.status === "passed") ? "passed" : "failed";
+const PLAYABLE_ROUTES = [
+  { id: "lapaz-madina", network: "lapaz.network.json", source: "lapaz-routing.network.json", route: "lapaz-madina-route.json" },
+  { id: "accra-labadi", network: "accra-central.network.json", source: "accra-central-routing.network.json", route: "accra-labadi-route.json" },
+  { id: "circle-kaneshie", network: "circle-kaneshie.network.json", source: "circle-kaneshie-routing.network.json", route: "circle-kaneshie-route.json" }
+];
+report.playableRoutes = {};
+for (const item of PLAYABLE_ROUTES) {
+  const errors = [];
+  try {
+    const [selectedDocument, sourceDocument, route] = await Promise.all([
+      readFile(ROOT + "/" + item.network, "utf8").then(JSON.parse),
+      readFile(ROOT + "/" + item.source, "utf8").then(JSON.parse),
+      readFile(ROOT + "/" + item.route, "utf8").then(JSON.parse)
+    ]);
+    const selectedEdges = new Map(selectedDocument.network.edges.map(edge => [edge.id, edge]));
+    const sourceEdges = new Map(sourceDocument.network.edges.map(edge => [edge.id, edge]));
+    const counts = { outbound: { 1: 0, 2: 0, 3: 0 }, return: { 1: 0, 2: 0, 3: 0 } };
+    if (route.lanePolicy?.enabled !== true || route.lanePolicy.scope !== "playable-route-only" ||
+        route.lanePolicy.maxLanesPerDirection !== 3 ||
+        JSON.stringify(route.lanePolicy.allowedLaneCounts) !== JSON.stringify([1, 2, 3]) ||
+        route.lanePolicy.preserveOsmSourceTags !== true || route.lanePolicy.preserveGlobalNavigation !== true) {
+      errors.push("route manifest is missing the approved one-to-three lane policy");
+    }
+    for (const [label, steps] of [["outbound", route.steps], ["return", route.returnSteps]]) {
+      for (const step of steps || []) {
+        const edge = selectedEdges.get(step.edgeId);
+        const sourceEdge = sourceEdges.get(step.edgeId);
+        if (!edge || !sourceEdge) { errors.push(label + " references missing edge " + step.edgeId); continue; }
+        if (!Array.isArray(edge.routeScopedLanes) || !edge.routeScopedLanePolicy) {
+          errors.push(step.edgeId + ": missing route-scoped lane geometry");
+          continue;
+        }
+        if (JSON.stringify(edge.lanes || []) !== JSON.stringify(sourceEdge.lanes || [])) {
+          errors.push(step.edgeId + ": source OSM lane records were modified");
+        }
+        const laneCount = edge.routeScopedLanes.filter(lane =>
+          lane.direction === step.direction || lane.direction === "both"
+        ).length;
+        if (![1, 2, 3].includes(laneCount)) {
+          errors.push(step.edgeId + ": " + label + " rendered lane count " + laneCount + " is outside 1–3");
+        } else counts[label][laneCount]++;
+        if (edge.routeScopedLanePolicy.maxLanesPerDirection !== 3 ||
+            edge.routeScopedLanePolicy.preserveSourceLaneRecords !== true ||
+            edge.routeScopedLanePolicy.preserveGlobalNavigation !== true) {
+          errors.push(step.edgeId + ": route-scoped lane policy metadata is invalid");
+        }
+      }
+    }
+    if (item.id === "circle-kaneshie") {
+      for (let i = 0; i < route.steps.length; i++) {
+        const outbound = route.steps[route.steps.length - 1 - i];
+        const returning = route.returnSteps[i];
+        const edge = selectedEdges.get(outbound.edgeId);
+        if (!edge || returning.edgeId !== outbound.edgeId) {
+          errors.push("Circle return is not the exact reversed outbound corridor");
+          continue;
+        }
+        if (edge.routeScopedLanePolicy?.outboundLaneCount !== edge.routeScopedLanePolicy?.returnLaneCount) {
+          errors.push(outbound.edgeId + ": Circle return lane count does not mirror outbound");
+        }
+      }
+    }
+    report.playableRoutes[item.id] = {
+      status: errors.length ? "failed" : "passed",
+      errors,
+      metrics: {
+        outboundSteps: route.steps.length,
+        returnSteps: route.returnSteps.length,
+        outboundLaneCountDistribution: counts.outbound,
+        returnLaneCountDistribution: counts.return,
+        routeScopedEdges: [...selectedEdges.values()].filter(edge => edge.routeScopedLanePolicy?.routeId === route.routeId).length
+      }
+    };
+  } catch (error) {
+    report.playableRoutes[item.id] = { status: "failed", errors: [error.message] };
+  }
+}
+report.status = AREAS.every(id => report.areas[id]?.status === "passed") &&
+  PLAYABLE_ROUTES.every(item => report.playableRoutes[item.id]?.status === "passed") ? "passed" : "failed";
 report.completedAt = new Date().toISOString();
 await writeFile(ROOT + "/lane-architecture-report.json", JSON.stringify(report, null, 2) + "\n");
 process.stdout.write(JSON.stringify(report, null, 2) + "\n");
