@@ -1828,5 +1828,17 @@
       "name": "La Road",
       "highway": "primary"
     }
-  ]
+  ],
+  "lanePolicy": {
+    "enabled": true,
+    "scope": "playable-route-only",
+    "maxLanesPerDirection": 3,
+    "allowedLaneCounts": [
+      1,
+      2,
+      3
+    ],
+    "preserveOsmSourceTags": true,
+    "preserveGlobalNavigation": true
+  }
 }
