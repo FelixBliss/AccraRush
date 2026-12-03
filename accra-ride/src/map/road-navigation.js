@@ -48,7 +48,7 @@ export function buildNavigationIndex(network) {
       }
     }
   }
-  return { networkId: network.id, nodes, outgoing };
+  return { networkId: network.id, nodes, outgoing, edges: new Map(network.edges.map(edge => [edge.id, edge])) };
 }
 
 export function findRoadRoute(index, startNodeId, destinationNodeId) {
@@ -204,8 +204,9 @@ export function buildClosedCircuitRoute(index, circuit) {
     segments.push({ edgeId: arc.edge.id, laneId: arc.lane.id, direction: arc.direction,
       fromNodeId: arc.from, toNodeId: arc.to, startM: distanceM,
       lengthM: geometry.lengthM, edge: arc.edge, points: geometry.points,
-      cumulative: geometry.cumulative });
-    steps.push({ edgeId: arc.edge.id, laneId: arc.lane.id, direction: arc.direction });
+      cumulative: geometry.cumulative, routeScopedOverride });
+    steps.push({ edgeId: arc.edge.id, laneId: arc.lane.id, direction: arc.direction,
+      ...(routeScopedOverride ? { routeScopedOverride: true } : {}) });
     distanceM += geometry.lengthM;
     current = arc.to;
   }
@@ -231,10 +232,27 @@ export function buildDirectedRoute(index, manifest) {
   const steps = [], segments = [];
   for (const [i, step] of manifest.steps.entries()) {
     if (step.fromNodeId !== current) throw new Error("Highway route step " + i + " is disconnected from the previous step");
-    const arc = (index.outgoing.get(current) || []).find(candidate =>
+    let arc = (index.outgoing.get(current) || []).find(candidate =>
       candidate.edge.id === step.edgeId && candidate.lane.id === step.laneId &&
       candidate.direction === step.direction && candidate.to === step.toNodeId);
-    if (!arc) throw new Error("Highway route step " + i + " is not a legal directed lane movement");
+    let routeScopedOverride = false;
+    if (!arc && manifest.routeScopedOverride?.enabled === true &&
+        manifest.routeScopedOverride.routeId === manifest.routeId &&
+        manifest.routeScopedOverride.scope === "route-only" &&
+        manifest.routeScopedOverride.allowOppositeDirection === true &&
+        manifest.routeScopedOverride.edgeIds?.includes(step.edgeId)) {
+      const edge = index.edges?.get(step.edgeId);
+      const lane = edge?.lanes?.find(item => item.id === step.laneId);
+      const expectedFrom = step.direction === "reverse" ? edge?.toNodeId : edge?.fromNodeId;
+      const expectedTo = step.direction === "reverse" ? edge?.fromNodeId : edge?.toNodeId;
+      if (edge && lane && expectedFrom === step.fromNodeId && expectedTo === step.toNodeId) {
+        // Route-local traversal overlay: source edge/lane tags and the global
+        // navigation index remain untouched. This arc exists only for this manifest.
+        arc = { edge, lane, direction: step.direction, from: step.fromNodeId, to: step.toNodeId };
+        routeScopedOverride = true;
+      }
+    }
+    if (!arc) throw new Error("Highway route step " + i + " is not a legal directed lane movement or an explicitly permitted route-scoped override");
     const geometry = geometryForDirection(arc.edge, arc.direction);
     if (!(geometry.lengthM > 0)) throw new Error("Highway route step " + i + " has no usable centreline geometry");
     segments.push({ edgeId: arc.edge.id, laneId: arc.lane.id, direction: arc.direction,
