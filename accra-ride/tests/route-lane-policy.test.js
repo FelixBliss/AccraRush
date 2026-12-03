@@ -130,7 +130,7 @@ test("playable route geometry caps every directional group at three while preser
     ],
     lanes: [
       ...lanes("forward", 5, id + "-f"),
-      ...lanes("reverse", 4, id + "-r")
+      ...lanes("reverse", 2, id + "-r")
     ],
     osm: { highway: "primary", oneway: "no", name: "Test Corridor", wayId: id }
   }));
@@ -155,7 +155,7 @@ test("playable route geometry caps every directional group at three while preser
   const index = buildNavigationIndex(selected.network);
   for (const edge of selected.network.edges) {
     assert.equal(edge.lanes.filter(lane => lane.direction === "forward").length, 5);
-    assert.equal(edge.lanes.filter(lane => lane.direction === "reverse").length, 4);
+    assert.equal(edge.lanes.filter(lane => lane.direction === "reverse").length, 2);
     assert.equal(edge.routeScopedLanes.filter(lane => lane.direction === "forward").length, 3);
     assert.equal(edge.routeScopedLanes.filter(lane => lane.direction === "reverse").length, 3);
     assert.equal(edge.routeScopedLanePolicy.maxLanesPerDirection, 3);
@@ -166,8 +166,63 @@ test("playable route geometry caps every directional group at three while preser
     ).length, 5, "global navigation must retain all source forward lanes");
     assert.equal(index.outgoing.get(edge.toNodeId).filter(arc =>
       arc.edge.id === edge.id && arc.direction === "reverse"
-    ).length, 4, "global navigation must retain all source reverse lanes");
+    ).length, 2, "global navigation must retain all source reverse lanes");
+    assert.equal(edge.routeScopedLanePolicy.matchedOutboundLaneCount, 3);
+    assert.equal(edge.routeScopedLanePolicy.laneCountMatchApplied, true);
     assert.equal(routeLaneCount(pose(edge, "forward")), 3);
     assert.equal(routeLaneCount(pose(edge, "reverse")), 3);
   }
+});
+
+test("paired return carriageways match the outbound lane count by verified physical-road identity", () => {
+  const nodes = ["A", "B", "C"].map((id, index) => ({
+    id, position: { x: 0, y: 0, z: index * 100 },
+    osm: { lat: 5.57 + index * 0.001, lon: -0.21 }
+  }));
+  const makeEdge = (id, from, to, count, physicalRoadId) => ({
+    id, fromNodeId: from, toNodeId: to, lengthM: 100,
+    centerline: [{ x: 0, y: 0, z: nodes.find(n => n.id === from).position.z },
+      { x: 0, y: 0, z: nodes.find(n => n.id === to).position.z }],
+    lanes: lanes("forward", count, id),
+    roadModel: { physicalRoadId, groupingSource: "osm:paired-oneway-carriageways" },
+    osm: { highway: "primary", oneway: "yes", wayId: id }
+  });
+  const edges = [
+    makeEdge("out-AB", "A", "B", 3, "road-AB"),
+    makeEdge("out-BC", "B", "C", 2, "road-BC"),
+    makeEdge("return-CB", "C", "B", 3, "road-BC"),
+    makeEdge("return-BA", "B", "A", 1, "road-AB")
+  ];
+  const network = { id: "paired-road-test", nodes, edges };
+  const steps = [
+    { edgeId: "out-AB", laneId: "out-AB-1", direction: "forward", fromNodeId: "A", toNodeId: "B" },
+    { edgeId: "out-BC", laneId: "out-BC-1", direction: "forward", fromNodeId: "B", toNodeId: "C" }
+  ];
+  const returnSteps = [
+    { edgeId: "return-CB", laneId: "return-CB-1", direction: "forward", fromNodeId: "C", toNodeId: "B" },
+    { edgeId: "return-BA", laneId: "return-BA-1", direction: "forward", fromNodeId: "B", toNodeId: "A" }
+  ];
+  const manifest = {
+    areaId: "lapaz", routeId: "lapaz-madina-highway", networkId: network.id,
+    closed: false, startNodeId: "A", endNodeId: "C", steps, returnSteps,
+    lanePolicy: {
+      enabled: true, scope: "playable-route-only", maxLanesPerDirection: 3,
+      allowedLaneCounts: [1, 2, 3], preserveOsmSourceTags: true, preserveGlobalNavigation: true
+    }
+  };
+  const selected = selectHighwayRouteGraph(network, manifest);
+  const returnAB = selected.network.edges.find(edge => edge.id === "return-BA");
+  const returnBC = selected.network.edges.find(edge => edge.id === "return-CB");
+  assert.equal(returnAB.lanes.length, 1);
+  assert.equal(returnAB.routeScopedLanes.length, 3);
+  assert.equal(returnAB.routeScopedLanePolicy.matchedOutboundLaneCount, 3);
+  assert.equal(returnAB.routeScopedLanePolicy.returnLaneCount, 3);
+  assert.equal(returnBC.lanes.length, 3);
+  assert.equal(returnBC.routeScopedLanes.length, 2);
+  assert.equal(returnBC.routeScopedLanePolicy.matchedOutboundLaneCount, 2);
+  assert.equal(returnBC.routeScopedLanePolicy.returnLaneCount, 2);
+  assert.equal(routeLaneCount(pose(returnAB, "forward")), 3);
+  assert.equal(routeLaneCount(pose(returnBC, "forward")), 2);
+  assert.deepEqual(returnAB.lanes, edges.find(edge => edge.id === "return-BA").lanes,
+    "route-only cloned lanes must not mutate source OSM lane records");
 });
