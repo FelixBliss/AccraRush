@@ -162,19 +162,16 @@ async function main() {
     steps.push(...leg); waypointAfterSteps.push(steps.length);
     for (const step of leg) totalDistanceM += source.edges.find(edge => edge.id === step.edgeId).lengthM;
   }
-  // Build the return direction only from OSM carriageways physically adjacent
-  // to the exact outbound corridor. Do not calculate an independent city route.
-  const outboundEdgeIds = new Set(steps.map(step => step.edgeId));
-  const outboundEdges = source.edges.filter(edge => outboundEdgeIds.has(edge.id));
-  const outboundRoadNames = new Set(steps.map(step => normalise(step.name)).filter(Boolean));
-  const corridorEdgeIds = new Set(source.edges
-    .filter(edge => {
-      const name = normalise(edge.osm?.name);
-      return (!name || outboundRoadNames.has(name)) &&
-        isInsideApprovedCorridor(edge, outboundEdges, 85);
-    })
-    .map(edge => edge.id));
-  for (const id of outboundEdgeIds) corridorEdgeIds.add(id);
+  // Return legs may use only the outbound physical-road IDs. Paired
+  // one-way carriageways share a physicalRoadId; two-way roads use their
+  // opposite legal lane arcs. Do not admit nearby parallel streets.
+  const outboundPhysicalRoadIds = new Set(steps.map(step =>
+    source.edges.find(edge => edge.id === step.edgeId)?.roadModel?.physicalRoadId
+  ).filter(Boolean));
+  if (!outboundPhysicalRoadIds.size) throw new Error("Outbound route has no physical-road provenance");
+  const corridorEdgeIds = new Set(source.edges.filter(edge =>
+    outboundPhysicalRoadIds.has(edge.roadModel?.physicalRoadId)
+  ).map(edge => edge.id));
   const returnSteps = [], returnWaypointAfterSteps = [0];
   let returnDistanceM = 0;
   for (let i = snapped.length - 1; i > 0; i--) {
