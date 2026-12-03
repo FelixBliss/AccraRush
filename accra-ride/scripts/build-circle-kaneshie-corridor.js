@@ -8,6 +8,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { buildNavigationIndex } from "../src/map/road-navigation.js";
 import { selectHighwayRouteGraph } from "../src/map/selected-road-graph.js";
+import { PLAYABLE_ROUTE_LANE_POLICY } from "../src/map/route-lane-policy.js";
 
 const ROOT = "accra-ride/data/osm";
 const NETWORK_PATH = ROOT + "/circle-kaneshie-routing.network.json";
@@ -140,6 +141,7 @@ async function main() {
     title: "Circle to Kaneshie",
     direction: "Kwame Nkrumah Circle → Kaneshie",
     closed: false,
+    lanePolicy: PLAYABLE_ROUTE_LANE_POLICY,
     startNodeId: snapped[0].nodeId,
     endNodeId: snapped[1].nodeId,
     routeReference: waypointDocument.routeReference || null,
