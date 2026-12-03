@@ -489,7 +489,7 @@ export function selectHighwayRouteGraph(sourceNetwork, manifest) {
     for (const step of manifest.steps) {
       const edge = sourceEdges.get(step.edgeId);
       const physicalRoadId = edge?.roadModel?.physicalRoadId;
-      if (!physicalRoadId) continue;
+      if (!physicalRoadId || edge.roadModel?.groupingSource !== "osm:paired-oneway-carriageways") continue;
       const count = Math.min(PLAYABLE_ROUTE_LANE_POLICY.maxLanesPerDirection,
         (edge.lanes || []).filter(item => item.direction === step.direction || item.direction === "both").length);
       if (!count) continue;
@@ -541,7 +541,8 @@ export function selectHighwayRouteGraph(sourceNetwork, manifest) {
           const returnStep = manifest.returnSteps.find(item => item.edgeId === edge.id);
           const physicalRoadId = edge.roadModel?.physicalRoadId;
           const outboundCountSet = physicalRoadId ? outboundCountsByPhysicalRoad.get(physicalRoadId) : null;
-          const pairedOutboundCount = outboundCountSet?.size === 1 ? [...outboundCountSet][0] : null;
+          const pairedOutboundCount = edge.roadModel?.groupingSource === "osm:paired-oneway-carriageways" &&
+            outboundCountSet?.size === 1 ? [...outboundCountSet][0] : null;
           let matchedOutboundLaneCount = null;
           let laneCountMatchApplied = false;
           if (routeScopedOverrideEnabled && outboundStep && returnStep) {
