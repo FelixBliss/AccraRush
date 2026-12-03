@@ -163,7 +163,8 @@ function measureAlignment(points) {
 }
 
 function resolveCrossSection(edge, options) {
-  const lanes = Array.isArray(edge.lanes) ? edge.lanes : [];
+  const lanes = Array.isArray(edge.routeScopedLanes) ? edge.routeScopedLanes :
+    Array.isArray(edge.lanes) ? edge.lanes : [];
   if (!lanes.length) throw new Error("RD-03 requires RD-02 lane records; no lane width may be fabricated");
   for (const lane of lanes) {
     if (!finite(lane.widthM) || lane.widthM <= 0 ||
