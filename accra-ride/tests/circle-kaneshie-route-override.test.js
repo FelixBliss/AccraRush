@@ -123,6 +123,7 @@ test("Circle–Kaneshie route builder and game entry are wired to the scoped cor
   const runtime = await readFile(new URL("../src/map/road-network-runtime.js", import.meta.url), "utf8");
   const menu = await readFile(new URL("../src/ui/phase-2-navigation.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../accrarush.html", import.meta.url), "utf8");
+  const hud = await readFile(new URL("../src/ui/standalone-game-hud.js", import.meta.url), "utf8");
   assert.match(importer, /id: "circle-kaneshie"/);
   assert.match(importer, /area\.id \+ "\-routing\.network\.json"/);
   assert.match(builder, /\[\.\.\.outbound\.steps\]\.reverse\(\)/,
@@ -135,4 +136,5 @@ test("Circle–Kaneshie route builder and game entry are wired to the scoped cor
   assert.match(menu, /"circle-kaneshie"/);
   assert.match(menu, /circle-kaneshie-route\.json/);
   assert.match(html, /data-area-card="circle-kaneshie"/);
+  assert.match(hud, /map\.areaId===\x27circle-kaneshie\x27\?\x27CIRCLE TO KANESHIE\x27/);
 });
