@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { routeLaneCount, routeRightLaneOffset } from "../src/map/route-lane-policy.js";
 import { buildRoadFoundation } from "../src/map/road-foundations.js";
 
@@ -96,4 +97,17 @@ test("right-side overtaking adjustment is clamped to the mapped lane envelope", 
   const adjusted = routeRightLaneOffset(sampled, 0, 99);
   assert.equal(rightmost, -1.75);
   assert.equal(adjusted, 1.75);
+});
+
+test("gameplay and route previews consistently communicate right-hand traffic", async () => {
+  const html = await readFile(new URL("../accrarush.html", import.meta.url), "utf8");
+  const menu = await readFile(new URL("../src/ui/phase-2-navigation.js", import.meta.url), "utf8");
+  assert.match(html, /routeRightLaneOffset/);
+  assert.match(html, /roadLaneOffset\(u\.pose,u\.laneIndex,u\.lateralOffset\|\|0\)/);
+  assert.match(html, /routeLaneCount\(u\.pose\)/);
+  assert.match(html, /Follow the road · Keep right/);
+  assert.match(html, /Manual steering · Keep right on the main road/);
+  assert.doesNotMatch(html, /Keep left/);
+  assert.doesNotMatch(menu, /Keep left/);
+  assert.match(menu, /Keep right/);
 });
