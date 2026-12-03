@@ -6,10 +6,11 @@
   let selectedArea="accra-central",selectedRoute="osm-free-drive",selectedPaint="taxi-yellow";
   // Accra–Labadi is the default map for new setups. Preserve an existing v2
   // area choice when the player has already saved their setup.
-  try{const saved=JSON.parse(localStorage.getItem("accrarush.setup")||"{}");if(saved.version===2){if(["accra-central","lapaz"].includes(saved.area))selectedArea=saved.area;if(typeof saved.route==="string")selectedRoute=saved.route;if(Object.hasOwn(validPaints,saved.paint))selectedPaint=saved.paint}}catch{}
+  try{const saved=JSON.parse(localStorage.getItem("accrarush.setup")||"{}");if(saved.version===2){if(["accra-central","circle-kaneshie","lapaz"].includes(saved.area))selectedArea=saved.area;if(typeof saved.route==="string")selectedRoute=saved.route;if(Object.hasOwn(validPaints,saved.paint))selectedPaint=saved.paint}}catch{}
   const vehicleName="Toyota Corolla Taxi";
   const areaInfo={
     "accra-central":{n:"Accra to Labadi",d:"Drive the selected Accra–Labadi corridor via Ring Road East and La Road.",df:2},
+    "circle-kaneshie":{n:"Circle to Kaneshie",d:"Drive the verified Circle–Kaneshie corridor in either direction, using the same physical OSM road edges.",df:2},
     "lapaz":{n:"Lapaz to Madina",d:"Follow the selected OpenStreetMap highway route from Lapaz to Madina, with the current route traced on the selection map.",df:3}
   };
   // Directed one-way road loops. Each edge is ordered from its origin to its destination.
@@ -20,6 +21,11 @@
       title:"ACCRA TO LABADI · OPENSTREETMAP ROAD CORRIDOR",
       nodes:{},edges:[],
       routes:[{id:"osm-free-drive",label:"Accra to Labadi",nodes:[],edges:[],difficulty:"Loading verified OSM corridor…"}]
+    },
+    "circle-kaneshie":{
+      title:"CIRCLE TO KANESHIE · SAME-CORRIDOR OSM ROUTE",
+      nodes:{},edges:[],
+      routes:[{id:"osm-free-drive",label:"Circle to Kaneshie",nodes:[],edges:[],difficulty:"Loading verified OSM corridor…"}]
     },
     "lapaz":{
       title:"LAPAZ TO MADINA",
@@ -37,7 +43,7 @@
     // Draws the exact selected OSM route graph loaded from its route manifest.
     const model=network.mapModel,svg=document.createElementNS(mapSvgNS,"svg");
     svg.setAttribute("viewBox","0 0 360 210");svg.setAttribute("preserveAspectRatio","xMidYMid meet");
-    svg.setAttribute("role","img");svg.setAttribute("aria-label",(area==="lapaz"?"Verified Lapaz–Madina highway corridor":"Verified Accra–Labadi highway corridor")+" for "+(areaInfo[area]?.n||area));
+    svg.setAttribute("role","img");svg.setAttribute("aria-label",(area==="lapaz"?"Verified Lapaz–Madina highway corridor":area==="circle-kaneshie"?"Verified Circle–Kaneshie same-corridor route":"Verified Accra–Labadi highway corridor")+" for "+(areaInfo[area]?.n||area));
     const b=model.bounds,pad=18,w=360-pad*2,h=196-pad*2;
     const scale=Math.min(w/Math.max(1,b.maxX-b.minX),h/Math.max(1,b.maxZ-b.minZ));
     const ox=pad+(w-(b.maxX-b.minX)*scale)/2,oy=pad+(h-(b.maxZ-b.minZ)*scale)/2;
@@ -46,7 +52,7 @@
     const connectors=model.roads.filter(r=>r.role!=="route"),routes=model.roads.filter(r=>r.role==="route");
     if(connectors.length)svgNode("path",{d:pathFor(connectors),fill:"none",stroke:"#8aa3b2","stroke-width":1.2,"stroke-linecap":"round","stroke-linejoin":"round",opacity:.85,"data-layer":"connectors"},svg);
     svgNode("path",{d:pathFor(routes),fill:"none",stroke:"#f2bd42","stroke-width":1.9,"stroke-linecap":"round","stroke-linejoin":"round","data-layer":"routes"},svg);
-    if(area==="accra-central"&&network.previewDirections){
+    if((area==="accra-central"||area==="circle-kaneshie")&&network.previewDirections){
       const start=network.nodes?.[network.previewEndpoints?.startNodeId];
       const addArrow=(edgeId,towardStart,label,color)=>{
         const road=model.roads.find(item=>item.id===edgeId);
@@ -71,7 +77,7 @@
     if(network.previewEndpoints){
       const start=network.nodes?.[network.previewEndpoints.startNodeId];
       const end=network.nodes?.[network.previewEndpoints.endNodeId];
-      for(const [node,kind,title] of [[start,"start",area==="lapaz"?"LAPAZ":"ACCRA"],[end,"finish",area==="lapaz"?"MADINA":"LABADI"]]){
+      for(const [node,kind,title] of [[start,"start",area==="lapaz"?"LAPAZ":area==="circle-kaneshie"?"CIRCLE":"ACCRA"],[end,"finish",area==="lapaz"?"MADINA":area==="circle-kaneshie"?"KANESHIE":"LABADI"]]){
         if(!node)continue;
         const [x,y]=map({x:node.x,z:node.z});
         svgNode("circle",{cx:x,cy:y,r:6,fill:kind==="start"?"#45d483":"#ff665f",stroke:"#10202a","stroke-width":2,"data-endpoint":kind},svg);
@@ -86,7 +92,7 @@
   }
   async function loadRealAreaNetworks(){
     const {selectCircuitRoadGraph,selectHighwayRouteGraph,buildMapModel}=await import("../map/selected-road-graph.js");
-    const areas=["accra-central","lapaz"];
+    const areas=["accra-central","circle-kaneshie","lapaz"];
     await Promise.all(areas.map(async area=>{
       try{
         const response=await fetch("./data/osm/"+area+".network.json?v=lapaz-madina-20261124a",{cache:"no-store"});
@@ -96,7 +102,9 @@
         const isHighway=true;
         const manifestUrl=area==="lapaz"
           ? "./data/osm/lapaz-madina-route.json?v=lapaz-madina-20261124a"
-          : "./data/osm/accra-labadi-route.json?v=route2-accra-labadi-20261126a";
+          : area==="circle-kaneshie"
+            ? "./data/osm/circle-kaneshie-route.json?v=circle-kaneshie-route-scoped-20261203a"
+            : "./data/osm/accra-labadi-route.json?v=route2-accra-labadi-20261126a";
         const manifestResponse=await fetch(manifestUrl,{cache:"no-store"});
         if(!manifestResponse.ok)throw new Error("Route manifest HTTP "+manifestResponse.status);
         const manifest=await manifestResponse.json();
@@ -113,7 +121,7 @@
           const previewIds=new Set([...manifest.steps,...(manifest.returnSteps||[])].map(step=>step.edgeId));
           mapModel.roads=mapModel.roads.filter(road=>previewIds.has(road.id));
           const points=mapModel.roads.flatMap(road=>road.centerline);
-          if(!points.length)throw new Error((area==="lapaz"?"Lapaz–Madina":"Accra–Labadi")+" map has no outbound road geometry");
+          if(!points.length)throw new Error((area==="lapaz"?"Lapaz–Madina":area==="circle-kaneshie"?"Circle–Kaneshie":"Accra–Labadi")+" map has no outbound road geometry");
           mapModel.bounds={
             minX:Math.min(...points.map(point=>point.x)),maxX:Math.max(...points.map(point=>point.x)),
             minZ:Math.min(...points.map(point=>point.z)),maxZ:Math.max(...points.map(point=>point.z))
@@ -135,8 +143,8 @@
         const route=roadNetworks[area].routes[0];
         route.nodes=[manifest.startNodeId,...manifest.steps.map(step=>step.toNodeId)];
         route.edges=[...new Set(manifest.steps.map(step=>step.edgeId))];
-        route.label=area==="lapaz"?"Lapaz to Madina":"Accra to Labadi";
-        route.difficulty=(manifest.distanceM/1000).toFixed(2)+" km · "+(area==="lapaz"?"Lapaz → Madina":"Accra → Labadi")+" · "+manifest.steps.length+" directed OSM steps";
+        route.label=area==="lapaz"?"Lapaz to Madina":area==="circle-kaneshie"?"Circle to Kaneshie":"Accra to Labadi";
+        route.difficulty=(manifest.distanceM/1000).toFixed(2)+" km · "+(area==="lapaz"?"Lapaz → Madina":area==="circle-kaneshie"?"Circle → Kaneshie":"Accra → Labadi")+" · "+manifest.steps.length+" directed OSM steps";
         roadNetworks[area].nodes=Object.fromEntries(selected.nodes.map(n=>[n.id,{x:n.position.x,z:n.position.z,label:""}]));
         roadNetworks[area].edges=selected.edges.map(e=>[e.id,e.fromNodeId,e.toNodeId]);
         const info=globalThis.document.querySelector('[data-area-map="'+area+'"]')?.closest("[data-area-card]")?.querySelector(".ar-area-title");
