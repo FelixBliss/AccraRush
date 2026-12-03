@@ -5,7 +5,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 const ROOT = "accra-ride/data/osm";
-const AREAS = ["accra-central", "lapaz"];
+const AREAS = ["accra-central", "circle-kaneshie", "lapaz"];
 const report = { validator: "independent-rd-02-lane-audit", generatedAt: new Date().toISOString(), areas: {} };
 
 function audit(id, document) {
@@ -138,7 +138,7 @@ function audit(id, document) {
 
 for (const id of AREAS) {
   try {
-    const networkFile = id === "lapaz" ? "lapaz-routing.network.json" : id + ".network.json";
+    const networkFile = id === "lapaz" || id === "circle-kaneshie" ? id + "-routing.network.json" : id + ".network.json";
     const document = JSON.parse(await readFile(ROOT + "/" + networkFile, "utf8"));
     const result = audit(id, document);
     const lanes = document.network.edges.flatMap(edge => edge.lanes || []);
