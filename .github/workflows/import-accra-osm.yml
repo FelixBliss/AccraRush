@@ -163,6 +163,7 @@ jobs:
             accra-ride/data/osm/accra-labadi-route.json
             accra-ride/data/osm/circle-kaneshie.network.json
             accra-ride/data/osm/circle-kaneshie-routing.network.json
+            accra-ride/data/osm/circle-kaneshie.features.json
             accra-ride/data/osm/circle-kaneshie-route.json
             accra-ride/data/osm/lapaz.network.json
             accra-ride/data/osm/lapaz-routing.network.json
@@ -193,7 +194,7 @@ jobs:
             git add accra-ride/data/osm/lane-architecture-report.json
           fi
           if [ "$IMPORT_OUTCOME" = "success" ] && [ "$TEST_OUTCOME" = "success" ] && [ "$AUDIT_OUTCOME" = "success" ] && [ "$LANE_AUDIT_OUTCOME" = "success" ] && [ "$ROUTE_OUTCOME" = "success" ] && [ "$ROUTE2_OUTCOME" = "success" ] && [ "$ROUTE3_OUTCOME" = "success" ]; then
-            git add accra-ride/data/osm/accra-central.network.json accra-ride/data/osm/accra-central.features.json accra-ride/data/osm/circle-kaneshie.network.json accra-ride/data/osm/circle-kaneshie-route.json accra-ride/data/osm/lapaz.network.json accra-ride/data/osm/lapaz-madina-route.json accra-ride/data/osm/accra-labadi-route.json accra-ride/data/osm/lapaz.features.json accra-ride/data/osm/lapaz-madina-sections.json
+            git add accra-ride/data/osm/accra-central.network.json accra-ride/data/osm/accra-central.features.json accra-ride/data/osm/circle-kaneshie.network.json accra-ride/data/osm/circle-kaneshie.features.json accra-ride/data/osm/circle-kaneshie-route.json accra-ride/data/osm/lapaz.network.json accra-ride/data/osm/lapaz-madina-route.json accra-ride/data/osm/accra-labadi-route.json accra-ride/data/osm/lapaz.features.json accra-ride/data/osm/lapaz-madina-sections.json
           fi
           # Keep failed/temporary generated outputs out of the commit while allowing
           # accepted reports and datasets to be committed and pushed safely.
