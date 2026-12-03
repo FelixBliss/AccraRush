@@ -26,7 +26,7 @@ test("playable AccraRush scene loads the selected OSM graph and drives along sam
   assert.doesNotMatch(gameplaySource, /for\(let i=0;i<16;i\+\+\)\{addTraffic/);
 });
 
-test("main menu previews are loaded from both real OSM datasets, not placeholder loops", async () => {
+test("main menu previews are loaded from all three real OSM datasets, not placeholder loops", async () => {
   const menu = await readFile(new URL("../src/ui/phase-2-navigation.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../accrarush.html", import.meta.url), "utf8");
   assert.match(menu, /loadRealAreaNetworks/);
@@ -36,6 +36,7 @@ test("main menu previews are loaded from both real OSM datasets, not placeholder
   assert.match(menu, /selectHighwayRouteGraph\(net,manifest\)/, "Lapaz must preview the same open highway graph as gameplay");
   assert.match(menu, /lapaz-madina-route\.json/);
   assert.match(menu, /accra-labadi-route\.json/, "Route 2 must load its own route manifest");
+  assert.match(menu, /circle-kaneshie-route\.json/, "Circle–Kaneshie must load its own same-corridor route manifest");
   assert.match(menu, /buildMapModel\(selected,area\)/);
   assert.ok(menu.includes("const previewIds=new Set([...manifest.steps,...(manifest.returnSteps||[])].map(step=>step.edgeId))"), "both route previews must include outbound and return carriageways");
   assert.ok(menu.includes("mapModel.roads=mapModel.roads.filter(road=>previewIds.has(road.id))"), "the preview must render only selected corridor edges");
@@ -43,6 +44,8 @@ test("main menu previews are loaded from both real OSM datasets, not placeholder
   assert.match(menu, /Accra to Labadi/);
   assert.match(menu, /Lapaz/);
   assert.match(menu, /Lapaz to Madina/);
+  assert.match(menu, /Circle to Kaneshie/);
+  assert.match(html, /data-area-card="circle-kaneshie"[\s\S]*?<strong>Circle to Kaneshie<\/strong>/);
   assert.match(html, /data-area-card="accra-central"[\s\S]*?<strong>Accra to Labadi<\/strong>/, "the former Accra Central slot must present Route 2");
   assert.match(menu, /let selectedArea="accra-central",selectedRoute="osm-free-drive"/, "Accra–Labadi must be the default map selection");
   assert.match(menu, /saved\.version===2/, "existing saved map selections must remain supported");
@@ -65,7 +68,8 @@ test("live gameplay HUD displays the loaded OSM map and tracks the moving player
   assert.match(hud, /angle=Math\.PI\/2-Math\.atan2\(dy,dx\)/, "Lapaz must be oriented at the bottom and Madina toward the top");
   assert.match(hud, /projectWorld\(playerX,playerZ\)/, "the pointer must move with the car's actual world position");
   assert.match(hud, /rotate\(markerAngle\)/, "the vehicle pointer must rotate to the car's heading after map orientation");
-  assert.match(hud, /LAPAZ TO MADINA/, "the live minimap must use the approved corridor name");
+  assert.match(hud, /LAPAZ TO MADINA/, "the live minimap must use the approved Lapaz corridor name");
+  assert.match(hud, /CIRCLE TO KANESHIE/, "the live minimap must use the approved Circle–Kaneshie corridor name");
   assert.match(hud, /moveTo\(0,-10\)/, "the vehicle marker must have a clear forward tip");
   assert.match(runtime, /minimap\.routeEndpoints = \{/,"the live map must receive the verified route endpoints");
   assert.match(html, /setMap\(roadRuntime\.minimap\)/, "the game must pass its loaded OSM network into the HUD");
