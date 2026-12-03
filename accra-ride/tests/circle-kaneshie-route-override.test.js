@@ -1,0 +1,111 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { selectHighwayRouteGraph } from "../src/map/selected-road-graph.js";
+import { buildNavigationIndex, buildDirectedRoute } from "../src/map/road-navigation.js";
+
+function fixture() {
+  const network = {
+    id: "circle-kaneshie-test-network",
+    nodes: [
+      { id: "A", position: { x: 0, y: 0, z: 0 }, osm: { lat: 5.57, lon: -0.21 } },
+      { id: "B", position: { x: 0, y: 0, z: 100 }, osm: { lat: 5.571, lon: -0.22 } },
+      { id: "C", position: { x: 0, y: 0, z: 200 }, osm: { lat: 5.572, lon: -0.23 } }
+    ],
+    edges: [
+      {
+        id: "edge-AB", fromNodeId: "A", toNodeId: "B", lengthM: 100,
+        centerline: [{ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 100 }],
+        lanes: [{ id: "lane-AB-forward", direction: "forward", widthM: 3.5 }],
+        osm: { highway: "primary", name: "Test Road", oneway: "yes", wayId: "1001" }
+      },
+      {
+        id: "edge-BC", fromNodeId: "B", toNodeId: "C", lengthM: 100,
+        centerline: [{ x: 0, y: 0, z: 100 }, { x: 0, y: 0, z: 200 }],
+        lanes: [{ id: "lane-BC-forward", direction: "forward", widthM: 3.5 }],
+        osm: { highway: "primary", name: "Test Road", oneway: "yes", wayId: "1002" }
+      }
+    ]
+  };
+  const steps = [
+    { edgeId: "edge-AB", laneId: "lane-AB-forward", direction: "forward", fromNodeId: "A", toNodeId: "B" },
+    { edgeId: "edge-BC", laneId: "lane-BC-forward", direction: "forward", fromNodeId: "B", toNodeId: "C" }
+  ];
+  const returnSteps = [...steps].reverse().map(step => ({
+    edgeId: step.edgeId, laneId: step.laneId,
+    direction: "reverse", fromNodeId: step.toNodeId, toNodeId: step.fromNodeId
+  }));
+  const manifest = {
+    schemaVersion: 1, areaId: "circle-kaneshie", routeId: "circle-kaneshie",
+    networkId: network.id, title: "Circle to Kaneshie", closed: false,
+    startNodeId: "A", endNodeId: "C", steps, returnSteps,
+    directionPolicy: {
+      mode: "same-corridor-reversible",
+      oneWayOverride: {
+        enabled: true, scope: "This playable game route only",
+        preserveOsmSourceTags: true, preserveSourceGeometry: true,
+        doNotChangeGlobalRoadGraph: true,
+        doNotEnableReverseTravelForAiOrFreeDrive: true
+      }
+    }
+  };
+  return { network, manifest };
+}
+
+test("Circle–Kaneshie permits reverse traversal only through its explicit route-scoped overlay", () => {
+  const { network, manifest } = fixture();
+  const selected = selectHighwayRouteGraph(network, manifest);
+  const index = buildNavigationIndex(selected.network);
+  const outbound = buildDirectedRoute(index, {
+    networkId: manifest.networkId, routeId: manifest.routeId, closed: false,
+    startNodeId: manifest.startNodeId, endNodeId: manifest.endNodeId, steps: manifest.steps
+  });
+  const returning = buildDirectedRoute(index, {
+    networkId: manifest.networkId, routeId: manifest.routeId, closed: false,
+    startNodeId: manifest.endNodeId, endNodeId: manifest.startNodeId,
+    steps: manifest.returnSteps,
+    routeScopedOverride: {
+      enabled: true, routeId: manifest.routeId, scope: "route-only",
+      allowOppositeDirection: true, edgeIds: manifest.steps.map(step => step.edgeId)
+    }
+  });
+
+  assert.deepEqual(returning.steps.map(step => step.edgeId), outbound.steps.map(step => step.edgeId).reverse());
+  assert.deepEqual(returning.steps.map(step => step.direction), ["reverse", "reverse"]);
+  assert.ok(returning.steps.every(step => step.routeScopedOverride === true));
+  assert.equal(returning.distanceM, outbound.distanceM);
+  assert.equal(network.edges[0].lanes[0].direction, "forward");
+  assert.equal(selected.network.edges[0].lanes[0].direction, "forward");
+  assert.equal(index.outgoing.get("B").some(arc => arc.edge.id === "edge-AB" && arc.direction === "reverse"), false);
+  assert.equal(index.outgoing.get("C").length, 0);
+});
+
+test("Circle–Kaneshie reverse traversal is rejected without the route-scoped override", () => {
+  const { network, manifest } = fixture();
+  const selected = selectHighwayRouteGraph(network, manifest);
+  const index = buildNavigationIndex(selected.network);
+  assert.throws(() => buildDirectedRoute(index, {
+    networkId: manifest.networkId, routeId: manifest.routeId, closed: false,
+    startNodeId: manifest.endNodeId, endNodeId: manifest.startNodeId,
+    steps: manifest.returnSteps
+  }), /not a legal directed lane movement/);
+});
+
+test("Circle–Kaneshie selector rejects any return sequence that is not the exact reverse of outbound", () => {
+  const { network, manifest } = fixture();
+  manifest.returnSteps[0] = { ...manifest.returnSteps[0], edgeId: "edge-AB" };
+  assert.throws(() => selectHighwayRouteGraph(network, manifest), /exact reversed outbound edge\/lane sequence/);
+});
+
+test("route-scoped override does not relax unrelated route or lane legality", () => {
+  const { network, manifest } = fixture();
+  const selected = selectHighwayRouteGraph(network, manifest);
+  const index = buildNavigationIndex(selected.network);
+  assert.throws(() => buildDirectedRoute(index, {
+    networkId: manifest.networkId, routeId: "another-route", closed: false,
+    startNodeId: "C", endNodeId: "A", steps: manifest.returnSteps,
+    routeScopedOverride: {
+      enabled: true, routeId: "another-route", scope: "route-only",
+      allowOppositeDirection: true, edgeIds: manifest.steps.map(step => step.edgeId)
+    }
+  }), /not a legal directed lane movement/);
+});
