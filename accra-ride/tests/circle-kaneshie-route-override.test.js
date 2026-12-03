@@ -116,3 +116,23 @@ test("route-scoped override does not relax unrelated route or lane legality", ()
     }
   }), /not a legal directed lane movement/);
 });
+
+test("Circle–Kaneshie route builder and game entry are wired to the scoped corridor", async () => {
+  const builder = await readFile(new URL("../scripts/build-circle-kaneshie-corridor.js", import.meta.url), "utf8");
+  const importer = await readFile(new URL("../scripts/import-osm-areas.js", import.meta.url), "utf8");
+  const runtime = await readFile(new URL("../src/map/road-network-runtime.js", import.meta.url), "utf8");
+  const menu = await readFile(new URL("../src/ui/phase-2-navigation.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../accrarush.html", import.meta.url), "utf8");
+  assert.match(importer, /id: "circle-kaneshie"/);
+  assert.match(importer, /circle-kaneshie-routing\.network\.json/);
+  assert.match(builder, /\[\.\.\.outbound\.steps\]\.reverse\(\)/,
+    "the return builder must reverse the exact outbound physical edge sequence");
+  assert.match(builder, /direction: step\.direction === "forward" \? "reverse" : "forward"/);
+  assert.match(builder, /selectHighwayRouteGraph\(source, route\)/);
+  assert.match(runtime, /"circle-kaneshie"/);
+  assert.match(runtime, /circle-kaneshie-route\.json/);
+  assert.match(runtime, /routeScopedOverride/);
+  assert.match(menu, /"circle-kaneshie"/);
+  assert.match(menu, /circle-kaneshie-route\.json/);
+  assert.match(html, /data-area-card="circle-kaneshie"/);
+});
