@@ -9,6 +9,7 @@ Source: [Geofabrik Ghana OSM extract](https://download.geofabrik.de/africa/ghana
 | Area | South | West | North | East |
 |---|---:|---:|---:|---:|
 | Accra–Labadi (Route 2) | 5.535 | -0.215 | 5.585 | -0.125 |
+| Circle–Kaneshie | 5.562 | -0.252 | 5.584 | -0.210 |
 | Lapaz | 5.595 | -0.295 | 5.665 | -0.215 |
 
 The workflow downloads the Ghana PBF once, installs Osmium, then extracts each area with the `complete_ways` strategy. Osmium exports line geometries as GeoJSONSeq; the importer converts those features into the existing AccraRush graph contract. No Overpass endpoint or tile request is used.
@@ -29,7 +30,8 @@ Or manually run **Import Accra OSM road networks** in GitHub Actions on `feature
 ## Outputs
 
 - `accra-central.network.json` and `lapaz.network.json`: generated selected-corridor road graph datasets. The `accra-central` package ID is retained for compatibility but now represents Route 2 Accra–Labadi.
-- `accra-labadi-route.json`: legal directed outbound and return route steps for Route 2, generated from `accra-central-routing.network.json` using the Google Maps endpoint pins and named-road checks.\n- `circle-kaneshie-route.json`: one legal OSM outbound path plus a return that reverses the exact same physical edge/lane sequence; reverse traversal is an explicit route-only gameplay overlay and never rewrites OSM one-way tags or global AI/free-drive lane legality.\n- `circle-kaneshie.network.json` and `circle-kaneshie-routing.network.json`: selected playable graph and full source routing graph for the Circle–Kaneshie area.
+- `accra-labadi-route.json`: legal directed outbound and return route steps for Route 2, generated from `accra-central-routing.network.json` using the Google Maps endpoint pins and named-road checks.
+- `circle-kaneshie-route.json`: one legal OSM outbound path plus a return that reverses the exact same physical edge/lane sequence; reverse traversal is an explicit route-only gameplay overlay and never rewrites OSM one-way tags or global AI/free-drive lane legality.\n- `circle-kaneshie.network.json` and `circle-kaneshie-routing.network.json`: selected playable graph and full source routing graph for the Circle–Kaneshie area.
 - `accra-central.osm.pbf` and `lapaz.osm.pbf`: bounded source extracts.
 - `import-report.json`: source, bounds, way/node/edge counts, components, junctions, dead ends and road classes.
 - `independent-validation-report.json`: separately computed bounds, geometry, connectivity, coverage, junction, lane-direction and route-reachability audit.
