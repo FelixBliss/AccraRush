@@ -38,7 +38,7 @@ function pointSegmentDistance(point, a, b) {
 
 function isInsideApprovedCorridor(edge, outboundEdges, radiusM = 85) {
   const highway = edge.osm?.highway;
-  const effectiveRadiusM = ["primary", "primary_link", "trunk", "trunk_link"].includes(highway)
+  const effectiveRadiusM = ["motorway", "motorway_link", "primary", "primary_link", "trunk", "trunk_link"].includes(highway)
     ? Math.max(radiusM, 300) : radiusM;
   const line = edge.centerline || [];
   if (line.length < 2 || !outboundEdges.length) return false;
@@ -46,6 +46,18 @@ function isInsideApprovedCorridor(edge, outboundEdges, radiusM = 85) {
     const reference = referenceEdge.centerline || [];
     for (let i = 1; i < reference.length; i++) {
       if (pointSegmentDistance(point, reference[i - 1], reference[i]) <= effectiveRadiusM) return true;
+    }
+    return false;
+  }));
+}
+
+function isShortAdjacentConnector(edge, outboundEdges, maxDistanceM = 35, maxLengthM = 40) {
+  const line = edge.centerline || [];
+  if (!(edge.lengthM > 0 && edge.lengthM <= maxLengthM) || line.length < 2 || !outboundEdges.length) return false;
+  return line.every(point => outboundEdges.some(referenceEdge => {
+    const reference = referenceEdge.centerline || [];
+    for (let i = 1; i < reference.length; i++) {
+      if (pointSegmentDistance(point, reference[i - 1], reference[i]) <= maxDistanceM) return true;
     }
     return false;
   }));
@@ -172,7 +184,13 @@ async function main() {
   const outboundRoadNames = new Set(steps.map(step => normalise(step.name)).filter(Boolean));
   const corridorEdgeIds = new Set(source.edges.filter(edge => {
     const name = normalise(edge.osm?.name);
-    return (!name || outboundRoadNames.has(name)) && isInsideApprovedCorridor(edge, outboundEdges, 85);
+    const matchesRoadIdentity = !name || outboundRoadNames.has(name);
+    const followsNamedCorridor = matchesRoadIdentity && isInsideApprovedCorridor(edge, outboundEdges, 85);
+    // Interchange ramps can curve well outside the ordinary carriageway envelope.
+    // Retain mapped motorway links within that wider envelope, and admit only very
+    // short (<=40 m), tightly adjacent named connectors needed to join the same road.
+    const shortAdjacentConnector = isShortAdjacentConnector(edge, outboundEdges, 35, 40);
+    return followsNamedCorridor || shortAdjacentConnector;
   }).map(edge => edge.id));
   for (const id of outboundEdgeIds) corridorEdgeIds.add(id);
   const returnSteps = [];
