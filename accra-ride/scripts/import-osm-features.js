@@ -12,6 +12,7 @@ import { classifyFeature, projectToLocal } from "../src/map/road-features.js";
 
 const AREAS = [
   { id: "accra-central", bounds: { south: 5.535, west: -0.215, north: 5.585, east: -0.125 } },
+  { id: "circle-kaneshie", bounds: { south: 5.562, west: -0.252, north: 5.584, east: -0.210 } },
   { id: "lapaz", bounds: { south: 5.595, west: -0.295, north: 5.700, east: -0.145 } }
 ];
 const PBF = process.env.OSM_PBF_PATH || "accra-ride/data/osm/ghana-latest.osm.pbf";
