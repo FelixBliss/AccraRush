@@ -46,6 +46,10 @@ function fixture(laneCount = 1, reverseLaneCount = 0) {
     schemaVersion: 1, areaId: "circle-kaneshie", routeId: "circle-kaneshie",
     networkId: network.id, title: "Circle to Kaneshie", closed: false,
     startNodeId: "A", endNodeId: "C", steps, returnSteps,
+    lanePolicy: {
+      enabled: true, scope: "playable-route-only", maxLanesPerDirection: 3,
+      allowedLaneCounts: [1, 2, 3], preserveOsmSourceTags: true, preserveGlobalNavigation: true
+    },
     directionPolicy: {
       mode: "same-corridor-reversible",
       oneWayOverride: {
@@ -153,14 +157,15 @@ test("Circle–Kaneshie route builder and game entry are wired to the scoped cor
 });
 
 test("route-only rendering duplicates the full outbound lane count without mutating OSM", () => {
-  const { network, manifest } = fixture(3, 2);
+  const { network, manifest } = fixture(5, 4);
   const selected = selectHighwayRouteGraph(network, manifest);
   const edge = selected.network.edges.find(item => item.id === "edge-AB");
-  assert.equal(edge.lanes.filter(lane => lane.direction === "forward").length, 3);
-  assert.equal(edge.lanes.filter(lane => lane.direction === "reverse").length, 2);
+  assert.equal(edge.lanes.filter(lane => lane.direction === "forward").length, 5);
+  assert.equal(edge.lanes.filter(lane => lane.direction === "reverse").length, 4);
   assert.equal(edge.routeScopedLanes.filter(lane => lane.direction === "forward").length, 3);
   assert.equal(edge.routeScopedLanes.filter(lane => lane.direction === "reverse").length, 3);
-  assert.equal(edge.routeScopedLanePolicy.sourceReturnLaneCount, 2);
+  assert.equal(edge.routeScopedLanePolicy.sourceLaneCounts.reverse, 4);
+  assert.equal(edge.routeScopedLanePolicy.sourceLaneCounts.forward, 5);
   assert.equal(edge.routeScopedLanePolicy.outboundLaneCount, 3);
   assert.equal(edge.routeScopedLanePolicy.returnLaneCount, 3);
   assert.ok(edge.routeScopedLanes.filter(lane => lane.direction === "reverse")
