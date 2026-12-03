@@ -294,7 +294,8 @@ export function sampleDirectedRoute(route, distanceM) {
     headingRad, forwardX, forwardZ,
     leftX: forwardZ, leftZ: -forwardX,
     edge: segment.edge, edgeId: segment.edgeId, laneId: segment.laneId,
-    direction: segment.direction, progressM: local, routeProgressM: wrapped
+    direction: segment.direction, routeScopedOverride: Boolean(segment.routeScopedOverride),
+    progressM: local, routeProgressM: wrapped
   };
 }
 
