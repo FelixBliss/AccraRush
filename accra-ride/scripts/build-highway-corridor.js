@@ -7,6 +7,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { buildNavigationIndex } from "../src/map/road-navigation.js";
 import { selectHighwayRouteGraph } from "../src/map/selected-road-graph.js";
+import { PLAYABLE_ROUTE_LANE_POLICY } from "../src/map/route-lane-policy.js";
 
 const NETWORK_PATH = "accra-ride/data/osm/lapaz-routing.network.json";
 const WAYPOINT_PATH = "accra-ride/data/osm/lapaz-madina-waypoints.json";
@@ -212,6 +213,7 @@ async function main() {
     schemaVersion: 1, routeId: "lapaz-madina-highway", networkId: source.id,
     title: "Lapaz to Madina", direction: "Lapaz → Madina",
     closed: false, startNodeId: snapped[0].nodeId, endNodeId: snapped.at(-1).nodeId,
+    lanePolicy: PLAYABLE_ROUTE_LANE_POLICY,
     routeReference: waypointDoc.routeReference || null,
     renderZones: waypointDoc.renderZones || [],
     distanceM: Math.round(totalDistanceM), stepCount: steps.length, namedRoads,
