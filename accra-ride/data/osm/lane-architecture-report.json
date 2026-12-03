@@ -1,6 +1,6 @@
 {
   "validator": "independent-rd-02-lane-audit",
-  "generatedAt": "2026-12-03T22:55:43.928Z",
+  "generatedAt": "2026-12-03T23:09:39.470Z",
   "areas": {
     "accra-central": {
       "status": "passed",
@@ -659,6 +659,65 @@
       }
     }
   },
+  "playableRoutes": {
+    "lapaz-madina": {
+      "status": "passed",
+      "errors": [],
+      "metrics": {
+        "outboundSteps": 125,
+        "returnSteps": 112,
+        "outboundLaneCountDistribution": {
+          "1": 21,
+          "2": 45,
+          "3": 59
+        },
+        "returnLaneCountDistribution": {
+          "1": 19,
+          "2": 42,
+          "3": 51
+        },
+        "routeScopedEdges": 199
+      }
+    },
+    "accra-labadi": {
+      "status": "passed",
+      "errors": [],
+      "metrics": {
+        "outboundSteps": 80,
+        "returnSteps": 113,
+        "outboundLaneCountDistribution": {
+          "1": 0,
+          "2": 49,
+          "3": 31
+        },
+        "returnLaneCountDistribution": {
+          "1": 3,
+          "2": 65,
+          "3": 45
+        },
+        "routeScopedEdges": 193
+      }
+    },
+    "circle-kaneshie": {
+      "status": "passed",
+      "errors": [],
+      "metrics": {
+        "outboundSteps": 97,
+        "returnSteps": 97,
+        "outboundLaneCountDistribution": {
+          "1": 40,
+          "2": 42,
+          "3": 15
+        },
+        "returnLaneCountDistribution": {
+          "1": 40,
+          "2": 42,
+          "3": 15
+        },
+        "routeScopedEdges": 97
+      }
+    }
+  },
   "status": "passed",
-  "completedAt": "2026-12-03T22:55:44.639Z"
+  "completedAt": "2026-12-03T23:09:40.266Z"
 }

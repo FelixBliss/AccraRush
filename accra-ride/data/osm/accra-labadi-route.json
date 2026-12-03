@@ -7,6 +7,18 @@
   "closed": false,
   "startNodeId": "osm-node-5.5593184_-0.1974157",
   "endNodeId": "osm-node-5.5643273_-0.1389849",
+  "lanePolicy": {
+    "enabled": true,
+    "scope": "playable-route-only",
+    "maxLanesPerDirection": 3,
+    "allowedLaneCounts": [
+      1,
+      2,
+      3
+    ],
+    "preserveOsmSourceTags": true,
+    "preserveGlobalNavigation": true
+  },
   "routeReference": {
     "provider": "Google Maps",
     "primaryRoute": "via Ring Road East and La Road",
@@ -1828,17 +1840,5 @@
       "name": "La Road",
       "highway": "primary"
     }
-  ],
-  "lanePolicy": {
-    "enabled": true,
-    "scope": "playable-route-only",
-    "maxLanesPerDirection": 3,
-    "allowedLaneCounts": [
-      1,
-      2,
-      3
-    ],
-    "preserveOsmSourceTags": true,
-    "preserveGlobalNavigation": true
-  }
+  ]
 }

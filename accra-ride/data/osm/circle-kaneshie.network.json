@@ -21,7 +21,7 @@
       "provider": "OpenStreetMap via Geofabrik",
       "license": "ODbL-1.0",
       "attribution": "© OpenStreetMap contributors",
-      "retrievedAt": "2026-12-03T22:52:13.396Z",
+      "retrievedAt": "2026-12-03T23:07:40.736Z",
       "bounds": {
         "south": 5.562,
         "west": -0.252,
@@ -1352,14 +1352,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -1486,14 +1496,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 3,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 3,
+            "reverse": 3,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 3,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -1620,14 +1640,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 3,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 3,
+            "reverse": 3,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 3,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -1754,14 +1784,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 3,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 3,
+            "reverse": 3,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 3,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -1871,14 +1911,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -2005,14 +2055,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 3,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 3,
+            "reverse": 3,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 3,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -2121,11 +2181,6 @@
             "widthM": 3.5
           },
           {
-            "id": "osm-way-w515142034-segment-0-forward-4",
-            "direction": "forward",
-            "widthM": 3.5
-          },
-          {
             "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-0-forward-1:reverse",
             "direction": "reverse",
             "widthM": 3.5,
@@ -2145,25 +2200,28 @@
             "widthM": 3.5,
             "routeScopedOverride": true,
             "sourceLaneId": "osm-way-w515142034-segment-0-forward-3"
-          },
-          {
-            "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-0-forward-4:reverse",
-            "direction": "reverse",
-            "widthM": 3.5,
-            "routeScopedOverride": true,
-            "sourceLaneId": "osm-way-w515142034-segment-0-forward-4"
           }
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 4,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 3,
+            "reverse": 3,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 4,
-          "sourceReturnLaneCount": 0,
-          "outboundLaneCount": 4,
-          "returnLaneCount": 4,
-          "preserveSourceLaneRecords": true
+          "outboundLaneCount": 3,
+          "returnLaneCount": 3,
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -2272,11 +2330,6 @@
             "widthM": 3.5
           },
           {
-            "id": "osm-way-w515142034-segment-1-forward-4",
-            "direction": "forward",
-            "widthM": 3.5
-          },
-          {
             "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-1-forward-1:reverse",
             "direction": "reverse",
             "widthM": 3.5,
@@ -2296,25 +2349,28 @@
             "widthM": 3.5,
             "routeScopedOverride": true,
             "sourceLaneId": "osm-way-w515142034-segment-1-forward-3"
-          },
-          {
-            "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-1-forward-4:reverse",
-            "direction": "reverse",
-            "widthM": 3.5,
-            "routeScopedOverride": true,
-            "sourceLaneId": "osm-way-w515142034-segment-1-forward-4"
           }
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 4,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 3,
+            "reverse": 3,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 4,
-          "sourceReturnLaneCount": 0,
-          "outboundLaneCount": 4,
-          "returnLaneCount": 4,
-          "preserveSourceLaneRecords": true
+          "outboundLaneCount": 3,
+          "returnLaneCount": 3,
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -2423,11 +2479,6 @@
             "widthM": 3.5
           },
           {
-            "id": "osm-way-w515142034-segment-2-forward-4",
-            "direction": "forward",
-            "widthM": 3.5
-          },
-          {
             "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-2-forward-1:reverse",
             "direction": "reverse",
             "widthM": 3.5,
@@ -2447,25 +2498,28 @@
             "widthM": 3.5,
             "routeScopedOverride": true,
             "sourceLaneId": "osm-way-w515142034-segment-2-forward-3"
-          },
-          {
-            "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-2-forward-4:reverse",
-            "direction": "reverse",
-            "widthM": 3.5,
-            "routeScopedOverride": true,
-            "sourceLaneId": "osm-way-w515142034-segment-2-forward-4"
           }
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 4,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 3,
+            "reverse": 3,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 4,
-          "sourceReturnLaneCount": 0,
-          "outboundLaneCount": 4,
-          "returnLaneCount": 4,
-          "preserveSourceLaneRecords": true
+          "outboundLaneCount": 3,
+          "returnLaneCount": 3,
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -2585,14 +2639,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 2,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -2712,14 +2776,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 2,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -2839,14 +2913,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 2,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -2966,14 +3050,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 2,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -3093,14 +3187,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 2,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -3245,14 +3349,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 3,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 3,
+            "reverse": 3,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 3,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -3362,14 +3476,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -3479,14 +3603,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -3610,11 +3744,6 @@
             "widthM": 3.5
           },
           {
-            "id": "osm-way-w13500384-segment-0-forward-4",
-            "direction": "forward",
-            "widthM": 3.5
-          },
-          {
             "id": "route-only:circle-kaneshie:osm-way-w13500384-segment-0-forward-1:reverse",
             "direction": "reverse",
             "widthM": 3.5,
@@ -3634,25 +3763,28 @@
             "widthM": 3.5,
             "routeScopedOverride": true,
             "sourceLaneId": "osm-way-w13500384-segment-0-forward-3"
-          },
-          {
-            "id": "route-only:circle-kaneshie:osm-way-w13500384-segment-0-forward-4:reverse",
-            "direction": "reverse",
-            "widthM": 3.5,
-            "routeScopedOverride": true,
-            "sourceLaneId": "osm-way-w13500384-segment-0-forward-4"
           }
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 4,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 3,
+            "reverse": 3,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 4,
-          "sourceReturnLaneCount": 0,
-          "outboundLaneCount": 4,
-          "returnLaneCount": 4,
-          "preserveSourceLaneRecords": true
+          "outboundLaneCount": 3,
+          "returnLaneCount": 3,
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -3782,14 +3914,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -3899,14 +4041,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -4026,14 +4178,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -4153,14 +4315,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -4269,11 +4441,6 @@
             "widthM": 3.5
           },
           {
-            "id": "osm-way-w448869630-segment-0-forward-4",
-            "direction": "forward",
-            "widthM": 3.5
-          },
-          {
             "id": "route-only:circle-kaneshie:osm-way-w448869630-segment-0-forward-1:reverse",
             "direction": "reverse",
             "widthM": 3.5,
@@ -4293,25 +4460,28 @@
             "widthM": 3.5,
             "routeScopedOverride": true,
             "sourceLaneId": "osm-way-w448869630-segment-0-forward-3"
-          },
-          {
-            "id": "route-only:circle-kaneshie:osm-way-w448869630-segment-0-forward-4:reverse",
-            "direction": "reverse",
-            "widthM": 3.5,
-            "routeScopedOverride": true,
-            "sourceLaneId": "osm-way-w448869630-segment-0-forward-4"
           }
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 4,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 3,
+            "reverse": 3,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 4,
-          "sourceReturnLaneCount": 0,
-          "outboundLaneCount": 4,
-          "returnLaneCount": 4,
-          "preserveSourceLaneRecords": true
+          "outboundLaneCount": 3,
+          "returnLaneCount": 3,
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -4420,11 +4590,6 @@
             "widthM": 3.5
           },
           {
-            "id": "osm-way-w513672311-segment-0-forward-4",
-            "direction": "forward",
-            "widthM": 3.5
-          },
-          {
             "id": "route-only:circle-kaneshie:osm-way-w513672311-segment-0-forward-1:reverse",
             "direction": "reverse",
             "widthM": 3.5,
@@ -4444,25 +4609,28 @@
             "widthM": 3.5,
             "routeScopedOverride": true,
             "sourceLaneId": "osm-way-w513672311-segment-0-forward-3"
-          },
-          {
-            "id": "route-only:circle-kaneshie:osm-way-w513672311-segment-0-forward-4:reverse",
-            "direction": "reverse",
-            "widthM": 3.5,
-            "routeScopedOverride": true,
-            "sourceLaneId": "osm-way-w513672311-segment-0-forward-4"
           }
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 4,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 3,
+            "reverse": 3,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 4,
-          "sourceReturnLaneCount": 0,
-          "outboundLaneCount": 4,
-          "returnLaneCount": 4,
-          "preserveSourceLaneRecords": true
+          "outboundLaneCount": 3,
+          "returnLaneCount": 3,
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -4577,14 +4745,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -4713,11 +4891,6 @@
             "widthM": 3.5
           },
           {
-            "id": "osm-way-w13500464-segment-0-forward-4",
-            "direction": "forward",
-            "widthM": 3.5
-          },
-          {
             "id": "route-only:circle-kaneshie:osm-way-w13500464-segment-0-forward-1:reverse",
             "direction": "reverse",
             "widthM": 3.5,
@@ -4737,25 +4910,28 @@
             "widthM": 3.5,
             "routeScopedOverride": true,
             "sourceLaneId": "osm-way-w13500464-segment-0-forward-3"
-          },
-          {
-            "id": "route-only:circle-kaneshie:osm-way-w13500464-segment-0-forward-4:reverse",
-            "direction": "reverse",
-            "widthM": 3.5,
-            "routeScopedOverride": true,
-            "sourceLaneId": "osm-way-w13500464-segment-0-forward-4"
           }
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 4,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 3,
+            "reverse": 3,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 4,
-          "sourceReturnLaneCount": 0,
-          "outboundLaneCount": 4,
-          "returnLaneCount": 4,
-          "preserveSourceLaneRecords": true
+          "outboundLaneCount": 3,
+          "returnLaneCount": 3,
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -4865,14 +5041,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -5022,14 +5208,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -5139,14 +5335,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -5296,14 +5502,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -5418,14 +5634,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -5568,14 +5794,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -5698,14 +5934,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -5823,14 +6069,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -5948,14 +6204,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -6073,14 +6339,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -6198,14 +6474,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -6328,14 +6614,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -6498,14 +6794,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -6614,11 +6920,6 @@
             "widthM": 3.5
           },
           {
-            "id": "osm-way-w510221860-segment-0-forward-4",
-            "direction": "forward",
-            "widthM": 3.5
-          },
-          {
             "id": "route-only:circle-kaneshie:osm-way-w510221860-segment-0-forward-1:reverse",
             "direction": "reverse",
             "widthM": 3.5,
@@ -6638,25 +6939,28 @@
             "widthM": 3.5,
             "routeScopedOverride": true,
             "sourceLaneId": "osm-way-w510221860-segment-0-forward-3"
-          },
-          {
-            "id": "route-only:circle-kaneshie:osm-way-w510221860-segment-0-forward-4:reverse",
-            "direction": "reverse",
-            "widthM": 3.5,
-            "routeScopedOverride": true,
-            "sourceLaneId": "osm-way-w510221860-segment-0-forward-4"
           }
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 4,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 3,
+            "reverse": 3,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 4,
-          "sourceReturnLaneCount": 0,
-          "outboundLaneCount": 4,
-          "returnLaneCount": 4,
-          "preserveSourceLaneRecords": true
+          "outboundLaneCount": 3,
+          "returnLaneCount": 3,
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -6790,11 +7094,6 @@
             "widthM": 3.5
           },
           {
-            "id": "osm-way-w510221859-segment-0-forward-4",
-            "direction": "forward",
-            "widthM": 3.5
-          },
-          {
             "id": "route-only:circle-kaneshie:osm-way-w510221859-segment-0-forward-1:reverse",
             "direction": "reverse",
             "widthM": 3.5,
@@ -6814,25 +7113,28 @@
             "widthM": 3.5,
             "routeScopedOverride": true,
             "sourceLaneId": "osm-way-w510221859-segment-0-forward-3"
-          },
-          {
-            "id": "route-only:circle-kaneshie:osm-way-w510221859-segment-0-forward-4:reverse",
-            "direction": "reverse",
-            "widthM": 3.5,
-            "routeScopedOverride": true,
-            "sourceLaneId": "osm-way-w510221859-segment-0-forward-4"
           }
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 4,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 3,
+            "reverse": 3,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 4,
-          "sourceReturnLaneCount": 0,
-          "outboundLaneCount": 4,
-          "returnLaneCount": 4,
-          "preserveSourceLaneRecords": true
+          "outboundLaneCount": 3,
+          "returnLaneCount": 3,
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -6946,11 +7248,6 @@
             "widthM": 3.5
           },
           {
-            "id": "osm-way-w510221858-segment-0-forward-4",
-            "direction": "forward",
-            "widthM": 3.5
-          },
-          {
             "id": "route-only:circle-kaneshie:osm-way-w510221858-segment-0-forward-1:reverse",
             "direction": "reverse",
             "widthM": 3.5,
@@ -6970,25 +7267,28 @@
             "widthM": 3.5,
             "routeScopedOverride": true,
             "sourceLaneId": "osm-way-w510221858-segment-0-forward-3"
-          },
-          {
-            "id": "route-only:circle-kaneshie:osm-way-w510221858-segment-0-forward-4:reverse",
-            "direction": "reverse",
-            "widthM": 3.5,
-            "routeScopedOverride": true,
-            "sourceLaneId": "osm-way-w510221858-segment-0-forward-4"
           }
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 4,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 3,
+            "reverse": 3,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 4,
-          "sourceReturnLaneCount": 0,
-          "outboundLaneCount": 4,
-          "returnLaneCount": 4,
-          "preserveSourceLaneRecords": true
+          "outboundLaneCount": 3,
+          "returnLaneCount": 3,
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -7121,14 +7421,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -7331,14 +7641,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -7463,14 +7783,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -7600,14 +7930,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -7715,14 +8055,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -7830,14 +8180,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -7935,14 +8295,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -8040,14 +8410,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -8170,14 +8550,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -8280,14 +8670,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -8385,14 +8785,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -8495,14 +8905,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -8605,14 +9025,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -8710,14 +9140,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -8832,14 +9272,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -8954,14 +9404,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -9081,14 +9541,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -9203,14 +9673,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -9335,14 +9815,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -9457,14 +9947,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -9587,14 +10087,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -9717,14 +10227,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -9827,14 +10347,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -9932,14 +10462,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -10037,14 +10577,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -10142,14 +10692,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -10267,14 +10827,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -10372,14 +10942,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -10477,14 +11057,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -10582,14 +11172,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -10687,14 +11287,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -10792,14 +11402,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -10897,14 +11517,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -11002,14 +11632,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -11107,14 +11747,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -11212,14 +11862,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -11317,14 +11977,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -11449,14 +12119,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -11581,14 +12261,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -11706,14 +12396,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 2,
+            "reverse": 0,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 2,
+            "reverse": 2,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 2,
-          "sourceReturnLaneCount": 0,
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -11811,14 +12511,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -11916,14 +12626,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -12021,14 +12741,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -12126,14 +12856,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -12231,14 +12971,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -12356,14 +13106,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -12471,14 +13231,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -12576,14 +13346,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -12711,14 +13491,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -12821,14 +13611,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -12926,14 +13726,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -13031,14 +13841,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -13136,14 +13956,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -13246,14 +14076,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "forward",
           "returnDirection": "reverse",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       },
       {
@@ -13351,14 +14191,24 @@
         ],
         "routeScopedLanePolicy": {
           "routeId": "circle-kaneshie",
-          "scope": "route-only-rendering",
+          "scope": "playable-route-only",
+          "maxLanesPerDirection": 3,
+          "sourceLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
+          "renderedLaneCounts": {
+            "forward": 1,
+            "reverse": 1,
+            "shared": 0
+          },
           "outboundDirection": "reverse",
           "returnDirection": "forward",
-          "sourceOutboundLaneCount": 1,
-          "sourceReturnLaneCount": 1,
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
-          "preserveSourceLaneRecords": true
+          "preserveSourceLaneRecords": true,
+          "preserveGlobalNavigation": true
         }
       }
     ],

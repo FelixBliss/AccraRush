@@ -1,6 +1,6 @@
 {
   "validator": "independent-osm-network-audit",
-  "generatedAt": "2026-12-03T22:55:42.427Z",
+  "generatedAt": "2026-12-03T23:09:38.557Z",
   "source": "Geofabrik Ghana OSM PBF; ODbL",
   "areas": {
     "accra-central": {
@@ -108,5 +108,5 @@
     }
   },
   "status": "passed",
-  "completedAt": "2026-12-03T22:55:43.852Z"
+  "completedAt": "2026-12-03T23:09:39.415Z"
 }

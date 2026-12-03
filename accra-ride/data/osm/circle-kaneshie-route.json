@@ -7,6 +7,18 @@
   "title": "Circle to Kaneshie",
   "direction": "Kwame Nkrumah Circle → Kaneshie",
   "closed": false,
+  "lanePolicy": {
+    "enabled": true,
+    "scope": "playable-route-only",
+    "maxLanesPerDirection": 3,
+    "allowedLaneCounts": [
+      1,
+      2,
+      3
+    ],
+    "preserveOsmSourceTags": true,
+    "preserveGlobalNavigation": true
+  },
   "startNodeId": "osm-node-5.5696930_-0.2155772",
   "endNodeId": "osm-node-5.5760921_-0.2447256",
   "routeReference": {
@@ -1852,17 +1864,5 @@
       "doNotEnableReverseTravelForAiOrFreeDrive": true,
       "runtimeRequirement": "Represent the return traversal as an explicit route-scoped gameplay override; never mutate the source OSM one-way tags or global lane legality."
     }
-  },
-  "lanePolicy": {
-    "enabled": true,
-    "scope": "playable-route-only",
-    "maxLanesPerDirection": 3,
-    "allowedLaneCounts": [
-      1,
-      2,
-      3
-    ],
-    "preserveOsmSourceTags": true,
-    "preserveGlobalNavigation": true
   }
 }
