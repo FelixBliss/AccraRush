@@ -13,6 +13,8 @@ import { reduceRoadNetwork } from "../src/map/road-network-reducer.js";
 
 const AREAS = [
   { id: "accra-central", bounds: { south: 5.535, west: -0.215, north: 5.585, east: -0.125 } },
+  // Circle → Kaneshie; bounded by the committed user-approved waypoint specification.
+  { id: "circle-kaneshie", bounds: { south: 5.562, west: -0.252, north: 5.584, east: -0.210 } },
   // Expanded single playable corridor: Lapaz → Madina. Includes the N1/N4 spine and mapped junction approaches.
   { id: "lapaz", bounds: { south: 5.595, west: -0.295, north: 5.700, east: -0.145 } }
 ];
@@ -82,7 +84,7 @@ async function importArea(area) {
   // Keep each complete source graph as a temporary routing source. The route builder
   // calculates legal directed routes before replacing the gameplay graph with only
   // the real OSM edges on the approved outbound and return corridors.
-  if (area.id === "lapaz" || area.id === "accra-central") {
+  if (area.id === "lapaz" || area.id === "accra-central" || area.id === "circle-kaneshie") {
     await writeFile(OUT + "/" + area.id + "-routing.network.json", JSON.stringify({
       areaId: area.id, bounds, source: report.source, elementCount: uniqueElements.length, network: fullNetwork
     }) + "\n");
