@@ -53,13 +53,13 @@ export async function loadRoadNetworkRuntime({
     : buildClosedCircuitRoute(navigationIndex, routeManifest);
   const returnHighwayRoute = isHighwayCorridor
     ? buildDirectedRoute(navigationIndex, {
-        ...routeManifest, routeId: routeManifest.returnRouteId,
+        ...routeManifest, routeId: routeManifest.directionPolicy?.oneWayOverride?.enabled === true ? routeManifest.routeId : routeManifest.returnRouteId,
         startNodeId: routeManifest.endNodeId, endNodeId: routeManifest.startNodeId,
         steps: routeManifest.returnSteps, namedRoads: routeManifest.returnNamedRoads,
         waypoints: routeManifest.returnWaypoints,
         routeScopedOverride: routeManifest.directionPolicy?.oneWayOverride?.enabled === true ? {
           enabled: true,
-          routeId: routeManifest.returnRouteId || routeManifest.routeId,
+          routeId: routeManifest.routeId,
           scope: "route-only",
           allowOppositeDirection: true,
           edgeIds: routeManifest.steps.map(step => step.edgeId)
