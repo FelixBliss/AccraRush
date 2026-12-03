@@ -6,7 +6,7 @@
     "pbfBytes": 117249262,
     "pbfSha256": "fc846948afa2651f4a4735391acf2d6bf1111945f2ffd57f59307aa3549d6394"
   },
-  "startedAt": "2026-12-02T21:10:43.723Z",
+  "startedAt": "2026-12-03T09:15:50.043Z",
   "areas": {
     "accra-central": {
       "status": "success",
@@ -59,6 +59,57 @@
         "reverse": 8072,
         "shared": 11,
         "total": 20403
+      },
+      "classificationWarningCount": 0
+    },
+    "circle-kaneshie": {
+      "status": "success",
+      "bounds": {
+        "south": 5.562,
+        "west": -0.252,
+        "north": 5.584,
+        "east": -0.21
+      },
+      "osmWays": 1663,
+      "nodes": 1008,
+      "edges": 1151,
+      "sourceEdges": 2876,
+      "retainedRatio": 0.4002,
+      "reductionRatio": 0.5998,
+      "connectedComponents": 26,
+      "junctions": 1496,
+      "deadEnds": 712,
+      "highwayClassCounts": {
+        "residential": 595,
+        "primary": 82,
+        "primary_link": 11,
+        "trunk_link": 19,
+        "secondary": 70,
+        "secondary_link": 2,
+        "service": 655,
+        "tertiary": 150,
+        "unclassified": 39,
+        "trunk": 40
+      },
+      "laneLayoutSourceCounts": {
+        "inferred:highway-class": 2508,
+        "osm:lanes": 230,
+        "osm:lanes+inferred:direction-split": 138
+      },
+      "laneConfidenceCounts": {
+        "inferred": 2508,
+        "tagged": 230,
+        "mixed": 138
+      },
+      "widthSourceCounts": {
+        "inferred:default-lane-width": 2869,
+        "osm:width": 7
+      },
+      "directionalLaneTotals": {
+        "forward": 3643,
+        "reverse": 2422,
+        "shared": 0,
+        "total": 6065
       },
       "classificationWarningCount": 0
     },
@@ -119,7 +170,7 @@
       "classificationWarningCount": 0
     }
   },
-  "updatedAt": "2026-12-02T21:14:57.217Z",
+  "updatedAt": "2026-12-03T09:19:20.063Z",
   "status": "success",
-  "completedAt": "2026-12-02T21:14:57.217Z"
+  "completedAt": "2026-12-03T09:19:20.063Z"
 }
