@@ -1,5 +1,6 @@
 name: Import Accra–Labadi and Lapaz OSM road networks
 # Shared bidirectional lanes are now valid in the canonical road graph schema.
+# Reverse-route corridor tolerance now accounts for divided primary carriageways.
 on:
   workflow_dispatch:
   push:
@@ -11,6 +12,7 @@ on:
       - feature/lapaz-ten-road-circuit
       - feature/lapaz-madina-corridor-clean
       - feature/route-2-accra-labadi
+      - fix/same-corridor-reverse-routes
     paths:
       - '.github/workflows/import-accra-osm.yml'
       - 'accra-ride/scripts/import-osm-areas.js'
@@ -80,6 +82,8 @@ jobs:
         with:
           path: accra-ride/data/osm/ghana-latest.osm.pbf
           key: ghana-osm-pbf-${{ steps.pbf-date.outputs.date }}-v1
+          restore-keys: |
+            ghana-osm-pbf-
       - name: Download and verify Geofabrik Ghana PBF
         if: steps.pbf-cache.outputs.cache-hit != 'true'
         run: |
@@ -144,6 +148,7 @@ jobs:
           name: accrarush-osm-networks
           path: |
             accra-ride/data/osm/accra-central.network.json
+            accra-ride/data/osm/accra-central-routing.network.json
             accra-ride/data/osm/accra-central.features.json
             accra-ride/data/osm/accra-labadi-route.json
             accra-ride/data/osm/lapaz.network.json

@@ -1,6 +1,6 @@
 {
   "validator": "independent-osm-network-audit",
-  "generatedAt": "2026-11-26T11:52:56.315Z",
+  "generatedAt": "2026-12-02T21:15:11.473Z",
   "source": "Geofabrik Ghana OSM PBF; ODbL",
   "areas": {
     "accra-central": {
@@ -41,26 +41,26 @@
       "status": "passed",
       "errors": [],
       "metrics": {
-        "sourceWays": 20235,
-        "nodes": 31167,
-        "edges": 38743,
-        "lanes": 79627,
+        "sourceWays": 20234,
+        "nodes": 31169,
+        "edges": 38744,
+        "lanes": 79640,
         "connectedComponents": 59,
-        "largestComponentNodes": 31026,
+        "largestComponentNodes": 31028,
         "largestComponentRatio": 0.9955,
         "junctions": 21341,
-        "deadEnds": 7827,
+        "deadEnds": 7829,
         "occupiedCoverageCells": 16,
         "coverageGridCells": 16,
-        "directedMaxReachableNodes": 30934,
+        "directedMaxReachableNodes": 30936,
         "directedLongestShortestRouteEdges": 209,
         "directedReachabilitySampleStarts": 32,
-        "centerlineGeometryPoints": 136452,
+        "centerlineGeometryPoints": 136435,
         "highwayClassCounts": {
-          "unclassified": 1694,
+          "unclassified": 1693,
           "residential": 22994,
           "tertiary": 2598,
-          "service": 8892,
+          "service": 8894,
           "secondary": 1601,
           "trunk": 410,
           "motorway_link": 25,
@@ -75,5 +75,5 @@
     }
   },
   "status": "passed",
-  "completedAt": "2026-11-26T11:52:57.882Z"
+  "completedAt": "2026-12-02T21:15:13.361Z"
 }

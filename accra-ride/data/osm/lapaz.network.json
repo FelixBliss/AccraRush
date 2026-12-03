@@ -10,10 +10,10 @@
     "provider": "Geofabrik",
     "url": "https://download.geofabrik.de/africa/ghana-latest.osm.pbf",
     "format": "OSM PBF",
-    "pbfBytes": 117261579,
-    "pbfSha256": "967c5c0c6427148a27114d7f97a1752829d76a7cf8efd3f2721f998e4744c69d"
+    "pbfBytes": 117249262,
+    "pbfSha256": "fc846948afa2651f4a4735391acf2d6bf1111945f2ffd57f59307aa3549d6394"
   },
-  "elementCount": 20235,
+  "elementCount": 20234,
   "network": {
     "id": "accrarush-lapaz-osm",
     "version": 1,
@@ -21,7 +21,7 @@
       "provider": "OpenStreetMap via Geofabrik",
       "license": "ODbL-1.0",
       "attribution": "© OpenStreetMap contributors",
-      "retrievedAt": "2026-11-26T11:49:40.684Z",
+      "retrievedAt": "2026-12-02T21:11:03.240Z",
       "bounds": {
         "south": 5.595,
         "west": -0.295,
@@ -28829,17 +28829,17 @@
     ],
     "diagnostics": {
       "osmWays": 19143,
-      "nodeCount": 31167,
-      "edgeCount": 38743,
+      "nodeCount": 31169,
+      "edgeCount": 38744,
       "connectedComponents": 59,
       "isolatedNodeCount": 2,
-      "deadEndNodeCount": 7827,
+      "deadEndNodeCount": 7829,
       "junctionNodeCount": 21341,
       "highwayClassCounts": {
-        "unclassified": 389,
+        "unclassified": 387,
         "residential": 10516,
         "tertiary": 600,
-        "service": 6614,
+        "service": 6616,
         "secondary": 386,
         "trunk": 252,
         "motorway_link": 17,
@@ -28851,33 +28851,33 @@
         "tertiary_link": 15
       },
       "laneLayoutSourceCounts": {
-        "osm:lanes": 1345,
-        "inferred:highway-class": 36071,
-        "osm:lanes+inferred:direction-split": 1263,
+        "osm:lanes": 1362,
+        "inferred:highway-class": 36044,
+        "osm:lanes+inferred:direction-split": 1274,
         "osm:lanes+shared-bidirectional": 44,
         "osm:lanes:forward+backward": 20
       },
       "laneConfidenceCounts": {
-        "tagged": 1409,
-        "inferred": 36071,
-        "mixed": 1263
+        "tagged": 1426,
+        "inferred": 36044,
+        "mixed": 1274
       },
       "widthSourceCounts": {
-        "inferred:default-lane-width": 38713,
+        "inferred:default-lane-width": 38714,
         "osm:width": 30
       },
       "directionalLaneTotals": {
-        "forward": 43158,
-        "reverse": 36425,
+        "forward": 43156,
+        "reverse": 36440,
         "shared": 44,
-        "total": 79627
+        "total": 79640
       },
       "classificationWarningCount": 0,
-      "sourceEdgeCount": 38743,
+      "sourceEdgeCount": 38744,
       "selectedRouteEdgeCount": 237,
       "selectedConnectorEdgeCount": 64,
       "selectedRouteNodeCount": 252,
-      "selectedRouteRetainedRatio": 0.0061172340809952765
+      "selectedRouteRetainedRatio": 0.006117076192442701
     }
   }
 }
