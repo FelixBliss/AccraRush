@@ -193,7 +193,7 @@ for (const item of PLAYABLE_ROUTES) {
           lane.direction === step.direction || lane.direction === "both"
         ).length;
         const physicalRoadId = edge.roadModel?.physicalRoadId;
-        if (physicalRoadId) {
+        if (physicalRoadId && edge.roadModel?.groupingSource === "osm:paired-oneway-carriageways") {
           if (!physicalRoadCounts[label].has(physicalRoadId)) physicalRoadCounts[label].set(physicalRoadId, new Set());
           physicalRoadCounts[label].get(physicalRoadId).add(laneCount);
         }
