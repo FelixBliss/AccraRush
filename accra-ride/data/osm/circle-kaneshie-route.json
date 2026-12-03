@@ -1,0 +1,1856 @@
+{
+  "schemaVersion": 1,
+  "areaId": "circle-kaneshie",
+  "routeId": "circle-kaneshie",
+  "returnRouteId": "circle-kaneshie",
+  "networkId": "accrarush-circle-kaneshie-osm",
+  "title": "Circle to Kaneshie",
+  "direction": "Kwame Nkrumah Circle → Kaneshie",
+  "closed": false,
+  "startNodeId": "osm-node-5.5696930_-0.2155772",
+  "endNodeId": "osm-node-5.5760921_-0.2447256",
+  "routeReference": {
+    "provider": "Google Maps",
+    "url": "https://maps.app.goo.gl/UHrZfHBad2heZquX9?g_st=ac",
+    "origin": {
+      "name": "Kwame Nkrumah Circle",
+      "lat": 5.5696957,
+      "lon": -0.2155591
+    },
+    "destination": {
+      "name": "Kaneshie",
+      "lat": 5.576118,
+      "lon": -0.2444038
+    },
+    "distanceKmApprox": 4,
+    "distanceIsReferenceOnly": true
+  },
+  "distanceM": 6006,
+  "returnDistanceM": 6006,
+  "stepCount": 97,
+  "returnStepCount": 97,
+  "namedRoads": [
+    "Kwame Nkrumah Avenue",
+    "Farrar Avenue",
+    "Kojo Thompson Avenue",
+    "Faanofaa Avenue",
+    "Akasanoma Road",
+    "Kwame Nkrumah Circle",
+    "Ring Road Central",
+    "Ring Road West High Street",
+    "Awudome Street",
+    "Awudome Circle",
+    "Nathan Quao Street",
+    "Mantse Boi Street",
+    "Bishop Circle",
+    "Nii Asere Ayite Road",
+    "Agbon Boi Road",
+    "Nikoi Olai Street",
+    "Amarboifio Street",
+    "Homowo Street"
+  ],
+  "returnNamedRoads": [
+    "Homowo Street",
+    "Amarboifio Street",
+    "Nikoi Olai Street",
+    "Agbon Boi Road",
+    "Nii Asere Ayite Road",
+    "Bishop Circle",
+    "Mantse Boi Street",
+    "Nathan Quao Street",
+    "Awudome Circle",
+    "Awudome Street",
+    "Ring Road West High Street",
+    "Ring Road Central",
+    "Kwame Nkrumah Circle",
+    "Akasanoma Road",
+    "Faanofaa Avenue",
+    "Kojo Thompson Avenue",
+    "Farrar Avenue",
+    "Kwame Nkrumah Avenue"
+  ],
+  "waypoints": [
+    {
+      "order": 1,
+      "name": "Kwame Nkrumah Circle",
+      "nodeId": "osm-node-5.5696930_-0.2155772",
+      "lat": 5.5696957,
+      "lon": -0.2155591,
+      "snapDistanceM": 2,
+      "afterStep": 0
+    },
+    {
+      "order": 2,
+      "name": "Kaneshie",
+      "nodeId": "osm-node-5.5760921_-0.2447256",
+      "lat": 5.576118,
+      "lon": -0.2444038,
+      "snapDistanceM": 36,
+      "afterStep": 97
+    }
+  ],
+  "steps": [
+    {
+      "edgeId": "osm-way-w425718122-segment-0",
+      "laneId": "osm-way-w425718122-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5696930_-0.2155772",
+      "toNodeId": "osm-node-5.5677082_-0.2150748",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w511721298-segment-0",
+      "laneId": "osm-way-w511721298-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5677082_-0.2150748",
+      "toNodeId": "osm-node-5.5676826_-0.2150705",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w511721298-segment-1",
+      "laneId": "osm-way-w511721298-segment-1-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5676826_-0.2150705",
+      "toNodeId": "osm-node-5.5675425_-0.2150435",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w511721298-segment-2",
+      "laneId": "osm-way-w511721298-segment-2-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5675425_-0.2150435",
+      "toNodeId": "osm-node-5.5671163_-0.2149643",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w513676649-segment-0",
+      "laneId": "osm-way-w513676649-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5671163_-0.2149643",
+      "toNodeId": "osm-node-5.5666691_-0.2148584",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515143628-segment-0",
+      "laneId": "osm-way-w515143628-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5666691_-0.2148584",
+      "toNodeId": "osm-node-5.5664208_-0.2147900",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515142034-segment-0",
+      "laneId": "osm-way-w515142034-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5664208_-0.2147900",
+      "toNodeId": "osm-node-5.5659497_-0.2146585",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515142034-segment-1",
+      "laneId": "osm-way-w515142034-segment-1-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5659497_-0.2146585",
+      "toNodeId": "osm-node-5.5657294_-0.2146022",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515142034-segment-2",
+      "laneId": "osm-way-w515142034-segment-2-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5657294_-0.2146022",
+      "toNodeId": "osm-node-5.5650220_-0.2144131",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w513676641-segment-0",
+      "laneId": "osm-way-w513676641-segment-0-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5650220_-0.2144131",
+      "toNodeId": "osm-node-5.5652830_-0.2135175",
+      "name": "Farrar Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515402758-segment-3",
+      "laneId": "osm-way-w515402758-segment-3-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5652830_-0.2135175",
+      "toNodeId": "osm-node-5.5653148_-0.2133934",
+      "name": "Farrar Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515402758-segment-2",
+      "laneId": "osm-way-w515402758-segment-2-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5653148_-0.2133934",
+      "toNodeId": "osm-node-5.5653677_-0.2131860",
+      "name": "Farrar Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515402758-segment-1",
+      "laneId": "osm-way-w515402758-segment-1-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5653677_-0.2131860",
+      "toNodeId": "osm-node-5.5655152_-0.2126328",
+      "name": "Farrar Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515402758-segment-0",
+      "laneId": "osm-way-w515402758-segment-0-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5655152_-0.2126328",
+      "toNodeId": "osm-node-5.5656427_-0.2121238",
+      "name": "Farrar Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w661298053-segment-0",
+      "laneId": "osm-way-w661298053-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5656427_-0.2121238",
+      "toNodeId": "osm-node-5.5657421_-0.2116659",
+      "name": "Farrar Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w661298051-segment-0",
+      "laneId": "osm-way-w661298051-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5657421_-0.2116659",
+      "toNodeId": "osm-node-5.5658096_-0.2116859",
+      "name": "Kojo Thompson Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515402757-segment-0",
+      "laneId": "osm-way-w515402757-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5658096_-0.2116859",
+      "toNodeId": "osm-node-5.5662193_-0.2118047",
+      "name": "Faanofaa Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w13500384-segment-0",
+      "laneId": "osm-way-w13500384-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5662193_-0.2118047",
+      "toNodeId": "osm-node-5.5666357_-0.2123666",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w13500335-segment-0",
+      "laneId": "osm-way-w13500335-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5666357_-0.2123666",
+      "toNodeId": "osm-node-5.5671309_-0.2130599",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w514847988-segment-0",
+      "laneId": "osm-way-w514847988-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5671309_-0.2130599",
+      "toNodeId": "osm-node-5.5674072_-0.2132192",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w514847988-segment-1",
+      "laneId": "osm-way-w514847988-segment-1-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5674072_-0.2132192",
+      "toNodeId": "osm-node-5.5680680_-0.2136044",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w514847988-segment-2",
+      "laneId": "osm-way-w514847988-segment-2-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5680680_-0.2136044",
+      "toNodeId": "osm-node-5.5685939_-0.2139799",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w448869630-segment-0",
+      "laneId": "osm-way-w448869630-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5685939_-0.2139799",
+      "toNodeId": "osm-node-5.5686740_-0.2140939",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w513672311-segment-0",
+      "laneId": "osm-way-w513672311-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5686740_-0.2140939",
+      "toNodeId": "osm-node-5.5687119_-0.2141342",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w645023451-segment-0",
+      "laneId": "osm-way-w645023451-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5687119_-0.2141342",
+      "toNodeId": "osm-node-5.5690610_-0.2146170",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w13500464-segment-0",
+      "laneId": "osm-way-w13500464-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5690610_-0.2146170",
+      "toNodeId": "osm-node-5.5693923_-0.2150797",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w510252754-segment-0",
+      "laneId": "osm-way-w510252754-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5693923_-0.2150797",
+      "toNodeId": "osm-node-5.5695183_-0.2150405",
+      "name": "Kwame Nkrumah Circle",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510252753-segment-0",
+      "laneId": "osm-way-w510252753-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5695183_-0.2150405",
+      "toNodeId": "osm-node-5.5698991_-0.2152660",
+      "name": "Kwame Nkrumah Circle",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510252752-segment-0",
+      "laneId": "osm-way-w510252752-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5698991_-0.2152660",
+      "toNodeId": "osm-node-5.5699062_-0.2152851",
+      "name": "Kwame Nkrumah Circle",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510252751-segment-0",
+      "laneId": "osm-way-w510252751-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5699062_-0.2152851",
+      "toNodeId": "osm-node-5.5697668_-0.2157057",
+      "name": "Kwame Nkrumah Circle",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510252750-segment-0",
+      "laneId": "osm-way-w510252750-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5697668_-0.2157057",
+      "toNodeId": "osm-node-5.5696820_-0.2157486",
+      "name": "Kwame Nkrumah Circle",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w11664722-segment-0",
+      "laneId": "osm-way-w11664722-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5696820_-0.2157486",
+      "toNodeId": "osm-node-5.5693570_-0.2167222",
+      "name": "Ring Road Central",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510221863-segment-0",
+      "laneId": "osm-way-w510221863-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5693570_-0.2167222",
+      "toNodeId": "osm-node-5.5692219_-0.2172712",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w511790082-segment-0",
+      "laneId": "osm-way-w511790082-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5692219_-0.2172712",
+      "toNodeId": "osm-node-5.5691437_-0.2175855",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w511790082-segment-1",
+      "laneId": "osm-way-w511790082-segment-1-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5691437_-0.2175855",
+      "toNodeId": "osm-node-5.5691310_-0.2176366",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w303048613-segment-0",
+      "laneId": "osm-way-w303048613-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5691310_-0.2176366",
+      "toNodeId": "osm-node-5.5690207_-0.2181022",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510252748-segment-0",
+      "laneId": "osm-way-w510252748-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5690207_-0.2181022",
+      "toNodeId": "osm-node-5.5689423_-0.2184732",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510239275-segment-0",
+      "laneId": "osm-way-w510239275-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5689423_-0.2184732",
+      "toNodeId": "osm-node-5.5687271_-0.2193699",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w448671377-segment-0",
+      "laneId": "osm-way-w448671377-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5687271_-0.2193699",
+      "toNodeId": "osm-node-5.5683482_-0.2211858",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510221860-segment-0",
+      "laneId": "osm-way-w510221860-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5683482_-0.2211858",
+      "toNodeId": "osm-node-5.5683850_-0.2212217",
+      "name": null,
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510221859-segment-0",
+      "laneId": "osm-way-w510221859-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5683850_-0.2212217",
+      "toNodeId": "osm-node-5.5684214_-0.2215291",
+      "name": null,
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510221858-segment-0",
+      "laneId": "osm-way-w510221858-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5684214_-0.2215291",
+      "toNodeId": "osm-node-5.5683755_-0.2215943",
+      "name": null,
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w303048612-segment-0",
+      "laneId": "osm-way-w303048612-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5683755_-0.2215943",
+      "toNodeId": "osm-node-5.5681924_-0.2219163",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w303048612-segment-1",
+      "laneId": "osm-way-w303048612-segment-1-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5681924_-0.2219163",
+      "toNodeId": "osm-node-5.5664141_-0.2243734",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w514628811-segment-0",
+      "laneId": "osm-way-w514628811-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5664141_-0.2243734",
+      "toNodeId": "osm-node-5.5658262_-0.2249881",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510787271-segment-0",
+      "laneId": "osm-way-w510787271-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5658262_-0.2249881",
+      "toNodeId": "osm-node-5.5658926_-0.2251926",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w510787269-segment-0",
+      "laneId": "osm-way-w510787269-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5658926_-0.2251926",
+      "toNodeId": "osm-node-5.5672769_-0.2264560",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w510787269-segment-1",
+      "laneId": "osm-way-w510787269-segment-1-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5672769_-0.2264560",
+      "toNodeId": "osm-node-5.5687026_-0.2277075",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w522441061-segment-0",
+      "laneId": "osm-way-w522441061-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5687026_-0.2277075",
+      "toNodeId": "osm-node-5.5692152_-0.2281816",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w645447142-segment-0",
+      "laneId": "osm-way-w645447142-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5692152_-0.2281816",
+      "toNodeId": "osm-node-5.5692693_-0.2282406",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29659741-segment-0",
+      "laneId": "osm-way-w29659741-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5692693_-0.2282406",
+      "toNodeId": "osm-node-5.5704920_-0.2293574",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29659741-segment-1",
+      "laneId": "osm-way-w29659741-segment-1-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5704920_-0.2293574",
+      "toNodeId": "osm-node-5.5707697_-0.2295910",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29659741-segment-2",
+      "laneId": "osm-way-w29659741-segment-2-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5707697_-0.2295910",
+      "toNodeId": "osm-node-5.5710477_-0.2298452",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29659741-segment-3",
+      "laneId": "osm-way-w29659741-segment-3-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5710477_-0.2298452",
+      "toNodeId": "osm-node-5.5714647_-0.2302302",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29659741-segment-4",
+      "laneId": "osm-way-w29659741-segment-4-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5714647_-0.2302302",
+      "toNodeId": "osm-node-5.5716869_-0.2303974",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29659741-segment-5",
+      "laneId": "osm-way-w29659741-segment-5-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5716869_-0.2303974",
+      "toNodeId": "osm-node-5.5717740_-0.2304533",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448203947-segment-0",
+      "laneId": "osm-way-w448203947-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5717740_-0.2304533",
+      "toNodeId": "osm-node-5.5720965_-0.2304529",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w510554256-segment-0",
+      "laneId": "osm-way-w510554256-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5720965_-0.2304529",
+      "toNodeId": "osm-node-5.5721921_-0.2304163",
+      "name": "Awudome Circle",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w510554254-segment-0",
+      "laneId": "osm-way-w510554254-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5721921_-0.2304163",
+      "toNodeId": "osm-node-5.5723680_-0.2304951",
+      "name": "Awudome Circle",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w510554252-segment-0",
+      "laneId": "osm-way-w510554252-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5723680_-0.2304951",
+      "toNodeId": "osm-node-5.5723981_-0.2305568",
+      "name": "Awudome Circle",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w510554249-segment-0",
+      "laneId": "osm-way-w510554249-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5723981_-0.2305568",
+      "toNodeId": "osm-node-5.5723242_-0.2307700",
+      "name": "Awudome Circle",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w510554247-segment-0",
+      "laneId": "osm-way-w510554247-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5723242_-0.2307700",
+      "toNodeId": "osm-node-5.5722516_-0.2308022",
+      "name": "Awudome Circle",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448203952-segment-0",
+      "laneId": "osm-way-w448203952-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5722516_-0.2308022",
+      "toNodeId": "osm-node-5.5721625_-0.2309262",
+      "name": "Nathan Quao Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448203952-segment-1",
+      "laneId": "osm-way-w448203952-segment-1-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5721625_-0.2309262",
+      "toNodeId": "osm-node-5.5720629_-0.2310608",
+      "name": "Nathan Quao Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448205377-segment-2",
+      "laneId": "osm-way-w448205377-segment-2-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5720629_-0.2310608",
+      "toNodeId": "osm-node-5.5717719_-0.2314437",
+      "name": "Nathan Quao Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448205377-segment-1",
+      "laneId": "osm-way-w448205377-segment-1-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5717719_-0.2314437",
+      "toNodeId": "osm-node-5.5714752_-0.2317558",
+      "name": "Nathan Quao Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448205377-segment-0",
+      "laneId": "osm-way-w448205377-segment-0-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5714752_-0.2317558",
+      "toNodeId": "osm-node-5.5710852_-0.2321558",
+      "name": "Nathan Quao Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29660107-segment-4",
+      "laneId": "osm-way-w29660107-segment-4-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5710852_-0.2321558",
+      "toNodeId": "osm-node-5.5715716_-0.2329748",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29660107-segment-3",
+      "laneId": "osm-way-w29660107-segment-3-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5715716_-0.2329748",
+      "toNodeId": "osm-node-5.5717391_-0.2345786",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29660107-segment-2",
+      "laneId": "osm-way-w29660107-segment-2-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5717391_-0.2345786",
+      "toNodeId": "osm-node-5.5717431_-0.2350507",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29660107-segment-1",
+      "laneId": "osm-way-w29660107-segment-1-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5717431_-0.2350507",
+      "toNodeId": "osm-node-5.5717444_-0.2352136",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29660107-segment-0",
+      "laneId": "osm-way-w29660107-segment-0-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5717444_-0.2352136",
+      "toNodeId": "osm-node-5.5717451_-0.2352922",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514510556-segment-0",
+      "laneId": "osm-way-w514510556-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5717451_-0.2352922",
+      "toNodeId": "osm-node-5.5717411_-0.2354081",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w527592916-segment-0",
+      "laneId": "osm-way-w527592916-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5717411_-0.2354081",
+      "toNodeId": "osm-node-5.5717110_-0.2355833",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514510557-segment-4",
+      "laneId": "osm-way-w514510557-segment-4-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5717110_-0.2355833",
+      "toNodeId": "osm-node-5.5716103_-0.2359861",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514510557-segment-3",
+      "laneId": "osm-way-w514510557-segment-3-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5716103_-0.2359861",
+      "toNodeId": "osm-node-5.5715632_-0.2361434",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514510557-segment-2",
+      "laneId": "osm-way-w514510557-segment-2-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5715632_-0.2361434",
+      "toNodeId": "osm-node-5.5714933_-0.2363767",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514510557-segment-1",
+      "laneId": "osm-way-w514510557-segment-1-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5714933_-0.2363767",
+      "toNodeId": "osm-node-5.5712806_-0.2370866",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514510557-segment-0",
+      "laneId": "osm-way-w514510557-segment-0-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5712806_-0.2370866",
+      "toNodeId": "osm-node-5.5712234_-0.2373080",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448203946-segment-0",
+      "laneId": "osm-way-w448203946-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5712234_-0.2373080",
+      "toNodeId": "osm-node-5.5711443_-0.2376141",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514510552-segment-0",
+      "laneId": "osm-way-w514510552-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5711443_-0.2376141",
+      "toNodeId": "osm-node-5.5711291_-0.2376741",
+      "name": "Bishop Circle",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448203937-segment-0",
+      "laneId": "osm-way-w448203937-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5711291_-0.2376741",
+      "toNodeId": "osm-node-5.5713094_-0.2380657",
+      "name": "Nii Asere Ayite Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448206386-segment-0",
+      "laneId": "osm-way-w448206386-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5713094_-0.2380657",
+      "toNodeId": "osm-node-5.5716110_-0.2385753",
+      "name": "Nii Asere Ayite Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448206386-segment-1",
+      "laneId": "osm-way-w448206386-segment-1-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5716110_-0.2385753",
+      "toNodeId": "osm-node-5.5718820_-0.2390139",
+      "name": "Nii Asere Ayite Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514264372-segment-0",
+      "laneId": "osm-way-w514264372-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5718820_-0.2390139",
+      "toNodeId": "osm-node-5.5724492_-0.2386911",
+      "name": "Agbon Boi Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514264372-segment-1",
+      "laneId": "osm-way-w514264372-segment-1-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5724492_-0.2386911",
+      "toNodeId": "osm-node-5.5726164_-0.2385960",
+      "name": "Agbon Boi Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514264372-segment-2",
+      "laneId": "osm-way-w514264372-segment-2-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5726164_-0.2385960",
+      "toNodeId": "osm-node-5.5731005_-0.2383205",
+      "name": "Agbon Boi Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514264372-segment-3",
+      "laneId": "osm-way-w514264372-segment-3-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5731005_-0.2383205",
+      "toNodeId": "osm-node-5.5738217_-0.2380469",
+      "name": "Agbon Boi Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514264372-segment-4",
+      "laneId": "osm-way-w514264372-segment-4-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5738217_-0.2380469",
+      "toNodeId": "osm-node-5.5747574_-0.2381879",
+      "name": "Agbon Boi Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514264372-segment-5",
+      "laneId": "osm-way-w514264372-segment-5-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5747574_-0.2381879",
+      "toNodeId": "osm-node-5.5749977_-0.2382291",
+      "name": "Agbon Boi Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29694990-segment-4",
+      "laneId": "osm-way-w29694990-segment-4-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5749977_-0.2382291",
+      "toNodeId": "osm-node-5.5758980_-0.2405267",
+      "name": "Nikoi Olai Street",
+      "highway": "unclassified"
+    },
+    {
+      "edgeId": "osm-way-w29694990-segment-3",
+      "laneId": "osm-way-w29694990-segment-3-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5758980_-0.2405267",
+      "toNodeId": "osm-node-5.5768930_-0.2421282",
+      "name": "Nikoi Olai Street",
+      "highway": "unclassified"
+    },
+    {
+      "edgeId": "osm-way-w29694990-segment-2",
+      "laneId": "osm-way-w29694990-segment-2-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5768930_-0.2421282",
+      "toNodeId": "osm-node-5.5773941_-0.2429356",
+      "name": "Nikoi Olai Street",
+      "highway": "unclassified"
+    },
+    {
+      "edgeId": "osm-way-w737368906-segment-0",
+      "laneId": "osm-way-w737368906-segment-0-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5773941_-0.2429356",
+      "toNodeId": "osm-node-5.5768344_-0.2433080",
+      "name": "Amarboifio Street",
+      "highway": "residential"
+    },
+    {
+      "edgeId": "osm-way-w737368906-segment-1",
+      "laneId": "osm-way-w737368906-segment-1-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5768344_-0.2433080",
+      "toNodeId": "osm-node-5.5762810_-0.2436924",
+      "name": "Amarboifio Street",
+      "highway": "residential"
+    },
+    {
+      "edgeId": "osm-way-w737368906-segment-2",
+      "laneId": "osm-way-w737368906-segment-2-forward-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5762810_-0.2436924",
+      "toNodeId": "osm-node-5.5757292_-0.2440900",
+      "name": "Amarboifio Street",
+      "highway": "residential"
+    },
+    {
+      "edgeId": "osm-way-w29695077-segment-3",
+      "laneId": "osm-way-w29695077-segment-3-reverse-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5757292_-0.2440900",
+      "toNodeId": "osm-node-5.5760921_-0.2447256",
+      "name": "Homowo Street",
+      "highway": "residential"
+    }
+  ],
+  "returnSteps": [
+    {
+      "edgeId": "osm-way-w29695077-segment-3",
+      "laneId": "osm-way-w29695077-segment-3-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5760921_-0.2447256",
+      "toNodeId": "osm-node-5.5757292_-0.2440900",
+      "name": "Homowo Street",
+      "highway": "residential"
+    },
+    {
+      "edgeId": "osm-way-w737368906-segment-2",
+      "laneId": "osm-way-w737368906-segment-2-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5757292_-0.2440900",
+      "toNodeId": "osm-node-5.5762810_-0.2436924",
+      "name": "Amarboifio Street",
+      "highway": "residential"
+    },
+    {
+      "edgeId": "osm-way-w737368906-segment-1",
+      "laneId": "osm-way-w737368906-segment-1-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5762810_-0.2436924",
+      "toNodeId": "osm-node-5.5768344_-0.2433080",
+      "name": "Amarboifio Street",
+      "highway": "residential"
+    },
+    {
+      "edgeId": "osm-way-w737368906-segment-0",
+      "laneId": "osm-way-w737368906-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5768344_-0.2433080",
+      "toNodeId": "osm-node-5.5773941_-0.2429356",
+      "name": "Amarboifio Street",
+      "highway": "residential"
+    },
+    {
+      "edgeId": "osm-way-w29694990-segment-2",
+      "laneId": "osm-way-w29694990-segment-2-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5773941_-0.2429356",
+      "toNodeId": "osm-node-5.5768930_-0.2421282",
+      "name": "Nikoi Olai Street",
+      "highway": "unclassified"
+    },
+    {
+      "edgeId": "osm-way-w29694990-segment-3",
+      "laneId": "osm-way-w29694990-segment-3-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5768930_-0.2421282",
+      "toNodeId": "osm-node-5.5758980_-0.2405267",
+      "name": "Nikoi Olai Street",
+      "highway": "unclassified"
+    },
+    {
+      "edgeId": "osm-way-w29694990-segment-4",
+      "laneId": "osm-way-w29694990-segment-4-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5758980_-0.2405267",
+      "toNodeId": "osm-node-5.5749977_-0.2382291",
+      "name": "Nikoi Olai Street",
+      "highway": "unclassified"
+    },
+    {
+      "edgeId": "osm-way-w514264372-segment-5",
+      "laneId": "osm-way-w514264372-segment-5-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5749977_-0.2382291",
+      "toNodeId": "osm-node-5.5747574_-0.2381879",
+      "name": "Agbon Boi Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514264372-segment-4",
+      "laneId": "osm-way-w514264372-segment-4-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5747574_-0.2381879",
+      "toNodeId": "osm-node-5.5738217_-0.2380469",
+      "name": "Agbon Boi Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514264372-segment-3",
+      "laneId": "osm-way-w514264372-segment-3-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5738217_-0.2380469",
+      "toNodeId": "osm-node-5.5731005_-0.2383205",
+      "name": "Agbon Boi Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514264372-segment-2",
+      "laneId": "osm-way-w514264372-segment-2-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5731005_-0.2383205",
+      "toNodeId": "osm-node-5.5726164_-0.2385960",
+      "name": "Agbon Boi Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514264372-segment-1",
+      "laneId": "osm-way-w514264372-segment-1-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5726164_-0.2385960",
+      "toNodeId": "osm-node-5.5724492_-0.2386911",
+      "name": "Agbon Boi Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514264372-segment-0",
+      "laneId": "osm-way-w514264372-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5724492_-0.2386911",
+      "toNodeId": "osm-node-5.5718820_-0.2390139",
+      "name": "Agbon Boi Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448206386-segment-1",
+      "laneId": "osm-way-w448206386-segment-1-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5718820_-0.2390139",
+      "toNodeId": "osm-node-5.5716110_-0.2385753",
+      "name": "Nii Asere Ayite Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448206386-segment-0",
+      "laneId": "osm-way-w448206386-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5716110_-0.2385753",
+      "toNodeId": "osm-node-5.5713094_-0.2380657",
+      "name": "Nii Asere Ayite Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448203937-segment-0",
+      "laneId": "osm-way-w448203937-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5713094_-0.2380657",
+      "toNodeId": "osm-node-5.5711291_-0.2376741",
+      "name": "Nii Asere Ayite Road",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514510552-segment-0",
+      "laneId": "osm-way-w514510552-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5711291_-0.2376741",
+      "toNodeId": "osm-node-5.5711443_-0.2376141",
+      "name": "Bishop Circle",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448203946-segment-0",
+      "laneId": "osm-way-w448203946-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5711443_-0.2376141",
+      "toNodeId": "osm-node-5.5712234_-0.2373080",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514510557-segment-0",
+      "laneId": "osm-way-w514510557-segment-0-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5712234_-0.2373080",
+      "toNodeId": "osm-node-5.5712806_-0.2370866",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514510557-segment-1",
+      "laneId": "osm-way-w514510557-segment-1-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5712806_-0.2370866",
+      "toNodeId": "osm-node-5.5714933_-0.2363767",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514510557-segment-2",
+      "laneId": "osm-way-w514510557-segment-2-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5714933_-0.2363767",
+      "toNodeId": "osm-node-5.5715632_-0.2361434",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514510557-segment-3",
+      "laneId": "osm-way-w514510557-segment-3-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5715632_-0.2361434",
+      "toNodeId": "osm-node-5.5716103_-0.2359861",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514510557-segment-4",
+      "laneId": "osm-way-w514510557-segment-4-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5716103_-0.2359861",
+      "toNodeId": "osm-node-5.5717110_-0.2355833",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w527592916-segment-0",
+      "laneId": "osm-way-w527592916-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5717110_-0.2355833",
+      "toNodeId": "osm-node-5.5717411_-0.2354081",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514510556-segment-0",
+      "laneId": "osm-way-w514510556-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5717411_-0.2354081",
+      "toNodeId": "osm-node-5.5717451_-0.2352922",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29660107-segment-0",
+      "laneId": "osm-way-w29660107-segment-0-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5717451_-0.2352922",
+      "toNodeId": "osm-node-5.5717444_-0.2352136",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29660107-segment-1",
+      "laneId": "osm-way-w29660107-segment-1-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5717444_-0.2352136",
+      "toNodeId": "osm-node-5.5717431_-0.2350507",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29660107-segment-2",
+      "laneId": "osm-way-w29660107-segment-2-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5717431_-0.2350507",
+      "toNodeId": "osm-node-5.5717391_-0.2345786",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29660107-segment-3",
+      "laneId": "osm-way-w29660107-segment-3-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5717391_-0.2345786",
+      "toNodeId": "osm-node-5.5715716_-0.2329748",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29660107-segment-4",
+      "laneId": "osm-way-w29660107-segment-4-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5715716_-0.2329748",
+      "toNodeId": "osm-node-5.5710852_-0.2321558",
+      "name": "Mantse Boi Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448205377-segment-0",
+      "laneId": "osm-way-w448205377-segment-0-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5710852_-0.2321558",
+      "toNodeId": "osm-node-5.5714752_-0.2317558",
+      "name": "Nathan Quao Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448205377-segment-1",
+      "laneId": "osm-way-w448205377-segment-1-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5714752_-0.2317558",
+      "toNodeId": "osm-node-5.5717719_-0.2314437",
+      "name": "Nathan Quao Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448205377-segment-2",
+      "laneId": "osm-way-w448205377-segment-2-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5717719_-0.2314437",
+      "toNodeId": "osm-node-5.5720629_-0.2310608",
+      "name": "Nathan Quao Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448203952-segment-1",
+      "laneId": "osm-way-w448203952-segment-1-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5720629_-0.2310608",
+      "toNodeId": "osm-node-5.5721625_-0.2309262",
+      "name": "Nathan Quao Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448203952-segment-0",
+      "laneId": "osm-way-w448203952-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5721625_-0.2309262",
+      "toNodeId": "osm-node-5.5722516_-0.2308022",
+      "name": "Nathan Quao Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w510554247-segment-0",
+      "laneId": "osm-way-w510554247-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5722516_-0.2308022",
+      "toNodeId": "osm-node-5.5723242_-0.2307700",
+      "name": "Awudome Circle",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w510554249-segment-0",
+      "laneId": "osm-way-w510554249-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5723242_-0.2307700",
+      "toNodeId": "osm-node-5.5723981_-0.2305568",
+      "name": "Awudome Circle",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w510554252-segment-0",
+      "laneId": "osm-way-w510554252-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5723981_-0.2305568",
+      "toNodeId": "osm-node-5.5723680_-0.2304951",
+      "name": "Awudome Circle",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w510554254-segment-0",
+      "laneId": "osm-way-w510554254-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5723680_-0.2304951",
+      "toNodeId": "osm-node-5.5721921_-0.2304163",
+      "name": "Awudome Circle",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w510554256-segment-0",
+      "laneId": "osm-way-w510554256-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5721921_-0.2304163",
+      "toNodeId": "osm-node-5.5720965_-0.2304529",
+      "name": "Awudome Circle",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w448203947-segment-0",
+      "laneId": "osm-way-w448203947-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5720965_-0.2304529",
+      "toNodeId": "osm-node-5.5717740_-0.2304533",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29659741-segment-5",
+      "laneId": "osm-way-w29659741-segment-5-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5717740_-0.2304533",
+      "toNodeId": "osm-node-5.5716869_-0.2303974",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29659741-segment-4",
+      "laneId": "osm-way-w29659741-segment-4-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5716869_-0.2303974",
+      "toNodeId": "osm-node-5.5714647_-0.2302302",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29659741-segment-3",
+      "laneId": "osm-way-w29659741-segment-3-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5714647_-0.2302302",
+      "toNodeId": "osm-node-5.5710477_-0.2298452",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29659741-segment-2",
+      "laneId": "osm-way-w29659741-segment-2-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5710477_-0.2298452",
+      "toNodeId": "osm-node-5.5707697_-0.2295910",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29659741-segment-1",
+      "laneId": "osm-way-w29659741-segment-1-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5707697_-0.2295910",
+      "toNodeId": "osm-node-5.5704920_-0.2293574",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w29659741-segment-0",
+      "laneId": "osm-way-w29659741-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5704920_-0.2293574",
+      "toNodeId": "osm-node-5.5692693_-0.2282406",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w645447142-segment-0",
+      "laneId": "osm-way-w645447142-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5692693_-0.2282406",
+      "toNodeId": "osm-node-5.5692152_-0.2281816",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w522441061-segment-0",
+      "laneId": "osm-way-w522441061-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5692152_-0.2281816",
+      "toNodeId": "osm-node-5.5687026_-0.2277075",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w510787269-segment-1",
+      "laneId": "osm-way-w510787269-segment-1-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5687026_-0.2277075",
+      "toNodeId": "osm-node-5.5672769_-0.2264560",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w510787269-segment-0",
+      "laneId": "osm-way-w510787269-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5672769_-0.2264560",
+      "toNodeId": "osm-node-5.5658926_-0.2251926",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w510787271-segment-0",
+      "laneId": "osm-way-w510787271-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5658926_-0.2251926",
+      "toNodeId": "osm-node-5.5658262_-0.2249881",
+      "name": "Awudome Street",
+      "highway": "tertiary"
+    },
+    {
+      "edgeId": "osm-way-w514628811-segment-0",
+      "laneId": "osm-way-w514628811-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5658262_-0.2249881",
+      "toNodeId": "osm-node-5.5664141_-0.2243734",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w303048612-segment-1",
+      "laneId": "osm-way-w303048612-segment-1-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5664141_-0.2243734",
+      "toNodeId": "osm-node-5.5681924_-0.2219163",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w303048612-segment-0",
+      "laneId": "osm-way-w303048612-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5681924_-0.2219163",
+      "toNodeId": "osm-node-5.5683755_-0.2215943",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510221858-segment-0",
+      "laneId": "osm-way-w510221858-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5683755_-0.2215943",
+      "toNodeId": "osm-node-5.5684214_-0.2215291",
+      "name": null,
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510221859-segment-0",
+      "laneId": "osm-way-w510221859-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5684214_-0.2215291",
+      "toNodeId": "osm-node-5.5683850_-0.2212217",
+      "name": null,
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510221860-segment-0",
+      "laneId": "osm-way-w510221860-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5683850_-0.2212217",
+      "toNodeId": "osm-node-5.5683482_-0.2211858",
+      "name": null,
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w448671377-segment-0",
+      "laneId": "osm-way-w448671377-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5683482_-0.2211858",
+      "toNodeId": "osm-node-5.5687271_-0.2193699",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510239275-segment-0",
+      "laneId": "osm-way-w510239275-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5687271_-0.2193699",
+      "toNodeId": "osm-node-5.5689423_-0.2184732",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510252748-segment-0",
+      "laneId": "osm-way-w510252748-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5689423_-0.2184732",
+      "toNodeId": "osm-node-5.5690207_-0.2181022",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w303048613-segment-0",
+      "laneId": "osm-way-w303048613-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5690207_-0.2181022",
+      "toNodeId": "osm-node-5.5691310_-0.2176366",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w511790082-segment-1",
+      "laneId": "osm-way-w511790082-segment-1-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5691310_-0.2176366",
+      "toNodeId": "osm-node-5.5691437_-0.2175855",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w511790082-segment-0",
+      "laneId": "osm-way-w511790082-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5691437_-0.2175855",
+      "toNodeId": "osm-node-5.5692219_-0.2172712",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510221863-segment-0",
+      "laneId": "osm-way-w510221863-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5692219_-0.2172712",
+      "toNodeId": "osm-node-5.5693570_-0.2167222",
+      "name": "Ring Road West High Street",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w11664722-segment-0",
+      "laneId": "osm-way-w11664722-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5693570_-0.2167222",
+      "toNodeId": "osm-node-5.5696820_-0.2157486",
+      "name": "Ring Road Central",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510252750-segment-0",
+      "laneId": "osm-way-w510252750-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5696820_-0.2157486",
+      "toNodeId": "osm-node-5.5697668_-0.2157057",
+      "name": "Kwame Nkrumah Circle",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510252751-segment-0",
+      "laneId": "osm-way-w510252751-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5697668_-0.2157057",
+      "toNodeId": "osm-node-5.5699062_-0.2152851",
+      "name": "Kwame Nkrumah Circle",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510252752-segment-0",
+      "laneId": "osm-way-w510252752-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5699062_-0.2152851",
+      "toNodeId": "osm-node-5.5698991_-0.2152660",
+      "name": "Kwame Nkrumah Circle",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510252753-segment-0",
+      "laneId": "osm-way-w510252753-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5698991_-0.2152660",
+      "toNodeId": "osm-node-5.5695183_-0.2150405",
+      "name": "Kwame Nkrumah Circle",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w510252754-segment-0",
+      "laneId": "osm-way-w510252754-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5695183_-0.2150405",
+      "toNodeId": "osm-node-5.5693923_-0.2150797",
+      "name": "Kwame Nkrumah Circle",
+      "highway": "primary"
+    },
+    {
+      "edgeId": "osm-way-w13500464-segment-0",
+      "laneId": "osm-way-w13500464-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5693923_-0.2150797",
+      "toNodeId": "osm-node-5.5690610_-0.2146170",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w645023451-segment-0",
+      "laneId": "osm-way-w645023451-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5690610_-0.2146170",
+      "toNodeId": "osm-node-5.5687119_-0.2141342",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w513672311-segment-0",
+      "laneId": "osm-way-w513672311-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5687119_-0.2141342",
+      "toNodeId": "osm-node-5.5686740_-0.2140939",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w448869630-segment-0",
+      "laneId": "osm-way-w448869630-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5686740_-0.2140939",
+      "toNodeId": "osm-node-5.5685939_-0.2139799",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w514847988-segment-2",
+      "laneId": "osm-way-w514847988-segment-2-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5685939_-0.2139799",
+      "toNodeId": "osm-node-5.5680680_-0.2136044",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w514847988-segment-1",
+      "laneId": "osm-way-w514847988-segment-1-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5680680_-0.2136044",
+      "toNodeId": "osm-node-5.5674072_-0.2132192",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w514847988-segment-0",
+      "laneId": "osm-way-w514847988-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5674072_-0.2132192",
+      "toNodeId": "osm-node-5.5671309_-0.2130599",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w13500335-segment-0",
+      "laneId": "osm-way-w13500335-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5671309_-0.2130599",
+      "toNodeId": "osm-node-5.5666357_-0.2123666",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w13500384-segment-0",
+      "laneId": "osm-way-w13500384-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5666357_-0.2123666",
+      "toNodeId": "osm-node-5.5662193_-0.2118047",
+      "name": "Akasanoma Road",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515402757-segment-0",
+      "laneId": "osm-way-w515402757-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5662193_-0.2118047",
+      "toNodeId": "osm-node-5.5658096_-0.2116859",
+      "name": "Faanofaa Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w661298051-segment-0",
+      "laneId": "osm-way-w661298051-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5658096_-0.2116859",
+      "toNodeId": "osm-node-5.5657421_-0.2116659",
+      "name": "Kojo Thompson Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w661298053-segment-0",
+      "laneId": "osm-way-w661298053-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5657421_-0.2116659",
+      "toNodeId": "osm-node-5.5656427_-0.2121238",
+      "name": "Farrar Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515402758-segment-0",
+      "laneId": "osm-way-w515402758-segment-0-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5656427_-0.2121238",
+      "toNodeId": "osm-node-5.5655152_-0.2126328",
+      "name": "Farrar Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515402758-segment-1",
+      "laneId": "osm-way-w515402758-segment-1-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5655152_-0.2126328",
+      "toNodeId": "osm-node-5.5653677_-0.2131860",
+      "name": "Farrar Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515402758-segment-2",
+      "laneId": "osm-way-w515402758-segment-2-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5653677_-0.2131860",
+      "toNodeId": "osm-node-5.5653148_-0.2133934",
+      "name": "Farrar Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515402758-segment-3",
+      "laneId": "osm-way-w515402758-segment-3-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5653148_-0.2133934",
+      "toNodeId": "osm-node-5.5652830_-0.2135175",
+      "name": "Farrar Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w513676641-segment-0",
+      "laneId": "osm-way-w513676641-segment-0-reverse-1",
+      "direction": "forward",
+      "fromNodeId": "osm-node-5.5652830_-0.2135175",
+      "toNodeId": "osm-node-5.5650220_-0.2144131",
+      "name": "Farrar Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515142034-segment-2",
+      "laneId": "osm-way-w515142034-segment-2-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5650220_-0.2144131",
+      "toNodeId": "osm-node-5.5657294_-0.2146022",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515142034-segment-1",
+      "laneId": "osm-way-w515142034-segment-1-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5657294_-0.2146022",
+      "toNodeId": "osm-node-5.5659497_-0.2146585",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515142034-segment-0",
+      "laneId": "osm-way-w515142034-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5659497_-0.2146585",
+      "toNodeId": "osm-node-5.5664208_-0.2147900",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w515143628-segment-0",
+      "laneId": "osm-way-w515143628-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5664208_-0.2147900",
+      "toNodeId": "osm-node-5.5666691_-0.2148584",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w513676649-segment-0",
+      "laneId": "osm-way-w513676649-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5666691_-0.2148584",
+      "toNodeId": "osm-node-5.5671163_-0.2149643",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w511721298-segment-2",
+      "laneId": "osm-way-w511721298-segment-2-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5671163_-0.2149643",
+      "toNodeId": "osm-node-5.5675425_-0.2150435",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w511721298-segment-1",
+      "laneId": "osm-way-w511721298-segment-1-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5675425_-0.2150435",
+      "toNodeId": "osm-node-5.5676826_-0.2150705",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w511721298-segment-0",
+      "laneId": "osm-way-w511721298-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5676826_-0.2150705",
+      "toNodeId": "osm-node-5.5677082_-0.2150748",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    },
+    {
+      "edgeId": "osm-way-w425718122-segment-0",
+      "laneId": "osm-way-w425718122-segment-0-forward-1",
+      "direction": "reverse",
+      "fromNodeId": "osm-node-5.5677082_-0.2150748",
+      "toNodeId": "osm-node-5.5696930_-0.2155772",
+      "name": "Kwame Nkrumah Avenue",
+      "highway": "secondary"
+    }
+  ],
+  "directionPolicy": {
+    "mode": "same-corridor-reversible",
+    "outbound": "Build one connected route from the OSM road geometry.",
+    "return": "Reverse the exact ordered outbound edge sequence and reverse each edge's traversal direction. Do not calculate an independent return path.",
+    "oneWayOverride": {
+      "enabled": true,
+      "scope": "This playable game route only",
+      "preserveOsmSourceTags": true,
+      "preserveSourceGeometry": true,
+      "doNotChangeGlobalRoadGraph": true,
+      "doNotEnableReverseTravelForAiOrFreeDrive": true,
+      "runtimeRequirement": "Represent the return traversal as an explicit route-scoped gameplay override; never mutate the source OSM one-way tags or global lane legality."
+    }
+  }
+}
