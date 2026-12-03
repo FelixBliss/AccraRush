@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { selectHighwayRouteGraph } from "../src/map/selected-road-graph.js";
 import { buildNavigationIndex, buildDirectedRoute, sampleDirectedRoute } from "../src/map/road-navigation.js";
 
