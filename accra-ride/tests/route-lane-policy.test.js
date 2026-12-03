@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { routeLaneCount, routeRightLaneOffset } from "../src/map/route-lane-policy.js";
 import { buildRoadFoundation } from "../src/map/road-foundations.js";
+import { selectHighwayRouteGraph } from "../src/map/selected-road-graph.js";
+import { buildNavigationIndex } from "../src/map/road-navigation.js";
 
 function lanes(direction, count, prefix) {
   return Array.from({ length: count }, (_, index) => ({
@@ -110,4 +112,62 @@ test("gameplay and route previews consistently communicate right-hand traffic", 
   assert.doesNotMatch(html, /Keep left/);
   assert.doesNotMatch(menu, /Keep left/);
   assert.match(menu, /Keep right/);
+});
+
+test("playable route geometry caps every directional group at three while preserving OSM navigation", () => {
+  const nodes = ["A", "B", "C"].map((id, index) => ({
+    id, position: { x: 0, y: 0, z: index * 100 },
+    osm: { lat: 5.57 + index * 0.001, lon: -0.21 }
+  }));
+  const edges = ["AB", "BC"].map((id, index) => ({
+    id: "edge-" + id,
+    fromNodeId: nodes[index].id,
+    toNodeId: nodes[index + 1].id,
+    lengthM: 100,
+    centerline: [
+      { x: 0, y: 0, z: index * 100 },
+      { x: 0, y: 0, z: (index + 1) * 100 }
+    ],
+    lanes: [
+      ...lanes("forward", 5, id + "-f"),
+      ...lanes("reverse", 4, id + "-r")
+    ],
+    osm: { highway: "primary", oneway: "no", name: "Test Corridor", wayId: id }
+  }));
+  const network = { id: "lapaz-route-test-network", nodes, edges };
+  const steps = edges.map((edge, index) => ({
+    edgeId: edge.id, laneId: edge.lanes[0].id, direction: "forward",
+    fromNodeId: nodes[index].id, toNodeId: nodes[index + 1].id
+  }));
+  const returnSteps = [...edges].reverse().map((edge, index) => ({
+    edgeId: edge.id, laneId: edge.lanes.find(lane => lane.direction === "reverse").id,
+    direction: "reverse", fromNodeId: nodes[2 - index].id, toNodeId: nodes[1 - index].id
+  }));
+  const manifest = {
+    areaId: "lapaz", routeId: "lapaz-madina-highway", networkId: network.id,
+    closed: false, startNodeId: "A", endNodeId: "C", steps, returnSteps,
+    lanePolicy: {
+      enabled: true, scope: "playable-route-only", maxLanesPerDirection: 3,
+      allowedLaneCounts: [1, 2, 3], preserveOsmSourceTags: true, preserveGlobalNavigation: true
+    }
+  };
+  const selected = selectHighwayRouteGraph(network, manifest);
+  const index = buildNavigationIndex(selected.network);
+  for (const edge of selected.network.edges) {
+    assert.equal(edge.lanes.filter(lane => lane.direction === "forward").length, 5);
+    assert.equal(edge.lanes.filter(lane => lane.direction === "reverse").length, 4);
+    assert.equal(edge.routeScopedLanes.filter(lane => lane.direction === "forward").length, 3);
+    assert.equal(edge.routeScopedLanes.filter(lane => lane.direction === "reverse").length, 3);
+    assert.equal(edge.routeScopedLanePolicy.maxLanesPerDirection, 3);
+    assert.equal(edge.routeScopedLanePolicy.renderedLaneCounts.forward, 3);
+    assert.equal(edge.routeScopedLanePolicy.renderedLaneCounts.reverse, 3);
+    assert.equal(index.outgoing.get(edge.fromNodeId).filter(arc =>
+      arc.edge.id === edge.id && arc.direction === "forward"
+    ).length, 5, "global navigation must retain all source forward lanes");
+    assert.equal(index.outgoing.get(edge.toNodeId).filter(arc =>
+      arc.edge.id === edge.id && arc.direction === "reverse"
+    ).length, 4, "global navigation must retain all source reverse lanes");
+    assert.equal(routeLaneCount(pose(edge, "forward")), 3);
+    assert.equal(routeLaneCount(pose(edge, "reverse")), 3);
+  }
 });
