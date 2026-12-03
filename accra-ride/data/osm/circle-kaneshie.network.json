@@ -21,7 +21,7 @@
       "provider": "OpenStreetMap via Geofabrik",
       "license": "ODbL-1.0",
       "attribution": "© OpenStreetMap contributors",
-      "retrievedAt": "2026-12-03T23:07:40.736Z",
+      "retrievedAt": "2026-12-03T23:16:32.154Z",
       "bounds": {
         "south": 5.562,
         "west": -0.252,
@@ -1368,6 +1368,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w425718122",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -1512,6 +1515,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
+          "matchedOutboundLaneCount": 3,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w511721298",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -1656,6 +1662,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
+          "matchedOutboundLaneCount": 3,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w511721298",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -1800,6 +1809,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
+          "matchedOutboundLaneCount": 3,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w511721298",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -1927,6 +1939,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w513676649",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -2071,6 +2086,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
+          "matchedOutboundLaneCount": 3,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w515143628",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -2220,6 +2238,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
+          "matchedOutboundLaneCount": 3,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w515142034",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -2369,6 +2390,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
+          "matchedOutboundLaneCount": 3,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w515142034",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -2518,6 +2542,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
+          "matchedOutboundLaneCount": 3,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w515142034",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -2655,6 +2682,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w513676641",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -2792,6 +2822,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w515402758",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -2929,6 +2962,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w515402758",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -3066,6 +3102,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w515402758",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -3203,6 +3242,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w515402758",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -3365,6 +3407,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
+          "matchedOutboundLaneCount": 3,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-corridor-w523043638-w661298053",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -3492,6 +3537,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w661298051",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -3619,6 +3667,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w515402757",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -3783,6 +3834,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
+          "matchedOutboundLaneCount": 3,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w13500384",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -3930,6 +3984,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w13500335",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -4057,6 +4114,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514847988",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -4194,6 +4254,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514847988",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -4331,6 +4394,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514847988",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -4480,6 +4546,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
+          "matchedOutboundLaneCount": 3,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w448869630",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -4629,6 +4698,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
+          "matchedOutboundLaneCount": 3,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w513672311",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -4761,6 +4833,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w645023451",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -4930,6 +5005,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
+          "matchedOutboundLaneCount": 3,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w13500464",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -5057,6 +5135,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510252754",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -5224,6 +5305,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510252753",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -5351,6 +5435,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510252752",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -5518,6 +5605,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510252751",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -5650,6 +5740,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510252750",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -5810,6 +5903,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-corridor-w11664722-w303048615",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -5950,6 +6046,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-corridor-w510221863-w518607221",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -6085,6 +6184,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-corridor-w511790082-w515699574",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -6220,6 +6322,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-corridor-w511790082-w515699574",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -6355,6 +6460,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-corridor-w303048613-w303048614",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -6490,6 +6598,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-corridor-w510252748-w704273127",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -6630,6 +6741,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-corridor-w510239275-w659894148",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -6810,6 +6924,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-corridor-w448671377-w448671378",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -6959,6 +7076,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
+          "matchedOutboundLaneCount": 3,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510221860",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -7133,6 +7253,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
+          "matchedOutboundLaneCount": 3,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510221859",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -7287,6 +7410,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 3,
           "returnLaneCount": 3,
+          "matchedOutboundLaneCount": 3,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510221858",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -7437,6 +7563,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-corridor-w303048612-w893358158",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -7657,6 +7786,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-corridor-w303048612-w893358158",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -7799,6 +7931,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514628811",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -7946,6 +8081,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510787271",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -8071,6 +8209,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510787269",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -8196,6 +8337,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510787269",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -8311,6 +8455,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w522441061",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -8426,6 +8573,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w645447142",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -8566,6 +8716,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w29659741",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -8686,6 +8839,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w29659741",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -8801,6 +8957,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w29659741",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -8921,6 +9080,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w29659741",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -9041,6 +9203,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w29659741",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -9156,6 +9321,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w29659741",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -9288,6 +9456,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w448203947",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -9420,6 +9591,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510554256",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -9557,6 +9731,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510554254",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -9689,6 +9866,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510554252",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -9831,6 +10011,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510554249",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -9963,6 +10146,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w510554247",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -10103,6 +10289,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-corridor-w448203949-w448203952",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -10243,6 +10432,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-corridor-w448203949-w448203952",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -10363,6 +10555,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w448205377",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -10478,6 +10673,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w448205377",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -10593,6 +10791,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w448205377",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -10708,6 +10909,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w29660107",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -10843,6 +11047,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w29660107",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -10958,6 +11165,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w29660107",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -11073,6 +11283,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w29660107",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -11188,6 +11401,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w29660107",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -11303,6 +11519,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514510556",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -11418,6 +11637,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w527592916",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -11533,6 +11755,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514510557",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -11648,6 +11873,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514510557",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -11763,6 +11991,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514510557",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -11878,6 +12109,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514510557",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -11993,6 +12227,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514510557",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -12135,6 +12372,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w448203946",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -12277,6 +12517,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514510552",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -12412,6 +12655,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 2,
           "returnLaneCount": 2,
+          "matchedOutboundLaneCount": 2,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-corridor-w448203937-w660605760",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -12527,6 +12773,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w448206386",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -12642,6 +12891,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w448206386",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -12757,6 +13009,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514264372",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -12872,6 +13127,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514264372",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -12987,6 +13245,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514264372",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -13122,6 +13383,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514264372",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -13247,6 +13511,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514264372",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -13362,6 +13629,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w514264372",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -13507,6 +13777,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w29694990",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -13627,6 +13900,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w29694990",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -13742,6 +14018,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w29694990",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -13857,6 +14136,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w737368906",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -13972,6 +14254,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w737368906",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -14092,6 +14377,9 @@
           "returnDirection": "reverse",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w737368906",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
@@ -14207,6 +14495,9 @@
           "returnDirection": "forward",
           "outboundLaneCount": 1,
           "returnLaneCount": 1,
+          "matchedOutboundLaneCount": 1,
+          "laneCountMatchApplied": true,
+          "physicalRoadId": "osm-road-w29695077",
           "preserveSourceLaneRecords": true,
           "preserveGlobalNavigation": true
         }
