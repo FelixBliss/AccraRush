@@ -496,10 +496,50 @@ export function selectHighwayRouteGraph(sourceNetwork, manifest) {
       if (!sourceNodes.has(step.fromNodeId) || !sourceNodes.has(step.toNodeId)) {
         throw new Error("Highway route references an OSM node missing from the source network");
       }
-      if (!selectedEdges.has(edge.id)) selectedEdges.set(edge.id, {
-        ...edge, selection: { role: "route", routeName: step.name || edge.osm?.name || "OSM highway",
-          sourceWayId: edge.roadModel?.sourceWayId || edge.osm?.wayId || edge.id }
-      });
+      if (!selectedEdges.has(edge.id)) {
+        const selectedEdge = {
+          ...edge, selection: { role: "route", routeName: step.name || edge.osm?.name || "OSM highway",
+            sourceWayId: edge.roadModel?.sourceWayId || edge.osm?.wayId || edge.id }
+        };
+        if (routeScopedOverrideEnabled) {
+          const outboundStep = manifest.steps.find(item => item.edgeId === edge.id);
+          const returnStep = manifest.returnSteps.find(item => item.edgeId === edge.id);
+          if (outboundStep && returnStep) {
+            const reverseDirection = outboundStep.direction === "forward" ? "reverse" : "forward";
+            const outboundLanes = (edge.lanes || []).filter(item =>
+              item.direction === outboundStep.direction || item.direction === "both"
+            );
+            const alreadyLegal = (edge.lanes || []).some(item =>
+              item.direction === returnStep.direction || item.direction === "both"
+            );
+            if (returnStep.direction === reverseDirection && !alreadyLegal && outboundLanes.length) {
+              // Duplicate only the mapped outbound lane group for route rendering.
+              // edge.lanes stays byte-for-byte source OSM data and remains the
+              // only input to global navigation/AI/free-drive legality.
+              selectedEdge.routeScopedLanes = [
+                ...(edge.lanes || []),
+                ...outboundLanes.filter(item => item.direction !== "both").map(item => ({
+                  ...item,
+                  id: "route-only:" + manifest.routeId + ":" + item.id + ":" + returnStep.direction,
+                  direction: returnStep.direction,
+                  routeScopedOverride: true,
+                  sourceLaneId: item.id
+                }))
+              ];
+              selectedEdge.routeScopedLanePolicy = {
+                routeId: manifest.routeId,
+                scope: "route-only-rendering",
+                outboundDirection: outboundStep.direction,
+                returnDirection: returnStep.direction,
+                outboundLaneCount: outboundLanes.length,
+                returnLaneCount: outboundLanes.length,
+                preserveSourceLaneRecords: true
+              };
+            }
+          }
+        }
+        selectedEdges.set(edge.id, selectedEdge);
+      }
       previousNode = step.toNodeId;
     }
     if (previousNode !== sequence.end) throw new Error("Highway " + sequence.label + " route does not reach its declared endpoint");
