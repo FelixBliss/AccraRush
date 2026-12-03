@@ -21,7 +21,7 @@
       "provider": "OpenStreetMap via Geofabrik",
       "license": "ODbL-1.0",
       "attribution": "© OpenStreetMap contributors",
-      "retrievedAt": "2026-12-03T22:20:46.129Z",
+      "retrievedAt": "2026-12-03T22:52:13.396Z",
       "bounds": {
         "south": 5.562,
         "west": -0.252,
@@ -1323,6 +1323,43 @@
           "role": "route",
           "routeName": "Kwame Nkrumah Avenue",
           "sourceWayId": "w425718122"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w425718122-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w425718122-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w425718122-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w425718122-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w425718122-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w425718122-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -1408,6 +1445,55 @@
           "role": "route",
           "routeName": "Kwame Nkrumah Avenue",
           "sourceWayId": "w511721298"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w511721298-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w511721298-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w511721298-segment-0-forward-3",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w511721298-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w511721298-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w511721298-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w511721298-segment-0-forward-2"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w511721298-segment-0-forward-3:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w511721298-segment-0-forward-3"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 3,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 3,
+          "returnLaneCount": 3,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -1493,6 +1579,55 @@
           "role": "route",
           "routeName": "Kwame Nkrumah Avenue",
           "sourceWayId": "w511721298"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w511721298-segment-1-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w511721298-segment-1-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w511721298-segment-1-forward-3",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w511721298-segment-1-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w511721298-segment-1-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w511721298-segment-1-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w511721298-segment-1-forward-2"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w511721298-segment-1-forward-3:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w511721298-segment-1-forward-3"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 3,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 3,
+          "returnLaneCount": 3,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -1578,6 +1713,55 @@
           "role": "route",
           "routeName": "Kwame Nkrumah Avenue",
           "sourceWayId": "w511721298"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w511721298-segment-2-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w511721298-segment-2-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w511721298-segment-2-forward-3",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w511721298-segment-2-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w511721298-segment-2-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w511721298-segment-2-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w511721298-segment-2-forward-2"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w511721298-segment-2-forward-3:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w511721298-segment-2-forward-3"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 3,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 3,
+          "returnLaneCount": 3,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -1658,6 +1842,43 @@
           "role": "route",
           "routeName": "Kwame Nkrumah Avenue",
           "sourceWayId": "w513676649"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w513676649-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w513676649-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w513676649-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w513676649-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w513676649-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w513676649-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -1743,6 +1964,55 @@
           "role": "route",
           "routeName": "Kwame Nkrumah Avenue",
           "sourceWayId": "w515143628"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w515143628-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515143628-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515143628-segment-0-forward-3",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515143628-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515143628-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515143628-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515143628-segment-0-forward-2"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515143628-segment-0-forward-3:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515143628-segment-0-forward-3"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 3,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 3,
+          "returnLaneCount": 3,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -1833,6 +2103,67 @@
           "role": "route",
           "routeName": "Kwame Nkrumah Avenue",
           "sourceWayId": "w515142034"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w515142034-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515142034-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515142034-segment-0-forward-3",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515142034-segment-0-forward-4",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515142034-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515142034-segment-0-forward-2"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-0-forward-3:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515142034-segment-0-forward-3"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-0-forward-4:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515142034-segment-0-forward-4"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 4,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 4,
+          "returnLaneCount": 4,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -1923,6 +2254,67 @@
           "role": "route",
           "routeName": "Kwame Nkrumah Avenue",
           "sourceWayId": "w515142034"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w515142034-segment-1-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515142034-segment-1-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515142034-segment-1-forward-3",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515142034-segment-1-forward-4",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-1-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515142034-segment-1-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-1-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515142034-segment-1-forward-2"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-1-forward-3:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515142034-segment-1-forward-3"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-1-forward-4:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515142034-segment-1-forward-4"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 4,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 4,
+          "returnLaneCount": 4,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -2013,6 +2405,67 @@
           "role": "route",
           "routeName": "Kwame Nkrumah Avenue",
           "sourceWayId": "w515142034"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w515142034-segment-2-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515142034-segment-2-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515142034-segment-2-forward-3",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515142034-segment-2-forward-4",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-2-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515142034-segment-2-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-2-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515142034-segment-2-forward-2"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-2-forward-3:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515142034-segment-2-forward-3"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515142034-segment-2-forward-4:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515142034-segment-2-forward-4"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 4,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 4,
+          "returnLaneCount": 4,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -2103,6 +2556,43 @@
           "role": "route",
           "routeName": "Farrar Avenue",
           "sourceWayId": "w513676641"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w513676641-segment-0-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w513676641-segment-0-reverse-2",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w513676641-segment-0-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w513676641-segment-0-reverse-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w513676641-segment-0-reverse-2:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w513676641-segment-0-reverse-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 2,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -2193,6 +2683,43 @@
           "role": "route",
           "routeName": "Farrar Avenue",
           "sourceWayId": "w515402758"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w515402758-segment-3-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515402758-segment-3-reverse-2",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515402758-segment-3-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515402758-segment-3-reverse-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515402758-segment-3-reverse-2:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515402758-segment-3-reverse-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 2,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -2283,6 +2810,43 @@
           "role": "route",
           "routeName": "Farrar Avenue",
           "sourceWayId": "w515402758"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w515402758-segment-2-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515402758-segment-2-reverse-2",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515402758-segment-2-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515402758-segment-2-reverse-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515402758-segment-2-reverse-2:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515402758-segment-2-reverse-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 2,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -2373,6 +2937,43 @@
           "role": "route",
           "routeName": "Farrar Avenue",
           "sourceWayId": "w515402758"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w515402758-segment-1-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515402758-segment-1-reverse-2",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515402758-segment-1-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515402758-segment-1-reverse-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515402758-segment-1-reverse-2:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515402758-segment-1-reverse-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 2,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -2463,6 +3064,43 @@
           "role": "route",
           "routeName": "Farrar Avenue",
           "sourceWayId": "w515402758"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w515402758-segment-0-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515402758-segment-0-reverse-2",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515402758-segment-0-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515402758-segment-0-reverse-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515402758-segment-0-reverse-2:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515402758-segment-0-reverse-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 2,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -2566,6 +3204,55 @@
           "role": "route",
           "routeName": "Farrar Avenue",
           "sourceWayId": "w661298053"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w661298053-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w661298053-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w661298053-segment-0-forward-3",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w661298053-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w661298053-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w661298053-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w661298053-segment-0-forward-2"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w661298053-segment-0-forward-3:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w661298053-segment-0-forward-3"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 3,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 3,
+          "returnLaneCount": 3,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -2646,6 +3333,43 @@
           "role": "route",
           "routeName": "Kojo Thompson Avenue",
           "sourceWayId": "w661298051"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w661298051-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w661298051-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w661298051-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w661298051-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w661298051-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w661298051-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -2726,6 +3450,43 @@
           "role": "route",
           "routeName": "Faanofaa Avenue",
           "sourceWayId": "w515402757"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w515402757-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w515402757-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515402757-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515402757-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w515402757-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w515402757-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -2831,6 +3592,67 @@
           "role": "route",
           "routeName": "Akasanoma Road",
           "sourceWayId": "w13500384"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w13500384-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w13500384-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w13500384-segment-0-forward-3",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w13500384-segment-0-forward-4",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w13500384-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w13500384-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w13500384-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w13500384-segment-0-forward-2"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w13500384-segment-0-forward-3:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w13500384-segment-0-forward-3"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w13500384-segment-0-forward-4:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w13500384-segment-0-forward-4"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 4,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 4,
+          "returnLaneCount": 4,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -2931,6 +3753,43 @@
           "role": "route",
           "routeName": "Akasanoma Road",
           "sourceWayId": "w13500335"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w13500335-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w13500335-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w13500335-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w13500335-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w13500335-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w13500335-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -3011,6 +3870,43 @@
           "role": "route",
           "routeName": "Akasanoma Road",
           "sourceWayId": "w514847988"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514847988-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w514847988-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514847988-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514847988-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514847988-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514847988-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -3101,6 +3997,43 @@
           "role": "route",
           "routeName": "Akasanoma Road",
           "sourceWayId": "w514847988"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514847988-segment-1-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w514847988-segment-1-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514847988-segment-1-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514847988-segment-1-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514847988-segment-1-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514847988-segment-1-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -3191,6 +4124,43 @@
           "role": "route",
           "routeName": "Akasanoma Road",
           "sourceWayId": "w514847988"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514847988-segment-2-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w514847988-segment-2-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514847988-segment-2-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514847988-segment-2-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514847988-segment-2-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514847988-segment-2-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -3281,6 +4251,67 @@
           "role": "route",
           "routeName": "Akasanoma Road",
           "sourceWayId": "w448869630"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w448869630-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w448869630-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w448869630-segment-0-forward-3",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w448869630-segment-0-forward-4",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448869630-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448869630-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448869630-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448869630-segment-0-forward-2"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448869630-segment-0-forward-3:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448869630-segment-0-forward-3"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448869630-segment-0-forward-4:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448869630-segment-0-forward-4"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 4,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 4,
+          "returnLaneCount": 4,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -3371,6 +4402,67 @@
           "role": "route",
           "routeName": "Akasanoma Road",
           "sourceWayId": "w513672311"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w513672311-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w513672311-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w513672311-segment-0-forward-3",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w513672311-segment-0-forward-4",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w513672311-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w513672311-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w513672311-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w513672311-segment-0-forward-2"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w513672311-segment-0-forward-3:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w513672311-segment-0-forward-3"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w513672311-segment-0-forward-4:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w513672311-segment-0-forward-4"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 4,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 4,
+          "returnLaneCount": 4,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -3456,6 +4548,43 @@
           "role": "route",
           "routeName": "Akasanoma Road",
           "sourceWayId": "w645023451"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w645023451-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w645023451-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w645023451-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w645023451-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w645023451-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w645023451-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -3566,6 +4695,67 @@
           "role": "route",
           "routeName": "Akasanoma Road",
           "sourceWayId": "w13500464"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w13500464-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w13500464-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w13500464-segment-0-forward-3",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w13500464-segment-0-forward-4",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w13500464-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w13500464-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w13500464-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w13500464-segment-0-forward-2"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w13500464-segment-0-forward-3:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w13500464-segment-0-forward-3"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w13500464-segment-0-forward-4:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w13500464-segment-0-forward-4"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 4,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 4,
+          "returnLaneCount": 4,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -3646,6 +4836,43 @@
           "role": "route",
           "routeName": "Kwame Nkrumah Circle",
           "sourceWayId": "w510252754"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510252754-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510252754-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510252754-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510252754-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510252754-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510252754-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -3766,6 +4993,43 @@
           "role": "route",
           "routeName": "Kwame Nkrumah Circle",
           "sourceWayId": "w510252753"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510252753-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510252753-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510252753-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510252753-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510252753-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510252753-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -3846,6 +5110,43 @@
           "role": "route",
           "routeName": "Kwame Nkrumah Circle",
           "sourceWayId": "w510252752"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510252752-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510252752-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510252752-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510252752-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510252752-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510252752-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -3966,6 +5267,43 @@
           "role": "route",
           "routeName": "Kwame Nkrumah Circle",
           "sourceWayId": "w510252751"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510252751-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510252751-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510252751-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510252751-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510252751-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510252751-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -4051,6 +5389,43 @@
           "role": "route",
           "routeName": "Kwame Nkrumah Circle",
           "sourceWayId": "w510252750"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510252750-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510252750-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510252750-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510252750-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510252750-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510252750-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -4164,6 +5539,43 @@
           "role": "route",
           "routeName": "Ring Road Central",
           "sourceWayId": "w11664722"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w11664722-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w11664722-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w11664722-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w11664722-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w11664722-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w11664722-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -4257,6 +5669,43 @@
           "role": "route",
           "routeName": "Ring Road West High Street",
           "sourceWayId": "w510221863"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510221863-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510221863-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510221863-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510221863-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510221863-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510221863-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -4345,6 +5794,43 @@
           "role": "route",
           "routeName": "Ring Road West High Street",
           "sourceWayId": "w511790082"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w511790082-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w511790082-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w511790082-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w511790082-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w511790082-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w511790082-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -4433,6 +5919,43 @@
           "role": "route",
           "routeName": "Ring Road West High Street",
           "sourceWayId": "w511790082"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w511790082-segment-1-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w511790082-segment-1-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w511790082-segment-1-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w511790082-segment-1-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w511790082-segment-1-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w511790082-segment-1-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -4521,6 +6044,43 @@
           "role": "route",
           "routeName": "Ring Road West High Street",
           "sourceWayId": "w303048613"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w303048613-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w303048613-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w303048613-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w303048613-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w303048613-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w303048613-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -4609,6 +6169,43 @@
           "role": "route",
           "routeName": "Ring Road West High Street",
           "sourceWayId": "w510252748"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510252748-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510252748-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510252748-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510252748-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510252748-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510252748-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -4702,6 +6299,43 @@
           "role": "route",
           "routeName": "Ring Road West High Street",
           "sourceWayId": "w510239275"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510239275-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510239275-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510239275-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510239275-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510239275-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510239275-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -4835,6 +6469,43 @@
           "role": "route",
           "routeName": "Ring Road West High Street",
           "sourceWayId": "w448671377"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w448671377-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w448671377-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448671377-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448671377-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448671377-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448671377-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -4925,6 +6596,67 @@
           "role": "route",
           "routeName": "OSM highway",
           "sourceWayId": "w510221860"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510221860-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510221860-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510221860-segment-0-forward-3",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510221860-segment-0-forward-4",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510221860-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510221860-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510221860-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510221860-segment-0-forward-2"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510221860-segment-0-forward-3:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510221860-segment-0-forward-3"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510221860-segment-0-forward-4:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510221860-segment-0-forward-4"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 4,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 4,
+          "returnLaneCount": 4,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -5040,6 +6772,67 @@
           "role": "route",
           "routeName": "OSM highway",
           "sourceWayId": "w510221859"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510221859-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510221859-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510221859-segment-0-forward-3",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510221859-segment-0-forward-4",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510221859-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510221859-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510221859-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510221859-segment-0-forward-2"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510221859-segment-0-forward-3:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510221859-segment-0-forward-3"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510221859-segment-0-forward-4:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510221859-segment-0-forward-4"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 4,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 4,
+          "returnLaneCount": 4,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -5135,6 +6928,67 @@
           "role": "route",
           "routeName": "OSM highway",
           "sourceWayId": "w510221858"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510221858-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510221858-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510221858-segment-0-forward-3",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510221858-segment-0-forward-4",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510221858-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510221858-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510221858-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510221858-segment-0-forward-2"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510221858-segment-0-forward-3:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510221858-segment-0-forward-3"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510221858-segment-0-forward-4:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510221858-segment-0-forward-4"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 4,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 4,
+          "returnLaneCount": 4,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -5238,6 +7092,43 @@
           "role": "route",
           "routeName": "Ring Road West High Street",
           "sourceWayId": "w303048612"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w303048612-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w303048612-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w303048612-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w303048612-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w303048612-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w303048612-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -5411,6 +7302,43 @@
           "role": "route",
           "routeName": "Ring Road West High Street",
           "sourceWayId": "w303048612"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w303048612-segment-1-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w303048612-segment-1-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w303048612-segment-1-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w303048612-segment-1-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w303048612-segment-1-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w303048612-segment-1-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -5506,6 +7434,43 @@
           "role": "route",
           "routeName": "Ring Road West High Street",
           "sourceWayId": "w514628811"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514628811-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w514628811-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514628811-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514628811-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514628811-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514628811-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -5606,6 +7571,43 @@
           "role": "route",
           "routeName": "Awudome Street",
           "sourceWayId": "w510787271"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510787271-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510787271-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510787271-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510787271-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510787271-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510787271-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -5696,6 +7698,31 @@
           "role": "route",
           "routeName": "Awudome Street",
           "sourceWayId": "w510787269"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510787269-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510787269-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510787269-segment-0-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -5786,6 +7813,31 @@
           "role": "route",
           "routeName": "Awudome Street",
           "sourceWayId": "w510787269"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510787269-segment-1-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510787269-segment-1-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510787269-segment-1-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -5866,6 +7918,31 @@
           "role": "route",
           "routeName": "Awudome Street",
           "sourceWayId": "w522441061"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w522441061-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w522441061-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w522441061-segment-0-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -5946,6 +8023,31 @@
           "role": "route",
           "routeName": "Awudome Street",
           "sourceWayId": "w645447142"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w645447142-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w645447142-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w645447142-segment-0-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -6051,6 +8153,31 @@
           "role": "route",
           "routeName": "Awudome Street",
           "sourceWayId": "w29659741"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w29659741-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w29659741-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w29659741-segment-0-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -6136,6 +8263,31 @@
           "role": "route",
           "routeName": "Awudome Street",
           "sourceWayId": "w29659741"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w29659741-segment-1-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w29659741-segment-1-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w29659741-segment-1-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -6216,6 +8368,31 @@
           "role": "route",
           "routeName": "Awudome Street",
           "sourceWayId": "w29659741"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w29659741-segment-2-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w29659741-segment-2-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w29659741-segment-2-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -6301,6 +8478,31 @@
           "role": "route",
           "routeName": "Awudome Street",
           "sourceWayId": "w29659741"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w29659741-segment-3-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w29659741-segment-3-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w29659741-segment-3-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -6386,6 +8588,31 @@
           "role": "route",
           "routeName": "Awudome Street",
           "sourceWayId": "w29659741"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w29659741-segment-4-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w29659741-segment-4-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w29659741-segment-4-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -6466,6 +8693,31 @@
           "role": "route",
           "routeName": "Awudome Street",
           "sourceWayId": "w29659741"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w29659741-segment-5-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w29659741-segment-5-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w29659741-segment-5-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -6551,6 +8803,43 @@
           "role": "route",
           "routeName": "Awudome Street",
           "sourceWayId": "w448203947"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w448203947-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w448203947-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448203947-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448203947-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448203947-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448203947-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -6636,6 +8925,43 @@
           "role": "route",
           "routeName": "Awudome Circle",
           "sourceWayId": "w510554256"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510554256-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510554256-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510554256-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510554256-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510554256-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510554256-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -6726,6 +9052,43 @@
           "role": "route",
           "routeName": "Awudome Circle",
           "sourceWayId": "w510554254"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510554254-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510554254-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510554254-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510554254-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510554254-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510554254-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -6811,6 +9174,43 @@
           "role": "route",
           "routeName": "Awudome Circle",
           "sourceWayId": "w510554252"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510554252-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510554252-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510554252-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510554252-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510554252-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510554252-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -6906,6 +9306,43 @@
           "role": "route",
           "routeName": "Awudome Circle",
           "sourceWayId": "w510554249"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510554249-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510554249-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510554249-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510554249-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510554249-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510554249-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -6991,6 +9428,43 @@
           "role": "route",
           "routeName": "Awudome Circle",
           "sourceWayId": "w510554247"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w510554247-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w510554247-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510554247-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510554247-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w510554247-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w510554247-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -7084,6 +9558,43 @@
           "role": "route",
           "routeName": "Nathan Quao Street",
           "sourceWayId": "w448203952"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w448203952-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w448203952-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448203952-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448203952-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448203952-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448203952-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -7177,6 +9688,43 @@
           "role": "route",
           "routeName": "Nathan Quao Street",
           "sourceWayId": "w448203952"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w448203952-segment-1-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w448203952-segment-1-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448203952-segment-1-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448203952-segment-1-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448203952-segment-1-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448203952-segment-1-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -7262,6 +9810,31 @@
           "role": "route",
           "routeName": "Nathan Quao Street",
           "sourceWayId": "w448205377"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w448205377-segment-2-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448205377-segment-2-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448205377-segment-2-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -7342,6 +9915,31 @@
           "role": "route",
           "routeName": "Nathan Quao Street",
           "sourceWayId": "w448205377"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w448205377-segment-1-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448205377-segment-1-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448205377-segment-1-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -7422,6 +10020,31 @@
           "role": "route",
           "routeName": "Nathan Quao Street",
           "sourceWayId": "w448205377"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w448205377-segment-0-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448205377-segment-0-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448205377-segment-0-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -7502,6 +10125,31 @@
           "role": "route",
           "routeName": "Mantse Boi Street",
           "sourceWayId": "w29660107"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w29660107-segment-4-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w29660107-segment-4-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w29660107-segment-4-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -7602,6 +10250,31 @@
           "role": "route",
           "routeName": "Mantse Boi Street",
           "sourceWayId": "w29660107"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w29660107-segment-3-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w29660107-segment-3-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w29660107-segment-3-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -7682,6 +10355,31 @@
           "role": "route",
           "routeName": "Mantse Boi Street",
           "sourceWayId": "w29660107"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w29660107-segment-2-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w29660107-segment-2-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w29660107-segment-2-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -7762,6 +10460,31 @@
           "role": "route",
           "routeName": "Mantse Boi Street",
           "sourceWayId": "w29660107"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w29660107-segment-1-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w29660107-segment-1-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w29660107-segment-1-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -7842,6 +10565,31 @@
           "role": "route",
           "routeName": "Mantse Boi Street",
           "sourceWayId": "w29660107"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w29660107-segment-0-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w29660107-segment-0-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w29660107-segment-0-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -7922,6 +10670,31 @@
           "role": "route",
           "routeName": "Mantse Boi Street",
           "sourceWayId": "w514510556"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514510556-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514510556-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514510556-segment-0-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -8002,6 +10775,31 @@
           "role": "route",
           "routeName": "Mantse Boi Street",
           "sourceWayId": "w527592916"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w527592916-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w527592916-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w527592916-segment-0-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -8082,6 +10880,31 @@
           "role": "route",
           "routeName": "Mantse Boi Street",
           "sourceWayId": "w514510557"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514510557-segment-4-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514510557-segment-4-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514510557-segment-4-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -8162,6 +10985,31 @@
           "role": "route",
           "routeName": "Mantse Boi Street",
           "sourceWayId": "w514510557"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514510557-segment-3-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514510557-segment-3-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514510557-segment-3-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -8242,6 +11090,31 @@
           "role": "route",
           "routeName": "Mantse Boi Street",
           "sourceWayId": "w514510557"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514510557-segment-2-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514510557-segment-2-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514510557-segment-2-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -8322,6 +11195,31 @@
           "role": "route",
           "routeName": "Mantse Boi Street",
           "sourceWayId": "w514510557"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514510557-segment-1-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514510557-segment-1-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514510557-segment-1-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -8402,6 +11300,31 @@
           "role": "route",
           "routeName": "Mantse Boi Street",
           "sourceWayId": "w514510557"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514510557-segment-0-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514510557-segment-0-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514510557-segment-0-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -8497,6 +11420,43 @@
           "role": "route",
           "routeName": "Mantse Boi Street",
           "sourceWayId": "w448203946"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w448203946-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w448203946-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448203946-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448203946-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448203946-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448203946-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -8592,6 +11552,43 @@
           "role": "route",
           "routeName": "Bishop Circle",
           "sourceWayId": "w514510552"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514510552-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w514510552-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514510552-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514510552-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514510552-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514510552-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -8680,6 +11677,43 @@
           "role": "route",
           "routeName": "Nii Asere Ayite Road",
           "sourceWayId": "w448203937"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w448203937-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "osm-way-w448203937-segment-0-forward-2",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448203937-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448203937-segment-0-forward-1"
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448203937-segment-0-forward-2:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448203937-segment-0-forward-2"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 2,
+          "sourceReturnLaneCount": 0,
+          "outboundLaneCount": 2,
+          "returnLaneCount": 2,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -8760,6 +11794,31 @@
           "role": "route",
           "routeName": "Nii Asere Ayite Road",
           "sourceWayId": "w448206386"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w448206386-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448206386-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448206386-segment-0-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -8840,6 +11899,31 @@
           "role": "route",
           "routeName": "Nii Asere Ayite Road",
           "sourceWayId": "w448206386"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w448206386-segment-1-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w448206386-segment-1-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w448206386-segment-1-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -8920,6 +12004,31 @@
           "role": "route",
           "routeName": "Agbon Boi Road",
           "sourceWayId": "w514264372"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514264372-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514264372-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514264372-segment-0-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -9000,6 +12109,31 @@
           "role": "route",
           "routeName": "Agbon Boi Road",
           "sourceWayId": "w514264372"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514264372-segment-1-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514264372-segment-1-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514264372-segment-1-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -9080,6 +12214,31 @@
           "role": "route",
           "routeName": "Agbon Boi Road",
           "sourceWayId": "w514264372"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514264372-segment-2-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514264372-segment-2-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514264372-segment-2-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -9180,6 +12339,31 @@
           "role": "route",
           "routeName": "Agbon Boi Road",
           "sourceWayId": "w514264372"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514264372-segment-3-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514264372-segment-3-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514264372-segment-3-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -9270,6 +12454,31 @@
           "role": "route",
           "routeName": "Agbon Boi Road",
           "sourceWayId": "w514264372"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514264372-segment-4-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514264372-segment-4-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514264372-segment-4-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -9350,6 +12559,31 @@
           "role": "route",
           "routeName": "Agbon Boi Road",
           "sourceWayId": "w514264372"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w514264372-segment-5-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w514264372-segment-5-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w514264372-segment-5-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -9460,6 +12694,31 @@
           "role": "route",
           "routeName": "Nikoi Olai Street",
           "sourceWayId": "w29694990"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w29694990-segment-4-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w29694990-segment-4-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w29694990-segment-4-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -9545,6 +12804,31 @@
           "role": "route",
           "routeName": "Nikoi Olai Street",
           "sourceWayId": "w29694990"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w29694990-segment-3-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w29694990-segment-3-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w29694990-segment-3-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -9625,6 +12909,31 @@
           "role": "route",
           "routeName": "Nikoi Olai Street",
           "sourceWayId": "w29694990"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w29694990-segment-2-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w29694990-segment-2-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w29694990-segment-2-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -9705,6 +13014,31 @@
           "role": "route",
           "routeName": "Amarboifio Street",
           "sourceWayId": "w737368906"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w737368906-segment-0-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w737368906-segment-0-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w737368906-segment-0-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -9785,6 +13119,31 @@
           "role": "route",
           "routeName": "Amarboifio Street",
           "sourceWayId": "w737368906"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w737368906-segment-1-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w737368906-segment-1-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w737368906-segment-1-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -9870,6 +13229,31 @@
           "role": "route",
           "routeName": "Amarboifio Street",
           "sourceWayId": "w737368906"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w737368906-segment-2-forward-1",
+            "direction": "forward",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w737368906-segment-2-forward-1:reverse",
+            "direction": "reverse",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w737368906-segment-2-forward-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "forward",
+          "returnDirection": "reverse",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       },
       {
@@ -9950,6 +13334,31 @@
           "role": "route",
           "routeName": "Homowo Street",
           "sourceWayId": "w29695077"
+        },
+        "routeScopedLanes": [
+          {
+            "id": "osm-way-w29695077-segment-3-reverse-1",
+            "direction": "reverse",
+            "widthM": 3.5
+          },
+          {
+            "id": "route-only:circle-kaneshie:osm-way-w29695077-segment-3-reverse-1:forward",
+            "direction": "forward",
+            "widthM": 3.5,
+            "routeScopedOverride": true,
+            "sourceLaneId": "osm-way-w29695077-segment-3-reverse-1"
+          }
+        ],
+        "routeScopedLanePolicy": {
+          "routeId": "circle-kaneshie",
+          "scope": "route-only-rendering",
+          "outboundDirection": "reverse",
+          "returnDirection": "forward",
+          "sourceOutboundLaneCount": 1,
+          "sourceReturnLaneCount": 1,
+          "outboundLaneCount": 1,
+          "returnLaneCount": 1,
+          "preserveSourceLaneRecords": true
         }
       }
     ],
