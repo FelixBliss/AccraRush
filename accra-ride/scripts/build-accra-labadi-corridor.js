@@ -8,6 +8,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { buildNavigationIndex } from "../src/map/road-navigation.js";
 import { selectHighwayRouteGraph } from "../src/map/selected-road-graph.js";
+import { PLAYABLE_ROUTE_LANE_POLICY } from "../src/map/route-lane-policy.js";
 
 const NETWORK_PATH = "accra-ride/data/osm/accra-central-routing.network.json";
 const WAYPOINT_PATH = "accra-ride/data/osm/accra-labadi-waypoints.json";
@@ -191,6 +192,7 @@ async function main() {
     schemaVersion: 1, routeId: "accra-labadi-highway", networkId: source.id,
     title: "Accra to Labadi", direction: "Accra → Labadi",
     closed: false, startNodeId: snapped[0].nodeId, endNodeId: snapped.at(-1).nodeId,
+    lanePolicy: PLAYABLE_ROUTE_LANE_POLICY,
     routeReference: waypointDoc.routeReference || null,
     distanceM: Math.round(totalDistanceM), stepCount: steps.length, namedRoads,
     returnRouteId: "labadi-accra-highway", returnDistanceM: Math.round(returnDistanceM),
