@@ -31,7 +31,7 @@ class Batch {
   }
 }
 
-const roadWidth = edge => Math.max(3, (edge.lanes || []).reduce((s, l) => s + (l.widthM || 3.5), 0));
+const roadWidth = edge => Math.max(3, (edge.routeScopedLanes || edge.lanes || []).reduce((s, l) => s + (l.widthM || 3.5), 0));
 
 export function createRoadFeatureMeshes(THREE, features, network) {
   if (!THREE?.BufferGeometry || !THREE?.Mesh) throw new Error("Three.js is required");
