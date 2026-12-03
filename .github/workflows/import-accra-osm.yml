@@ -128,7 +128,7 @@ jobs:
         run: node accra-ride/scripts/build-circle-kaneshie-corridor.js
       - name: Import real road infrastructure features for the full corridor
         id: features
-        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success'
+        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success' && steps.route3.outcome == 'success'
         continue-on-error: true
         run: node accra-ride/scripts/import-osm-features.js
       - name: Build identifiable corridor sections from source OSM geometry
@@ -138,17 +138,17 @@ jobs:
         run: node accra-ride/scripts/build-corridor-sections.js
       - name: Run OSM import and directed-navigation tests
         id: tests
-        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success' && steps.features.outcome == 'success' && steps.sections.outcome == 'success'
+        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success' && steps.route3.outcome == 'success' && steps.features.outcome == 'success' && steps.sections.outcome == 'success'
         continue-on-error: true
         run: npm test
       - name: Independently audit both generated road networks
         id: audit
-        if: steps.import.outcome == 'success' && steps.route2.outcome == 'success' && steps.route3.outcome == 'success' && steps.tests.outcome == 'success'
+        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success' && steps.route3.outcome == 'success' && steps.tests.outcome == 'success'
         continue-on-error: true
         run: node accra-ride/scripts/audit-osm-networks.js
       - name: Independently audit RD-02 lane architecture
         id: lane-audit
-        if: steps.import.outcome == 'success' && steps.route2.outcome == 'success' && steps.route3.outcome == 'success' && steps.tests.outcome == 'success' && steps.audit.outcome == 'success'
+        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success' && steps.route3.outcome == 'success' && steps.tests.outcome == 'success' && steps.audit.outcome == 'success'
         continue-on-error: true
         run: node accra-ride/scripts/audit-road-lanes.js
       - name: Upload re-extracted OSM networks for route-level inspection
@@ -161,6 +161,9 @@ jobs:
             accra-ride/data/osm/accra-central-routing.network.json
             accra-ride/data/osm/accra-central.features.json
             accra-ride/data/osm/accra-labadi-route.json
+            accra-ride/data/osm/circle-kaneshie.network.json
+            accra-ride/data/osm/circle-kaneshie-routing.network.json
+            accra-ride/data/osm/circle-kaneshie-route.json
             accra-ride/data/osm/lapaz.network.json
             accra-ride/data/osm/lapaz-routing.network.json
             accra-ride/data/osm/lapaz.features.json
@@ -175,7 +178,8 @@ jobs:
           AUDIT_OUTCOME: ${{ steps.audit.outcome }}
           LANE_AUDIT_OUTCOME: ${{ steps.lane-audit.outcome }}
           ROUTE_OUTCOME: ${{ steps.route.outcome }}
-          ROUTE2_OUTCOME: ${{ steps.route2.outcome }}\n          ROUTE3_OUTCOME: ${{ steps.route3.outcome }}
+          ROUTE2_OUTCOME: ${{ steps.route2.outcome }}
+          ROUTE3_OUTCOME: ${{ steps.route3.outcome }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -250,5 +254,5 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
       - name: Fail if import, tests or independent audit did not pass
-        if: steps.import.outcome != 'success' || steps.tests.outcome != 'success' || steps.audit.outcome != 'success' || steps.lane-audit.outcome != 'success' || steps.route.outcome != 'success' || steps.route2.outcome != 'success' || steps.browser-deps.outcome != 'success' || steps.browser-smoke.outcome != 'success' || steps.route2-browser-smoke.outcome != 'success'
+        if: steps.import.outcome != 'success' || steps.tests.outcome != 'success' || steps.audit.outcome != 'success' || steps.lane-audit.outcome != 'success' || steps.route.outcome != 'success' || steps.route2.outcome != 'success' || steps.browser-deps.outcome != 'success' || steps.browser-smoke.outcome != 'success' || steps.route2-browser-smoke.outcome != 'success' || steps.route3.outcome != 'success' || steps.circle-browser-smoke.outcome != 'success'
         run: exit 1
