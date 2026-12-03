@@ -440,6 +440,34 @@ export function selectHighwayRouteGraph(sourceNetwork, manifest) {
   if (!manifest.startNodeId || !manifest.endNodeId || manifest.startNodeId === manifest.endNodeId) {
     throw new Error("Highway route must have distinct Lapaz and Madina endpoints");
   }
+  const overridePolicy = manifest.directionPolicy?.oneWayOverride;
+  const routeScopedOverrideEnabled = manifest.areaId === "circle-kaneshie" &&
+    manifest.routeId === "circle-kaneshie" &&
+    overridePolicy?.enabled === true &&
+    overridePolicy.scope === "This playable game route only" &&
+    overridePolicy.preserveOsmSourceTags === true &&
+    overridePolicy.preserveSourceGeometry === true &&
+    overridePolicy.doNotChangeGlobalRoadGraph === true &&
+    overridePolicy.doNotEnableReverseTravelForAiOrFreeDrive === true;
+  if (manifest.areaId === "circle-kaneshie" && !routeScopedOverrideEnabled) {
+    throw new Error("Circle–Kaneshie requires its explicit route-only one-way override policy");
+  }
+  if (routeScopedOverrideEnabled) {
+    if (manifest.returnSteps.length !== manifest.steps.length) {
+      throw new Error("Circle–Kaneshie return must contain exactly the outbound physical edges in reverse order");
+    }
+    for (let i = 0; i < manifest.steps.length; i++) {
+      const outbound = manifest.steps[manifest.steps.length - 1 - i];
+      const returning = manifest.returnSteps[i];
+      const reverseDirection = outbound.direction === "forward" ? "reverse" :
+        outbound.direction === "reverse" ? "forward" : null;
+      if (!reverseDirection || returning.edgeId !== outbound.edgeId ||
+          returning.laneId !== outbound.laneId || returning.direction !== reverseDirection ||
+          returning.fromNodeId !== outbound.toNodeId || returning.toNodeId !== outbound.fromNodeId) {
+        throw new Error("Circle–Kaneshie return is not the exact reversed outbound edge/lane sequence at step " + i);
+      }
+    }
+  }
   const sourceEdges = new Map(sourceNetwork.edges.map(edge => [edge.id, edge]));
   const sourceNodes = new Map(sourceNetwork.nodes.map(node => [node.id, node]));
   const selectedEdges = new Map();
@@ -460,7 +488,9 @@ export function selectHighwayRouteGraph(sourceNetwork, manifest) {
       const laneAllowsDirection = lane.direction === "both" ||
         (step.direction === "forward" && lane.direction === "forward") ||
         (step.direction === "reverse" && (lane.direction === "reverse" || lane.direction === "backward"));
-      if (expectedFrom !== step.fromNodeId || expectedTo !== step.toNodeId || !laneAllowsDirection) {
+      const routeOnlyReverse = sequence.label === "return" && routeScopedOverrideEnabled &&
+        manifest.returnSteps.length === manifest.steps.length;
+      if (expectedFrom !== step.fromNodeId || expectedTo !== step.toNodeId || (!laneAllowsDirection && !routeOnlyReverse)) {
         throw new Error("Highway route step violates its source OSM edge or lane direction: " + step.edgeId);
       }
       if (!sourceNodes.has(step.fromNodeId) || !sourceNodes.has(step.toNodeId)) {
@@ -501,5 +531,13 @@ export function selectHighwayRouteGraph(sourceNetwork, manifest) {
   return { network, report: { connected: true, selectedEdgeCount: network.edges.length,
     selectedNodeCount: network.nodes.length, connectorSegmentCount: connectorEdgeCount, connectorEdgeCount,
     namedRoads: manifest.namedRoads || [], routeEdgeCount: manifest.steps.length,
-    returnRouteEdgeCount: manifest.returnSteps.length, waypointCount: manifest.waypoints?.length || 2 } };
+    returnRouteEdgeCount: manifest.returnSteps.length, waypointCount: manifest.waypoints?.length || 2,
+    routeScopedOverride: routeScopedOverrideEnabled,
+    routeScopedOverrideEdgeCount: routeScopedOverrideEnabled ? manifest.returnSteps.filter(step => {
+      const edge = sourceEdges.get(step.edgeId);
+      const lane = edge?.lanes?.find(item => item.id === step.laneId);
+      return lane && !(lane.direction === "both" ||
+        (step.direction === "forward" && lane.direction === "forward") ||
+        (step.direction === "reverse" && (lane.direction === "reverse" || lane.direction === "backward")));
+    }).length : 0 } };
 }
