@@ -4,7 +4,8 @@ import { readFile } from "node:fs/promises";
 import { selectHighwayRouteGraph } from "../src/map/selected-road-graph.js";
 import { buildNavigationIndex, buildDirectedRoute, sampleDirectedRoute } from "../src/map/road-navigation.js";
 
-function fixture() {
+function fixture(laneCount = 1) {
+  const laneId = (edge, index) => laneCount === 1 ? `lane-${edge}-forward` : `lane-${edge}-forward-${index + 1}`;
   const network = {
     id: "circle-kaneshie-test-network",
     nodes: [
@@ -16,20 +17,20 @@ function fixture() {
       {
         id: "edge-AB", fromNodeId: "A", toNodeId: "B", lengthM: 100,
         centerline: [{ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 100 }],
-        lanes: [{ id: "lane-AB-forward", direction: "forward", widthM: 3.5 }],
+        lanes: Array.from({ length: laneCount }, (_, index) => ({ id: laneId("AB", index), direction: "forward", widthM: 3.5 })),
         osm: { highway: "primary", name: "Test Road", oneway: "yes", wayId: "1001" }
       },
       {
         id: "edge-BC", fromNodeId: "B", toNodeId: "C", lengthM: 100,
         centerline: [{ x: 0, y: 0, z: 100 }, { x: 0, y: 0, z: 200 }],
-        lanes: [{ id: "lane-BC-forward", direction: "forward", widthM: 3.5 }],
+        lanes: Array.from({ length: laneCount }, (_, index) => ({ id: laneId("BC", index), direction: "forward", widthM: 3.5 })),
         osm: { highway: "primary", name: "Test Road", oneway: "yes", wayId: "1002" }
       }
     ]
   };
   const steps = [
-    { edgeId: "edge-AB", laneId: "lane-AB-forward", direction: "forward", fromNodeId: "A", toNodeId: "B" },
-    { edgeId: "edge-BC", laneId: "lane-BC-forward", direction: "forward", fromNodeId: "B", toNodeId: "C" }
+    { edgeId: "edge-AB", laneId: laneId("AB", 0), direction: "forward", fromNodeId: "A", toNodeId: "B" },
+    { edgeId: "edge-BC", laneId: laneId("BC", 0), direction: "forward", fromNodeId: "B", toNodeId: "C" }
   ];
   const returnSteps = [...steps].reverse().map(step => ({
     edgeId: step.edgeId, laneId: step.laneId,
@@ -55,6 +56,11 @@ function fixture() {
 test("Circle–Kaneshie permits reverse traversal only through its explicit route-scoped overlay", () => {
   const { network, manifest } = fixture();
   const selected = selectHighwayRouteGraph(network, manifest);
+  const selectedEdge = selected.network.edges.find(edge => edge.id === "edge-AB");
+  assert.equal(selectedEdge.lanes.filter(lane => lane.direction === "forward").length, 1);
+  assert.equal(selectedEdge.routeScopedLanes.filter(lane => lane.direction === "forward").length, 1);
+  assert.equal(selectedEdge.routeScopedLanes.filter(lane => lane.direction === "reverse").length, 1);
+  assert.ok(selectedEdge.routeScopedLanes.filter(lane => lane.direction === "reverse").every(lane => lane.routeScopedOverride));
   const index = buildNavigationIndex(selected.network);
   const outbound = buildDirectedRoute(index, {
     networkId: manifest.networkId, routeId: manifest.routeId, closed: false,
@@ -138,4 +144,18 @@ test("Circle–Kaneshie route builder and game entry are wired to the scoped cor
   assert.match(menu, /circle-kaneshie-route\.json/);
   assert.match(html, /data-area-card="circle-kaneshie"/);
   assert.ok(hud.includes("map.areaId==='circle-kaneshie'?'CIRCLE TO KANESHIE'"));
+});
+
+test("route-only rendering duplicates the full outbound lane count without mutating OSM", () => {
+  const { network, manifest } = fixture(3);
+  const selected = selectHighwayRouteGraph(network, manifest);
+  const edge = selected.network.edges.find(item => item.id === "edge-AB");
+  assert.equal(edge.lanes.filter(lane => lane.direction === "forward").length, 3);
+  assert.equal(edge.lanes.filter(lane => lane.direction === "reverse").length, 0);
+  assert.equal(edge.routeScopedLanes.filter(lane => lane.direction === "forward").length, 3);
+  assert.equal(edge.routeScopedLanes.filter(lane => lane.direction === "reverse").length, 3);
+  assert.equal(edge.routeScopedLanePolicy.outboundLaneCount, 3);
+  assert.equal(edge.routeScopedLanePolicy.returnLaneCount, 3);
+  assert.ok(edge.routeScopedLanes.filter(lane => lane.direction === "reverse")
+    .every(lane => lane.routeScopedOverride && lane.sourceLaneId));
 });
