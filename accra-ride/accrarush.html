@@ -145,8 +145,8 @@ async function loadPlayerVehicle(modelId){
  playerFallback.visible=false;loadedVehicleId=modelId;window.AccraRushPlayerModelLoaded=true;applyVehiclePaint(window.AccraRushMenuConfig||{vehicle:modelId,paintHex:'#f0b928'});
 }
 function requestPlayerVehicle(modelId){
- if(!vehicleAssets[modelId])modelId='corolla-taxi';if(requestedVehicleId===modelId&&loadedVehicleId===modelId)return;requestedVehicleId=modelId;
- playerModelReady=loadPlayerVehicle(modelId).catch(error=>{if(requestedVehicleId===modelId){window.AccraRushPlayerModelLoaded=false;playerFallback.visible=true;console.warn(modelId+' GLB failed to load; using the procedural fallback vehicle.',error);}});
+ if(!vehicleAssets[modelId])modelId='corolla-taxi';if(requestedVehicleId===modelId)return;requestedVehicleId=modelId;
+ playerModelReady=loadPlayerVehicle(modelId).catch(error=>{if(requestedVehicleId===modelId){window.AccraRushPlayerModelLoaded=!!playerModel;if(!playerModel)playerFallback.visible=true;requestedVehicleId=null;console.warn(modelId+' GLB failed to load; retaining the last working vehicle or procedural fallback.',error);}});
 }
 window.AccraRushApplyVehicleConfig=config=>{const id=vehicleAssets[config?.vehicle]?config.vehicle:'corolla-taxi';playerVehicle=vehicleSpecs[id];if(requestedVehicleId!==id)requestPlayerVehicle(id);applyVehiclePaint({...config,vehicle:id});};
 requestPlayerVehicle('corolla-taxi');
@@ -284,15 +284,15 @@ function update(dt){
  collisionRecovery=Math.max(0,collisionRecovery-dt);
  const requestedThrottle=gas&&!brake&&collisionRecovery<=0?1:0;
  throttleResponse+=(requestedThrottle-throttleResponse)*Math.min(1,dt*(requestedThrottle?2.4:3.2));
- const throttle=throttleResponse,accel=reverse?16:18+Math.min(12,Math.abs(speed)*.12);
+ const throttle=throttleResponse,accel=(reverse?16:18+Math.min(12,Math.abs(speed)*.12)*(playerVehicle.acceleration/72));
  if(throttle>0)speed+=(reverse?-1:1)*accel*throttle*dt;
  if(Math.abs(speed)>.1){const drag=.006*Math.abs(speed)+.00016*speed*speed;speed-=Math.sign(speed)*drag*dt}
- if(brake&&Math.abs(speed)>.05){const decel=reverse?42:Math.min(82,62+Math.abs(speed)*.12);speed-=Math.sign(speed)*decel*Math.max(.35,brakeLevel)*dt}
+ if(brake&&Math.abs(speed)>.05){const decel=(reverse?42:Math.min(82,62+Math.abs(speed)*.12))*(playerVehicle.braking/70);speed-=Math.sign(speed)*decel*Math.max(.35,brakeLevel)*dt}
  speed=Math.max(reverse?-playerVehicle.maxReverseKmh:0,Math.min(reverse?0:playerVehicle.maxForwardKmh,speed));
  const move=speed/3.6*dt;driveDistance+=Math.abs(move);
  // Player steering controls the vehicle heading directly. The road geometry does
  // not pull the car around bends; the driver must steer through every curve.
- player.rotation.y-=steer*(.34+Math.min(100,Math.abs(speed))*.012)*dt*(reverse?-1:1);
+ player.rotation.y-=steer*(.34+Math.min(100,Math.abs(speed))*.012)*(playerVehicle.handling/78)*dt*(reverse?-1:1);
  player.position.x+=-Math.sin(player.rotation.y)*move;
  player.position.z+=-Math.cos(player.rotation.y)*move;
  const forwardX=-Math.sin(player.rotation.y),forwardZ=-Math.cos(player.rotation.y);
