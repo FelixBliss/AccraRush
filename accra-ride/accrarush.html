@@ -9,13 +9,13 @@
 #leftActions{gap:clamp(8px,1.5vh,13px)}
 #controls .wheelwrap{position:relative;width:clamp(180px,29vh,230px)!important;height:clamp(180px,29vh,230px)!important;flex:none;display:grid;place-items:center}
 #controls .wheel{display:block;width:100%!important;height:100%!important;object-fit:contain;border:0;border-radius:0;background:transparent;box-shadow:none;touch-action:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 9px rgb(0 0 0 / 55%))}
-#leftActions{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(2,18px);grid-template-rows:repeat(2,18px);gap:3px;place-content:center;z-index:3;padding:4px;border-radius:12px;background:rgb(7 23 35 / 84%);border:1px solid rgb(242 189 66 / 75%);box-shadow:0 3px 12px rgb(0 0 0 / 45%);pointer-events:auto}
-#controls .actionBtn{width:18px;height:18px;min-width:0;padding:2px;display:grid;place-items:center;border-radius:8px;background:linear-gradient(145deg,#29495b,#0b1d29);border:1px solid rgb(242 189 66 / 58%);box-shadow:inset 0 1px rgb(255 255 255 / 12%)}
-#controls .actionBtn svg{width:14px;height:14px;fill:none;stroke:#f4f7f9;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#controls .actionBtn.on{background:#e6b83e}
-#controls .actionBtn.on svg{stroke:#142938}
+#leftActions{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(2,22px);grid-template-rows:repeat(2,22px);gap:4px;place-content:center;z-index:3;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;pointer-events:auto}
+#controls .actionBtn{width:22px;height:22px;min-width:0;padding:1px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;box-shadow:none}
+#controls .actionBtn svg{width:17px;height:17px;fill:none;stroke:#f4f7f9;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #071723)}
+#controls .actionBtn.on{background:transparent}
+#controls .actionBtn.on svg{stroke:#f2bd42}
 #controls #gear{min-width:52px;width:58px;height:54px;padding:0;font-size:24px;font-weight:900}
-@media(max-height:420px) and (orientation:landscape){#controls .wheelwrap{width:clamp(160px,34vh,190px)!important;height:clamp(160px,34vh,190px)!important}#leftActions{grid-template-columns:repeat(2,16px);grid-template-rows:repeat(2,16px);gap:2px;padding:3px}#controls .actionBtn{width:16px;height:16px;padding:1px}#controls .actionBtn svg{width:12px;height:12px}}
+@media(max-height:420px) and (orientation:landscape){#controls .wheelwrap{width:clamp(160px,34vh,190px)!important;height:clamp(160px,34vh,190px)!important}#leftActions{grid-template-columns:repeat(2,19px);grid-template-rows:repeat(2,19px);gap:3px;padding:0}#controls .actionBtn{width:19px;height:19px;padding:0}#controls .actionBtn svg{width:15px;height:15px}}
 </style><link rel="stylesheet" href="./src/ui/tokens.css"><link rel="stylesheet" href="./src/ui/components.css"><link rel="stylesheet" href="./src/ui/game-integration.css"><link rel="stylesheet" href="./src/ui/phase-2-navigation.css"><link rel="stylesheet" href="./src/ui/claude-menu-theme.css"><link rel="stylesheet" href="./src/ui/standalone-game-hud.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script><script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script></head><body class="ar-screen">
 <div id="rotateNotice" style="position:fixed;inset:0;z-index:100001;background:#10283b;color:#fff;align-items:center;justify-content:center;text-align:center;padding:28px;font-weight:800;font-size:20px"><div><div class="rotateIcon" style="font-size:44px;margin-bottom:14px">📱</div>ROTATE YOUR PHONE<br>TO LANDSCAPE<small style="display:block;font-size:12px;font-weight:500;color:#c0d1dc;margin-top:12px">Accra Rush is designed for landscape play</small></div></div>
 <div id="hud"><div class="chip ar-game-chip brand">ACCRA RUSH</div><div class="chip ar-game-chip">SPEED<b><span id="speed">0</span> km/h</b></div><div class="chip ar-game-chip">COINS<b id="coins">20</b></div></div><div id="mission" class="ar-game-mission">Follow the road · Keep right</div>
@@ -282,7 +282,7 @@ function playHorn(){if(window.AccraRushSettings&&window.AccraRushSettings.engine
 $('hornBtn').addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();playHorn()});
 const wheel=$('wheel'),wheelArea=$('wheelArea');let wheelStartX=null,lastWheelX=null;
 wheelArea.addEventListener('pointerdown',e=>{e.preventDefault();wheelArea.setPointerCapture(e.pointerId);wheelTouch=e.pointerId;wheelStartX=e.clientX;lastWheelX=e.clientX;});
-wheelArea.addEventListener('pointermove',e=>{if(wheelTouch!==e.pointerId)return;const dx=e.clientX-lastWheelX;lastWheelX=e.clientX;steerTarget=Math.max(-1,Math.min(1,steerTarget+dx/150));wheel.style.transform='rotate('+steerTarget*125+'deg)';});
+wheelArea.addEventListener('pointermove',e=>{if(wheelTouch!==e.pointerId)return;const dx=e.clientX-lastWheelX;lastWheelX=e.clientX;steerTarget=Math.max(-1,Math.min(1,steerTarget+dx/140));wheel.style.transform='rotate('+steerTarget*125+'deg)';});
 // Keyboard driving (desktop / Android keyboards): steering, throttle and brake are independent inputs.
 const heldKeys=new Set();
 function applyKeyboard(){steerTarget=(heldKeys.has('right')?1:0)-(heldKeys.has('left')?1:0);gas=heldKeys.has('gas');brake=heldKeys.has('brake');if(brake)brakeLevel=1}
@@ -306,7 +306,7 @@ function update(dt){
  const move=speed/3.6*dt;driveDistance+=Math.abs(move);
  // Player steering controls the vehicle heading directly. The road geometry does
  // not pull the car around bends; the driver must steer through every curve.
- const speedKmh=Math.abs(speed);const steeringRate=(.12+Math.min(120,speedKmh)*.0032)*(playerVehicle.handling/78);player.rotation.y-=steer*steeringRate*dt*(reverse?-1:1);
+ const speedKmh=Math.abs(speed);const steeringRate=(.12+Math.min(120,speedKmh)*.0035)*(playerVehicle.handling/78);player.rotation.y-=steer*steeringRate*dt*(reverse?-1:1);
  player.position.x+=-Math.sin(player.rotation.y)*move;
  player.position.z+=-Math.cos(player.rotation.y)*move;
  const forwardX=-Math.sin(player.rotation.y),forwardZ=-Math.cos(player.rotation.y);
