@@ -83,3 +83,14 @@ Fixture coverage includes explicit directional lanes, total lane counts, odd tot
 ## 7. Boundary
 
 RD-02 does not implement RD-03 alignment/elevation reconstruction or RD-04 continuous road-surface geometry. It does not change vehicle assets, player controls or gameplay UI. `MASTER-FOUNDATION.md` remains untouched.
+
+
+## 8. Playable-corridor lane policy
+
+The three approved playable corridors (Lapaz–Madina, Accra–Labadi and Circle–Kaneshie) apply an explicit route-scoped rendering policy: **one, two or three lanes per direction, with three as the maximum**. Source OSM values may legitimately contain larger tagged or inferred counts; those source records are retained unchanged and remain the input to the global road graph and legal AI/free-drive navigation.
+
+Each selected playable edge receives a separate `routeScopedLanes` cross-section. The road surface, lane markings, roadside clearances, verified median-width calculation and route traffic placement consume that route-scoped cross-section. The route lane policy does not rewrite `edge.lanes`, OSM tags, the source network or global navigation arcs.
+
+For Circle–Kaneshie, where the return follows the exact same physical edge sequence in reverse, the route-only return lane group mirrors the capped outbound lane count. It is a rendering/traversal overlay for that named route only; it must not make the opposite direction legal to AI or free-drive navigation. Lapaz–Madina and Accra–Labadi cap each mapped carriageway at three lanes and, where OSM provides a verified shared physical-road identity, align the return rendering count to the outbound count. If a physical-road group has ambiguous outbound lane counts or no verified pairing, the route retains its own mapped count rather than inventing a match.
+
+The independent lane audit now checks both layers: source OSM lane provenance/count reconciliation and the selected playable-route lane groups. Every outbound and return step must render one, two or three lanes, and the selected route graph must preserve the source edge lane records exactly.

@@ -10,7 +10,7 @@ import { selectRoadFeatures } from "./road-features.js";
 import { createRoadFeatureMeshes } from "./road-feature-renderer.js";
 import { buildMapModel, selectCircuitRoadGraph, selectHighwayRouteGraph } from "./selected-road-graph.js";
 
-const SUPPORTED_AREAS = new Set(["accra-central", "lapaz"]);
+const SUPPORTED_AREAS = new Set(["accra-central", "lapaz", "circle-kaneshie"]);
 export async function loadRoadNetworkRuntime({
   THREE,
   scene,
@@ -34,9 +34,12 @@ export async function loadRoadNetworkRuntime({
   const isHighwayCorridor = true;
   const manifestPath = areaId === "lapaz"
     ? "./data/osm/lapaz-madina-route.json?v=lapaz-madina-20261125a"
-    : "./data/osm/accra-labadi-route.json?v=route2-accra-labadi-20261126a";
+    : areaId === "circle-kaneshie"
+      ? "./data/osm/circle-kaneshie-route.json?v=circle-kaneshie-route-scoped-20261203a"
+      : "./data/osm/accra-labadi-route.json?v=route2-accra-labadi-20261126a";
   const routeResponse = await fetcher(manifestPath, { cache: "no-store" });
-  if (!routeResponse?.ok) throw new Error("Could not load " + (areaId === "lapaz" ? "Lapaz–Madina highway route" : "Accra–Labadi highway route") +
+  if (!routeResponse?.ok) throw new Error("Could not load " +
+    (areaId === "lapaz" ? "Lapaz–Madina highway route" : areaId === "circle-kaneshie" ? "Circle–Kaneshie highway route" : "Accra–Labadi highway route") +
     " (HTTP " + (routeResponse?.status ?? "unknown") + ")");
   const routeManifest = await routeResponse.json();
   const selected = isHighwayCorridor
@@ -50,10 +53,17 @@ export async function loadRoadNetworkRuntime({
     : buildClosedCircuitRoute(navigationIndex, routeManifest);
   const returnHighwayRoute = isHighwayCorridor
     ? buildDirectedRoute(navigationIndex, {
-        ...routeManifest, routeId: routeManifest.returnRouteId,
+        ...routeManifest, routeId: routeManifest.directionPolicy?.oneWayOverride?.enabled === true ? routeManifest.routeId : routeManifest.returnRouteId,
         startNodeId: routeManifest.endNodeId, endNodeId: routeManifest.startNodeId,
         steps: routeManifest.returnSteps, namedRoads: routeManifest.returnNamedRoads,
-        waypoints: routeManifest.returnWaypoints
+        waypoints: routeManifest.returnWaypoints,
+        routeScopedOverride: routeManifest.directionPolicy?.oneWayOverride?.enabled === true ? {
+          enabled: true,
+          routeId: routeManifest.routeId,
+          scope: "route-only",
+          allowOppositeDirection: true,
+          edgeIds: routeManifest.steps.map(step => step.edgeId)
+        } : undefined
       })
     : null;
   const createSpawnRoute = () => {

@@ -1,6 +1,6 @@
 {
   "validator": "independent-osm-network-audit",
-  "generatedAt": "2026-12-02T21:15:11.473Z",
+  "generatedAt": "2026-12-03T23:24:47.536Z",
   "source": "Geofabrik Ghana OSM PBF; ODbL",
   "areas": {
     "accra-central": {
@@ -34,6 +34,39 @@
           "service": 3477,
           "secondary_link": 54,
           "trunk": 25
+        }
+      }
+    },
+    "circle-kaneshie": {
+      "status": "passed",
+      "errors": [],
+      "metrics": {
+        "sourceWays": 1714,
+        "nodes": 2401,
+        "edges": 2876,
+        "lanes": 6065,
+        "connectedComponents": 26,
+        "largestComponentNodes": 2341,
+        "largestComponentRatio": 0.975,
+        "junctions": 1496,
+        "deadEnds": 712,
+        "occupiedCoverageCells": 16,
+        "coverageGridCells": 16,
+        "directedMaxReachableNodes": 2225,
+        "directedLongestShortestRouteEdges": 96,
+        "directedReachabilitySampleStarts": 32,
+        "centerlineGeometryPoints": 9914,
+        "highwayClassCounts": {
+          "residential": 1095,
+          "primary": 105,
+          "primary_link": 12,
+          "trunk_link": 24,
+          "secondary": 122,
+          "secondary_link": 4,
+          "service": 895,
+          "tertiary": 397,
+          "unclassified": 117,
+          "trunk": 105
         }
       }
     },
@@ -75,5 +108,5 @@
     }
   },
   "status": "passed",
-  "completedAt": "2026-12-02T21:15:13.361Z"
+  "completedAt": "2026-12-03T23:24:48.745Z"
 }

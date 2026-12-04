@@ -1,6 +1,6 @@
 {
   "validator": "independent-rd-02-lane-audit",
-  "generatedAt": "2026-12-02T21:15:13.444Z",
+  "generatedAt": "2026-12-03T23:24:48.789Z",
   "areas": {
     "accra-central": {
       "status": "passed",
@@ -87,6 +87,289 @@
         "taggedLaneEdges": 113,
         "inferredLaneEdges": 80,
         "taggedWidthEdges": 0,
+        "classificationWarningCount": 0
+      }
+    },
+    "circle-kaneshie": {
+      "status": "passed",
+      "errors": [],
+      "metrics": {
+        "edges": 2876,
+        "uniqueLaneIds": 6065,
+        "physicalRoads": 1613,
+        "carriageways": 1660,
+        "corridorGroupingSourceCounts": {
+          "osm:single-way": 2720,
+          "osm:paired-oneway-carriageways": 156
+        },
+        "pairedCorridors": 47,
+        "pairedCorridorsWithBothCarriageways": 47,
+        "partialPairedCorridors": 0,
+        "pairedCorridorSamples": [
+          {
+            "physicalRoadId": "osm-corridor-w11664722-w303048615",
+            "pairedWayIds": [
+              "w11664722",
+              "w303048615"
+            ],
+            "name": "Ring Road Central",
+            "ref": null,
+            "highway": "primary",
+            "meanDistanceM": 23.701311384235318,
+            "overlapRatio": 1
+          },
+          {
+            "physicalRoadId": "osm-corridor-w11664763-w509880401",
+            "pairedWayIds": [
+              "w11664763",
+              "w509880401"
+            ],
+            "name": "Ring Road Central",
+            "ref": null,
+            "highway": "primary",
+            "meanDistanceM": 23.632355815183914,
+            "overlapRatio": 0.7142857142857143
+          },
+          {
+            "physicalRoadId": "osm-corridor-w11665277-w210565756",
+            "pairedWayIds": [
+              "w11665277",
+              "w210565756"
+            ],
+            "name": "Ring Road West High Street",
+            "ref": null,
+            "highway": "primary",
+            "meanDistanceM": 24.393493919295732,
+            "overlapRatio": 1
+          },
+          {
+            "physicalRoadId": "osm-corridor-w12700439-w510736100",
+            "pairedWayIds": [
+              "w12700439",
+              "w510736100"
+            ],
+            "name": "Outer Ring Road",
+            "ref": null,
+            "highway": "secondary",
+            "meanDistanceM": 13.072902139840155,
+            "overlapRatio": 0.875
+          },
+          {
+            "physicalRoadId": "osm-corridor-w25843888-w510224905",
+            "pairedWayIds": [
+              "w25843888",
+              "w510224905"
+            ],
+            "name": "Nsawam Road",
+            "ref": "N6",
+            "highway": "trunk",
+            "meanDistanceM": 13.966787019198598,
+            "overlapRatio": 1
+          },
+          {
+            "physicalRoadId": "osm-corridor-w303048612-w893358158",
+            "pairedWayIds": [
+              "w303048612",
+              "w893358158"
+            ],
+            "name": "Ring Road West High Street",
+            "ref": null,
+            "highway": "primary",
+            "meanDistanceM": 34.034326176744386,
+            "overlapRatio": 0.9130434782608695
+          },
+          {
+            "physicalRoadId": "osm-corridor-w303048613-w303048614",
+            "pairedWayIds": [
+              "w303048613",
+              "w303048614"
+            ],
+            "name": "Ring Road West High Street",
+            "ref": null,
+            "highway": "primary",
+            "meanDistanceM": 15.29842274580204,
+            "overlapRatio": 1
+          },
+          {
+            "physicalRoadId": "osm-corridor-w414615662-w638147910",
+            "pairedWayIds": [
+              "w414615662",
+              "w638147910"
+            ],
+            "name": "Nuumo Yaote Street",
+            "ref": null,
+            "highway": "secondary",
+            "meanDistanceM": 7.002158927197147,
+            "overlapRatio": 0.8461538461538461
+          },
+          {
+            "physicalRoadId": "osm-corridor-w421455251-w421455252",
+            "pairedWayIds": [
+              "w421455251",
+              "w421455252"
+            ],
+            "name": "Ring Road Central",
+            "ref": null,
+            "highway": "primary",
+            "meanDistanceM": 9.314270755399479,
+            "overlapRatio": 1
+          },
+          {
+            "physicalRoadId": "osm-corridor-w422534507-w447499749",
+            "pairedWayIds": [
+              "w422534507",
+              "w447499749"
+            ],
+            "name": "Nsawam Road",
+            "ref": "N6",
+            "highway": "trunk",
+            "meanDistanceM": 26.489806210344085,
+            "overlapRatio": 1
+          },
+          {
+            "physicalRoadId": "osm-corridor-w448189437-w510832948",
+            "pairedWayIds": [
+              "w448189437",
+              "w510832948"
+            ],
+            "name": "Nuumo Yaote Street",
+            "ref": null,
+            "highway": "secondary",
+            "meanDistanceM": 17.77825878203869,
+            "overlapRatio": 1
+          },
+          {
+            "physicalRoadId": "osm-corridor-w448203937-w660605760",
+            "pairedWayIds": [
+              "w448203937",
+              "w660605760"
+            ],
+            "name": "Nii Asere Ayite Road",
+            "ref": null,
+            "highway": "tertiary",
+            "meanDistanceM": 14.058965134651004,
+            "overlapRatio": 1
+          },
+          {
+            "physicalRoadId": "osm-corridor-w448203949-w448203952",
+            "pairedWayIds": [
+              "w448203949",
+              "w448203952"
+            ],
+            "name": "Nathan Quao Street",
+            "ref": null,
+            "highway": "tertiary",
+            "meanDistanceM": 14.11639556327575,
+            "overlapRatio": 0.75
+          },
+          {
+            "physicalRoadId": "osm-corridor-w448203950-w448203954",
+            "pairedWayIds": [
+              "w448203950",
+              "w448203954"
+            ],
+            "name": "Dantu Street",
+            "ref": null,
+            "highway": "tertiary",
+            "meanDistanceM": 13.196742514223551,
+            "overlapRatio": 0.75
+          },
+          {
+            "physicalRoadId": "osm-corridor-w448203953-w448203955",
+            "pairedWayIds": [
+              "w448203953",
+              "w448203955"
+            ],
+            "name": "Bubuashie Road",
+            "ref": null,
+            "highway": "tertiary",
+            "meanDistanceM": 15.26895459551362,
+            "overlapRatio": 0.75
+          },
+          {
+            "physicalRoadId": "osm-corridor-w448669490-w448669491",
+            "pairedWayIds": [
+              "w448669490",
+              "w448669491"
+            ],
+            "name": "Dadeban Road",
+            "ref": null,
+            "highway": "tertiary",
+            "meanDistanceM": 12.545862751672857,
+            "overlapRatio": 0.8333333333333334
+          },
+          {
+            "physicalRoadId": "osm-corridor-w448671375-w448671376",
+            "pairedWayIds": [
+              "w448671375",
+              "w448671376"
+            ],
+            "name": "Feo Oyeo",
+            "ref": null,
+            "highway": "tertiary",
+            "meanDistanceM": 12.407628821564971,
+            "overlapRatio": 0.8571428571428571
+          },
+          {
+            "physicalRoadId": "osm-corridor-w448671377-w448671378",
+            "pairedWayIds": [
+              "w448671377",
+              "w448671378"
+            ],
+            "name": "Ring Road West High Street",
+            "ref": null,
+            "highway": "primary",
+            "meanDistanceM": 23.54504803012329,
+            "overlapRatio": 1
+          },
+          {
+            "physicalRoadId": "osm-corridor-w448675925-w448675928",
+            "pairedWayIds": [
+              "w448675925",
+              "w448675928"
+            ],
+            "name": "Ring Road West High Street",
+            "ref": null,
+            "highway": "primary",
+            "meanDistanceM": 5.799414208308706,
+            "overlapRatio": 1
+          },
+          {
+            "physicalRoadId": "osm-corridor-w448675926-w448675930",
+            "pairedWayIds": [
+              "w448675926",
+              "w448675930"
+            ],
+            "name": "Ring Road West High Street",
+            "ref": null,
+            "highway": "primary",
+            "meanDistanceM": 11.232927156607332,
+            "overlapRatio": 1
+          }
+        ],
+        "directionalLaneTotals": {
+          "forward": 3643,
+          "reverse": 2422,
+          "shared": 0,
+          "total": 6065
+        },
+        "laneLayoutSourceCounts": {
+          "inferred:highway-class": 2508,
+          "osm:lanes": 230,
+          "osm:lanes+inferred:direction-split": 138
+        },
+        "laneConfidenceCounts": {
+          "inferred": 2508,
+          "tagged": 230,
+          "mixed": 138
+        },
+        "widthSourceCounts": {
+          "inferred:default-lane-width": 2869,
+          "osm:width": 7
+        },
+        "taggedLaneEdges": 368,
+        "inferredLaneEdges": 2508,
+        "taggedWidthEdges": 7,
         "classificationWarningCount": 0
       }
     },
@@ -376,6 +659,71 @@
       }
     }
   },
+  "playableRoutes": {
+    "lapaz-madina": {
+      "status": "passed",
+      "errors": [],
+      "metrics": {
+        "outboundSteps": 125,
+        "returnSteps": 112,
+        "outboundLaneCountDistribution": {
+          "1": 21,
+          "2": 45,
+          "3": 59
+        },
+        "returnLaneCountDistribution": {
+          "1": 21,
+          "2": 44,
+          "3": 47
+        },
+        "pairedRoadsCompared": 30,
+        "pairedRoadLaneCountMismatches": 0,
+        "routeScopedEdges": 199
+      }
+    },
+    "accra-labadi": {
+      "status": "passed",
+      "errors": [],
+      "metrics": {
+        "outboundSteps": 80,
+        "returnSteps": 113,
+        "outboundLaneCountDistribution": {
+          "1": 0,
+          "2": 49,
+          "3": 31
+        },
+        "returnLaneCountDistribution": {
+          "1": 0,
+          "2": 65,
+          "3": 48
+        },
+        "pairedRoadsCompared": 4,
+        "pairedRoadLaneCountMismatches": 0,
+        "routeScopedEdges": 193
+      }
+    },
+    "circle-kaneshie": {
+      "status": "passed",
+      "errors": [],
+      "metrics": {
+        "outboundSteps": 97,
+        "returnSteps": 97,
+        "outboundLaneCountDistribution": {
+          "1": 40,
+          "2": 42,
+          "3": 15
+        },
+        "returnLaneCountDistribution": {
+          "1": 40,
+          "2": 42,
+          "3": 15
+        },
+        "pairedRoadsCompared": 11,
+        "pairedRoadLaneCountMismatches": 0,
+        "routeScopedEdges": 97
+      }
+    }
+  },
   "status": "passed",
-  "completedAt": "2026-12-02T21:15:14.225Z"
+  "completedAt": "2026-12-03T23:24:49.844Z"
 }

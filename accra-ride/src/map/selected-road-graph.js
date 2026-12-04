@@ -1,3 +1,5 @@
+import { PLAYABLE_ROUTE_LANE_POLICY } from "./route-lane-policy.js";
+
 // One authoritative selected-road graph per area.
 //
 // The committed OSM extracts (data/osm/*.network.json, Geofabrik-derived) are the
@@ -440,9 +442,61 @@ export function selectHighwayRouteGraph(sourceNetwork, manifest) {
   if (!manifest.startNodeId || !manifest.endNodeId || manifest.startNodeId === manifest.endNodeId) {
     throw new Error("Highway route must have distinct Lapaz and Madina endpoints");
   }
+  const lanePolicy = manifest.lanePolicy;
+  const routeLanePolicyEnabled = lanePolicy?.enabled === PLAYABLE_ROUTE_LANE_POLICY.enabled &&
+    lanePolicy.scope === PLAYABLE_ROUTE_LANE_POLICY.scope &&
+    lanePolicy.maxLanesPerDirection === PLAYABLE_ROUTE_LANE_POLICY.maxLanesPerDirection &&
+    JSON.stringify(lanePolicy.allowedLaneCounts) === JSON.stringify(PLAYABLE_ROUTE_LANE_POLICY.allowedLaneCounts) &&
+    lanePolicy.preserveOsmSourceTags === true &&
+    lanePolicy.preserveGlobalNavigation === true;
+  const knownPlayableRoute = ["lapaz-madina-highway", "accra-labadi-highway", "circle-kaneshie"].includes(manifest.routeId);
+  if (knownPlayableRoute && !routeLanePolicyEnabled) {
+    throw new Error("Playable highway route requires the explicit one-to-three route-scoped lane policy");
+  }
+  const overridePolicy = manifest.directionPolicy?.oneWayOverride;
+  const routeScopedOverrideEnabled = manifest.areaId === "circle-kaneshie" &&
+    manifest.routeId === "circle-kaneshie" &&
+    overridePolicy?.enabled === true &&
+    overridePolicy.scope === "This playable game route only" &&
+    overridePolicy.preserveOsmSourceTags === true &&
+    overridePolicy.preserveSourceGeometry === true &&
+    overridePolicy.doNotChangeGlobalRoadGraph === true &&
+    overridePolicy.doNotEnableReverseTravelForAiOrFreeDrive === true;
+  if (manifest.areaId === "circle-kaneshie" && !routeScopedOverrideEnabled) {
+    throw new Error("Circle–Kaneshie requires its explicit route-only one-way override policy");
+  }
+  if (routeScopedOverrideEnabled) {
+    if (manifest.returnSteps.length !== manifest.steps.length) {
+      throw new Error("Circle–Kaneshie return must contain exactly the outbound physical edges in reverse order");
+    }
+    for (let i = 0; i < manifest.steps.length; i++) {
+      const outbound = manifest.steps[manifest.steps.length - 1 - i];
+      const returning = manifest.returnSteps[i];
+      const reverseDirection = outbound.direction === "forward" ? "reverse" :
+        outbound.direction === "reverse" ? "forward" : null;
+      if (!reverseDirection || returning.edgeId !== outbound.edgeId ||
+          returning.laneId !== outbound.laneId || returning.direction !== reverseDirection ||
+          returning.fromNodeId !== outbound.toNodeId || returning.toNodeId !== outbound.fromNodeId) {
+        throw new Error("Circle–Kaneshie return is not the exact reversed outbound edge/lane sequence at step " + i);
+      }
+    }
+  }
   const sourceEdges = new Map(sourceNetwork.edges.map(edge => [edge.id, edge]));
   const sourceNodes = new Map(sourceNetwork.nodes.map(node => [node.id, node]));
   const selectedEdges = new Map();
+  const outboundCountsByPhysicalRoad = new Map();
+  if (routeLanePolicyEnabled) {
+    for (const step of manifest.steps) {
+      const edge = sourceEdges.get(step.edgeId);
+      const physicalRoadId = edge?.roadModel?.physicalRoadId;
+      if (!physicalRoadId || edge.roadModel?.groupingSource !== "osm:paired-oneway-carriageways") continue;
+      const count = Math.min(PLAYABLE_ROUTE_LANE_POLICY.maxLanesPerDirection,
+        (edge.lanes || []).filter(item => item.direction === step.direction || item.direction === "both").length);
+      if (!count) continue;
+      if (!outboundCountsByPhysicalRoad.has(physicalRoadId)) outboundCountsByPhysicalRoad.set(physicalRoadId, new Set());
+      outboundCountsByPhysicalRoad.get(physicalRoadId).add(count);
+    }
+  }
   const sequences = [
     { start: manifest.startNodeId, end: manifest.endNodeId, steps: manifest.steps, label: "outbound" },
     { start: manifest.endNodeId, end: manifest.startNodeId, steps: manifest.returnSteps, label: "return" }
@@ -460,16 +514,116 @@ export function selectHighwayRouteGraph(sourceNetwork, manifest) {
       const laneAllowsDirection = lane.direction === "both" ||
         (step.direction === "forward" && lane.direction === "forward") ||
         (step.direction === "reverse" && (lane.direction === "reverse" || lane.direction === "backward"));
-      if (expectedFrom !== step.fromNodeId || expectedTo !== step.toNodeId || !laneAllowsDirection) {
+      const routeOnlyReverse = sequence.label === "return" && routeScopedOverrideEnabled &&
+        manifest.returnSteps.length === manifest.steps.length;
+      if (expectedFrom !== step.fromNodeId || expectedTo !== step.toNodeId || (!laneAllowsDirection && !routeOnlyReverse)) {
         throw new Error("Highway route step violates its source OSM edge or lane direction: " + step.edgeId);
       }
       if (!sourceNodes.has(step.fromNodeId) || !sourceNodes.has(step.toNodeId)) {
         throw new Error("Highway route references an OSM node missing from the source network");
       }
-      if (!selectedEdges.has(edge.id)) selectedEdges.set(edge.id, {
-        ...edge, selection: { role: "route", routeName: step.name || edge.osm?.name || "OSM highway",
-          sourceWayId: edge.roadModel?.sourceWayId || edge.osm?.wayId || edge.id }
-      });
+      if (!selectedEdges.has(edge.id)) {
+        const selectedEdge = {
+          ...edge, selection: { role: "route", routeName: step.name || edge.osm?.name || "OSM highway",
+            sourceWayId: edge.roadModel?.sourceWayId || edge.osm?.wayId || edge.id }
+        };
+        if (routeLanePolicyEnabled) {
+          const sourceLanes = edge.lanes || [];
+          const max = PLAYABLE_ROUTE_LANE_POLICY.maxLanesPerDirection;
+          const sourceForward = sourceLanes.filter(item => item.direction === "forward");
+          const sourceReverse = sourceLanes.filter(item => item.direction === "reverse");
+          const sourceShared = sourceLanes.filter(item => item.direction === "both");
+          const forward = sourceForward.slice(0, max);
+          const reverse = sourceReverse.slice(0, max);
+          const shared = sourceShared.slice(0, max);
+          let routeScopedLanes = [...forward, ...reverse, ...shared];
+          const outboundStep = manifest.steps.find(item => item.edgeId === edge.id);
+          const returnStep = manifest.returnSteps.find(item => item.edgeId === edge.id);
+          const physicalRoadId = edge.roadModel?.physicalRoadId;
+          const outboundCountSet = physicalRoadId ? outboundCountsByPhysicalRoad.get(physicalRoadId) : null;
+          const pairedOutboundCount = edge.roadModel?.groupingSource === "osm:paired-oneway-carriageways" &&
+            outboundCountSet?.size === 1 ? [...outboundCountSet][0] : null;
+          let matchedOutboundLaneCount = null;
+          let laneCountMatchApplied = false;
+          if (routeScopedOverrideEnabled && outboundStep && returnStep) {
+            const reverseDirection = outboundStep.direction === "forward" ? "reverse" :
+              outboundStep.direction === "reverse" ? "forward" : null;
+            const outboundGroup = (outboundStep.direction === "forward" ? sourceForward : sourceReverse).slice(0, max);
+            if (returnStep.direction === reverseDirection && outboundGroup.length && !shared.length) {
+              // Exact same-corridor return: mirror the capped outbound lane group.
+              // This affects route rendering only; source OSM lanes remain unchanged.
+              routeScopedLanes = [
+                ...outboundGroup,
+                ...outboundGroup.map(item => ({
+                  ...item,
+                  id: "route-only:" + manifest.routeId + ":" + item.id + ":" + returnStep.direction,
+                  direction: returnStep.direction,
+                  routeScopedOverride: true,
+                  sourceLaneId: item.id
+                }))
+              ];
+              matchedOutboundLaneCount = outboundGroup.length;
+              laneCountMatchApplied = true;
+            }
+          } else if (returnStep && !shared.length) {
+            const sameEdgeOutboundCount = outboundStep && outboundStep.direction !== returnStep.direction
+              ? Math.min(max, (outboundStep.direction === "forward" ? sourceForward : sourceReverse).length)
+              : null;
+            const targetReturnCount = sameEdgeOutboundCount || pairedOutboundCount;
+            const returnSourceGroup = returnStep.direction === "forward" ? sourceForward :
+              returnStep.direction === "reverse" ? sourceReverse : sourceShared;
+            if (targetReturnCount && returnSourceGroup.length) {
+              const adjustedReturnGroup = returnSourceGroup.slice(0, targetReturnCount);
+              while (adjustedReturnGroup.length < targetReturnCount) {
+                const sourceLane = returnSourceGroup.at(-1);
+                adjustedReturnGroup.push({
+                  ...sourceLane,
+                  id: "route-only-match:" + manifest.routeId + ":" + edge.id + ":" +
+                    returnStep.direction + ":" + (adjustedReturnGroup.length + 1),
+                  direction: returnStep.direction,
+                  routeScopedOverride: true,
+                  laneCountMatchOverride: true,
+                  sourceLaneId: sourceLane.id
+                });
+              }
+              routeScopedLanes = [
+                ...routeScopedLanes.filter(item => item.direction !== returnStep.direction),
+                ...adjustedReturnGroup
+              ];
+              matchedOutboundLaneCount = targetReturnCount;
+              laneCountMatchApplied = returnSourceGroup.length !== targetReturnCount;
+            }
+          }
+          if (!routeScopedLanes.length) {
+            throw new Error("Playable route edge has no usable route-scoped lane records: " + edge.id);
+          }
+          const count = direction => routeScopedLanes.filter(item =>
+            item.direction === direction || item.direction === "both"
+          ).length;
+          selectedEdge.routeScopedLanes = routeScopedLanes;
+          selectedEdge.routeScopedLanePolicy = {
+            routeId: manifest.routeId,
+            scope: PLAYABLE_ROUTE_LANE_POLICY.scope,
+            maxLanesPerDirection: max,
+            sourceLaneCounts: {
+              forward: sourceForward.length, reverse: sourceReverse.length, shared: sourceShared.length
+            },
+            renderedLaneCounts: {
+              forward: count("forward"), reverse: count("reverse"), shared: count("both")
+            },
+            outboundDirection: outboundStep?.direction || null,
+            returnDirection: returnStep?.direction || null,
+            outboundLaneCount: outboundStep ? count(outboundStep.direction) : 0,
+            returnLaneCount: returnStep ? count(returnStep.direction) : 0,
+            matchedOutboundLaneCount,
+            laneCountMatchApplied,
+            physicalRoadId: physicalRoadId || null,
+            preserveSourceLaneRecords: true,
+            preserveGlobalNavigation: true
+          };
+        }
+        selectedEdges.set(edge.id, selectedEdge);
+      }
       previousNode = step.toNodeId;
     }
     if (previousNode !== sequence.end) throw new Error("Highway " + sequence.label + " route does not reach its declared endpoint");
@@ -501,5 +655,16 @@ export function selectHighwayRouteGraph(sourceNetwork, manifest) {
   return { network, report: { connected: true, selectedEdgeCount: network.edges.length,
     selectedNodeCount: network.nodes.length, connectorSegmentCount: connectorEdgeCount, connectorEdgeCount,
     namedRoads: manifest.namedRoads || [], routeEdgeCount: manifest.steps.length,
-    returnRouteEdgeCount: manifest.returnSteps.length, waypointCount: manifest.waypoints?.length || 2 } };
+    returnRouteEdgeCount: manifest.returnSteps.length, waypointCount: manifest.waypoints?.length || 2,
+    routeScopedOverride: routeScopedOverrideEnabled,
+    routeLanePolicyEnabled,
+    routeLanePolicyEdgeCount: routeLanePolicyEnabled
+      ? [...selectedEdges.values()].filter(edge => edge.routeScopedLanePolicy?.routeId === manifest.routeId).length : 0,
+    routeScopedOverrideEdgeCount: routeScopedOverrideEnabled ? manifest.returnSteps.filter(step => {
+      const edge = sourceEdges.get(step.edgeId);
+      const lane = edge?.lanes?.find(item => item.id === step.laneId);
+      return lane && !(lane.direction === "both" ||
+        (step.direction === "forward" && lane.direction === "forward") ||
+        (step.direction === "reverse" && (lane.direction === "reverse" || lane.direction === "backward")));
+    }).length : 0 } };
 }

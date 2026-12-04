@@ -8,6 +8,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { buildNavigationIndex } from "../src/map/road-navigation.js";
 import { selectHighwayRouteGraph } from "../src/map/selected-road-graph.js";
+import { PLAYABLE_ROUTE_LANE_POLICY } from "../src/map/route-lane-policy.js";
 
 const NETWORK_PATH = "accra-ride/data/osm/accra-central-routing.network.json";
 const WAYPOINT_PATH = "accra-ride/data/osm/accra-labadi-waypoints.json";
@@ -162,18 +163,15 @@ async function main() {
     steps.push(...leg); waypointAfterSteps.push(steps.length);
     for (const step of leg) totalDistanceM += source.edges.find(edge => edge.id === step.edgeId).lengthM;
   }
-  // Build the return direction only from OSM carriageways physically adjacent
-  // to the exact outbound corridor. Do not calculate an independent city route.
+  // Opposing one-way carriageways can be distinct OSM ways. Match them
+  // by mapped geometry and road identity inside the approved outbound corridor.
   const outboundEdgeIds = new Set(steps.map(step => step.edgeId));
   const outboundEdges = source.edges.filter(edge => outboundEdgeIds.has(edge.id));
   const outboundRoadNames = new Set(steps.map(step => normalise(step.name)).filter(Boolean));
-  const corridorEdgeIds = new Set(source.edges
-    .filter(edge => {
-      const name = normalise(edge.osm?.name);
-      return (!name || outboundRoadNames.has(name)) &&
-        isInsideApprovedCorridor(edge, outboundEdges, 85);
-    })
-    .map(edge => edge.id));
+  const corridorEdgeIds = new Set(source.edges.filter(edge => {
+    const name = normalise(edge.osm?.name);
+    return (!name || outboundRoadNames.has(name)) && isInsideApprovedCorridor(edge, outboundEdges, 85);
+  }).map(edge => edge.id));
   for (const id of outboundEdgeIds) corridorEdgeIds.add(id);
   const returnSteps = [], returnWaypointAfterSteps = [0];
   let returnDistanceM = 0;
@@ -194,6 +192,7 @@ async function main() {
     schemaVersion: 1, routeId: "accra-labadi-highway", networkId: source.id,
     title: "Accra to Labadi", direction: "Accra → Labadi",
     closed: false, startNodeId: snapped[0].nodeId, endNodeId: snapped.at(-1).nodeId,
+    lanePolicy: PLAYABLE_ROUTE_LANE_POLICY,
     routeReference: waypointDoc.routeReference || null,
     distanceM: Math.round(totalDistanceM), stepCount: steps.length, namedRoads,
     returnRouteId: "labadi-accra-highway", returnDistanceM: Math.round(returnDistanceM),

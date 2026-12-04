@@ -7,6 +7,18 @@
   "closed": false,
   "startNodeId": "osm-node-5.6095021_-0.2507127",
   "endNodeId": "osm-node-5.6732173_-0.1661282",
+  "lanePolicy": {
+    "enabled": true,
+    "scope": "playable-route-only",
+    "maxLanesPerDirection": 3,
+    "allowedLaneCounts": [
+      1,
+      2,
+      3
+    ],
+    "preserveOsmSourceTags": true,
+    "preserveGlobalNavigation": true
+  },
   "routeReference": {
     "provider": "Google Maps",
     "primaryRoute": "via N1 and J.J. Rawlings Ave/Legon E Rd/N4",

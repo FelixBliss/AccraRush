@@ -1,6 +1,6 @@
 name: Import Accra–Labadi and Lapaz OSM road networks
 # Shared bidirectional lanes are now valid in the canonical road graph schema.
-# Reverse-route corridor tolerance now accounts for divided primary carriageways.
+# Reverse-route selection is restricted to outbound physical-road IDs across all three routes.
 on:
   workflow_dispatch:
   push:
@@ -13,11 +13,16 @@ on:
       - feature/lapaz-madina-corridor-clean
       - feature/route-2-accra-labadi
       - fix/same-corridor-reverse-routes
+      - feature/circle-kaneshie-same-corridor
     paths:
       - '.github/workflows/import-accra-osm.yml'
       - 'accra-ride/scripts/import-osm-areas.js'
       - 'accra-ride/scripts/build-highway-corridor.js'
       - 'accra-ride/scripts/build-accra-labadi-corridor.js'
+      - 'accra-ride/scripts/build-circle-kaneshie-corridor.js'
+      - 'accra-ride/data/osm/circle-kaneshie-waypoints.json'
+      - 'accra-ride/tests/circle-kaneshie-route-override.test.js'
+      - 'accra-ride/tests/circle-kaneshie-browser-smoke.mjs'
       - 'accra-ride/data/osm/accra-labadi-waypoints.json'
       - 'accra-ride/scripts/build-corridor-sections.js'
       - 'accra-ride/scripts/import-osm-features.js'
@@ -36,6 +41,11 @@ on:
       - 'accra-ride/src/map/three-road-renderer.js'
       - 'accra-ride/src/map/road-network-runtime.js'
       - 'accra-ride/src/map/selected-road-graph.js'
+      - 'accra-ride/src/map/route-lane-policy.js'
+      - 'accra-ride/src/map/road-foundations.js'
+      - 'accra-ride/src/map/road-feature-renderer.js'
+      - 'accra-ride/tests/route-lane-policy.test.js'
+      - 'accra-ride/tests/road-foundations-network.test.js'
       - 'accra-ride/src/ui/phase-2-navigation.js'
       - 'accra-ride/src/ui/standalone-game-hud.js'
       - 'accra-ride/accrarush.html'
@@ -55,7 +65,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: accra-osm-import
+  group: accra-osm-import-${{ github.ref_name }}
   cancel-in-progress: true
 jobs:
   import:
@@ -116,29 +126,34 @@ jobs:
         if: steps.import.outcome == 'success'
         continue-on-error: true
         run: node accra-ride/scripts/build-accra-labadi-corridor.js
+      - name: Build the approved Circle–Kaneshie same-corridor route
+        id: route3
+        if: steps.import.outcome == 'success'
+        continue-on-error: true
+        run: node accra-ride/scripts/build-circle-kaneshie-corridor.js
       - name: Import real road infrastructure features for the full corridor
         id: features
-        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success'
+        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success' && steps.route3.outcome == 'success'
         continue-on-error: true
         run: node accra-ride/scripts/import-osm-features.js
       - name: Build identifiable corridor sections from source OSM geometry
         id: sections
-        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success' && steps.features.outcome == 'success'
+        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success' && steps.route3.outcome == 'success' && steps.features.outcome == 'success'
         continue-on-error: true
         run: node accra-ride/scripts/build-corridor-sections.js
       - name: Run OSM import and directed-navigation tests
         id: tests
-        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success' && steps.features.outcome == 'success' && steps.sections.outcome == 'success'
+        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success' && steps.route3.outcome == 'success' && steps.features.outcome == 'success' && steps.sections.outcome == 'success'
         continue-on-error: true
         run: npm test
       - name: Independently audit both generated road networks
         id: audit
-        if: steps.import.outcome == 'success' && steps.route2.outcome == 'success' && steps.tests.outcome == 'success'
+        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success' && steps.route3.outcome == 'success' && steps.tests.outcome == 'success'
         continue-on-error: true
         run: node accra-ride/scripts/audit-osm-networks.js
       - name: Independently audit RD-02 lane architecture
         id: lane-audit
-        if: steps.import.outcome == 'success' && steps.route2.outcome == 'success' && steps.tests.outcome == 'success' && steps.audit.outcome == 'success'
+        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success' && steps.route3.outcome == 'success' && steps.tests.outcome == 'success' && steps.audit.outcome == 'success'
         continue-on-error: true
         run: node accra-ride/scripts/audit-road-lanes.js
       - name: Upload re-extracted OSM networks for route-level inspection
@@ -151,6 +166,10 @@ jobs:
             accra-ride/data/osm/accra-central-routing.network.json
             accra-ride/data/osm/accra-central.features.json
             accra-ride/data/osm/accra-labadi-route.json
+            accra-ride/data/osm/circle-kaneshie.network.json
+            accra-ride/data/osm/circle-kaneshie-routing.network.json
+            accra-ride/data/osm/circle-kaneshie.features.json
+            accra-ride/data/osm/circle-kaneshie-route.json
             accra-ride/data/osm/lapaz.network.json
             accra-ride/data/osm/lapaz-routing.network.json
             accra-ride/data/osm/lapaz.features.json
@@ -166,20 +185,21 @@ jobs:
           LANE_AUDIT_OUTCOME: ${{ steps.lane-audit.outcome }}
           ROUTE_OUTCOME: ${{ steps.route.outcome }}
           ROUTE2_OUTCOME: ${{ steps.route2.outcome }}
+          ROUTE3_OUTCOME: ${{ steps.route3.outcome }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f accra-ride/data/osm/import-report.json ]; then
-            git add accra-ride/data/osm/import-report.json
-          fi
-          if [ -f accra-ride/data/osm/independent-validation-report.json ]; then
-            git add accra-ride/data/osm/independent-validation-report.json
-          fi
-          if [ "$LANE_AUDIT_OUTCOME" = "success" ] && [ -f accra-ride/data/osm/lane-architecture-report.json ]; then
-            git add accra-ride/data/osm/lane-architecture-report.json
-          fi
-          if [ "$IMPORT_OUTCOME" = "success" ] && [ "$TEST_OUTCOME" = "success" ] && [ "$AUDIT_OUTCOME" = "success" ] && [ "$LANE_AUDIT_OUTCOME" = "success" ] && [ "$ROUTE_OUTCOME" = "success" ] && [ "$ROUTE2_OUTCOME" = "success" ]; then
-            git add accra-ride/data/osm/accra-central.network.json accra-ride/data/osm/accra-central.features.json accra-ride/data/osm/lapaz.network.json accra-ride/data/osm/lapaz-madina-route.json accra-ride/data/osm/accra-labadi-route.json accra-ride/data/osm/lapaz.features.json accra-ride/data/osm/lapaz-madina-sections.json
+          if [ "$IMPORT_OUTCOME" = "success" ] && [ "$TEST_OUTCOME" = "success" ] && [ "$AUDIT_OUTCOME" = "success" ] && [ "$LANE_AUDIT_OUTCOME" = "success" ] && [ "$ROUTE_OUTCOME" = "success" ] && [ "$ROUTE2_OUTCOME" = "success" ] && [ "$ROUTE3_OUTCOME" = "success" ]; then
+            if [ -f accra-ride/data/osm/import-report.json ]; then
+              git add accra-ride/data/osm/import-report.json
+            fi
+            if [ -f accra-ride/data/osm/independent-validation-report.json ]; then
+              git add accra-ride/data/osm/independent-validation-report.json
+            fi
+            if [ -f accra-ride/data/osm/lane-architecture-report.json ]; then
+              git add accra-ride/data/osm/lane-architecture-report.json
+            fi
+            git add accra-ride/data/osm/accra-central.network.json accra-ride/data/osm/accra-central.features.json accra-ride/data/osm/circle-kaneshie.network.json accra-ride/data/osm/circle-kaneshie.features.json accra-ride/data/osm/circle-kaneshie-route.json accra-ride/data/osm/lapaz.network.json accra-ride/data/osm/lapaz-madina-route.json accra-ride/data/osm/accra-labadi-route.json accra-ride/data/osm/lapaz.features.json accra-ride/data/osm/lapaz-madina-sections.json
           fi
           # Keep failed/temporary generated outputs out of the commit while allowing
           # accepted reports and datasets to be committed and pushed safely.
@@ -205,7 +225,7 @@ jobs:
           git stash drop || true
       - name: Install browser smoke dependencies
         id: browser-deps
-        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success' && steps.tests.outcome == 'success' && steps.audit.outcome == 'success' && steps.lane-audit.outcome == 'success'
+        if: steps.import.outcome == 'success' && steps.route.outcome == 'success' && steps.route2.outcome == 'success' && steps.route3.outcome == 'success' && steps.tests.outcome == 'success' && steps.audit.outcome == 'success' && steps.lane-audit.outcome == 'success'
         continue-on-error: true
         run: |
           npm install --no-save playwright
@@ -224,6 +244,13 @@ jobs:
         run: |
           mkdir -p artifacts
           node accra-ride/tests/accra-labadi-browser-smoke.mjs
+      - name: Run Circle–Kaneshie same-corridor gameplay smoke
+        id: circle-browser-smoke
+        if: steps.browser-deps.outcome == 'success'
+        continue-on-error: true
+        run: |
+          mkdir -p artifacts
+          node accra-ride/tests/circle-kaneshie-browser-smoke.mjs
       - name: Upload generated gameplay evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -233,5 +260,5 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
       - name: Fail if import, tests or independent audit did not pass
-        if: steps.import.outcome != 'success' || steps.tests.outcome != 'success' || steps.audit.outcome != 'success' || steps.lane-audit.outcome != 'success' || steps.route.outcome != 'success' || steps.route2.outcome != 'success' || steps.browser-deps.outcome != 'success' || steps.browser-smoke.outcome != 'success' || steps.route2-browser-smoke.outcome != 'success'
+        if: steps.import.outcome != 'success' || steps.tests.outcome != 'success' || steps.audit.outcome != 'success' || steps.lane-audit.outcome != 'success' || steps.route.outcome != 'success' || steps.route2.outcome != 'success' || steps.browser-deps.outcome != 'success' || steps.browser-smoke.outcome != 'success' || steps.route2-browser-smoke.outcome != 'success' || steps.route3.outcome != 'success' || steps.circle-browser-smoke.outcome != 'success'
         run: exit 1

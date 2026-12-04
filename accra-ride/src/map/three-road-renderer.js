@@ -206,8 +206,8 @@ function addVerifiedCarriagewayMedians(edges, grassBatch, concreteTopBatch, curb
       }).filter(Boolean);
       if (matched.length < 2) continue;
       const separationM = matched.reduce((sum, item) => sum + item.distanceM, 0) / matched.length;
-      const widthA = (a.lanes || []).reduce((sum, lane) => sum + (lane.widthM || 0), 0);
-      const widthB = (b.lanes || []).reduce((sum, lane) => sum + (lane.widthM || 0), 0);
+      const widthA = (a.routeScopedLanes || a.lanes || []).reduce((sum, lane) => sum + (lane.widthM || 0), 0);
+      const widthB = (b.routeScopedLanes || b.lanes || []).reduce((sum, lane) => sum + (lane.widthM || 0), 0);
       const medianWidthM = separationM - (widthA + widthB) / 2;
       // A divider is emitted only when paired, opposite-flow OSM carriageways
       // leave a measurable physical gap after both carriageway widths are accounted for.

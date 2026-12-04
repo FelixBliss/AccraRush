@@ -8,6 +8,7 @@ import { readFile, writeFile } from "node:fs/promises";
 const ROOT = "accra-ride/data/osm";
 const AREAS = {
   "accra-central": { south: 5.535, west: -0.215, north: 5.585, east: -0.125 },
+  "circle-kaneshie": { south: 5.562, west: -0.252, north: 5.584, east: -0.210 },
   "lapaz": { south: 5.595, west: -0.295, north: 5.7, east: -0.145 }
 };
 const EPS = 1e-7;

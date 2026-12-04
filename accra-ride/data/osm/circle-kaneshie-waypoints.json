@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "areaId": "circle-kaneshie",
+  "routeId": "circle-kaneshie",
+  "title": "Circle to Kaneshie",
+  "source": "User-supplied Google Maps directions link; OSM PBF supplied by the user",
+  "routeReference": {
+    "provider": "Google Maps",
+    "url": "https://maps.app.goo.gl/UHrZfHBad2heZquX9?g_st=ac",
+    "origin": {
+      "name": "Kwame Nkrumah Circle",
+      "lat": 5.5696957,
+      "lon": -0.2155591
+    },
+    "destination": {
+      "name": "Kaneshie",
+      "lat": 5.576118,
+      "lon": -0.2444038
+    },
+    "distanceKmApprox": 4.0,
+    "distanceIsReferenceOnly": true
+  },
+  "waypoints": [
+    {
+      "name": "Kwame Nkrumah Circle",
+      "lat": 5.5696957,
+      "lon": -0.2155591
+    },
+    {
+      "name": "Kaneshie",
+      "lat": 5.576118,
+      "lon": -0.2444038
+    }
+  ],
+  "bounds": {
+    "south": 5.562,
+    "west": -0.252,
+    "north": 5.584,
+    "east": -0.210
+  },
+  "directionPolicy": {
+    "mode": "same-corridor-reversible",
+    "outbound": "Build one connected route from the OSM road geometry.",
+    "return": "Reverse the exact ordered outbound edge sequence and reverse each edge's traversal direction. Do not calculate an independent return path.",
+    "oneWayOverride": {
+      "enabled": true,
+      "scope": "This playable game route only",
+      "preserveOsmSourceTags": true,
+      "preserveSourceGeometry": true,
+      "doNotChangeGlobalRoadGraph": true,
+      "doNotEnableReverseTravelForAiOrFreeDrive": true,
+      "runtimeRequirement": "Represent the return traversal as an explicit route-scoped gameplay override; never mutate the source OSM one-way tags or global lane legality."
+    }
+  },
+  "acceptance": {
+    "outboundAndReturnUseSamePhysicalEdges": true,
+    "returnOrderIsExactReverseOfOutbound": true,
+    "noAddedRoadGeometry": true,
+    "noIndependentReturnPath": true,
+    "validateConnectedEndpoints": true,
+    "validateRouteAndMinimapUseSameManifest": true,
+    "existingRoutesRemainUnchanged": true
+  }
+}

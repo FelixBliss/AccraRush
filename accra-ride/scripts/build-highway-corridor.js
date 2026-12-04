@@ -7,6 +7,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { buildNavigationIndex } from "../src/map/road-navigation.js";
 import { selectHighwayRouteGraph } from "../src/map/selected-road-graph.js";
+import { PLAYABLE_ROUTE_LANE_POLICY } from "../src/map/route-lane-policy.js";
 
 const NETWORK_PATH = "accra-ride/data/osm/lapaz-routing.network.json";
 const WAYPOINT_PATH = "accra-ride/data/osm/lapaz-madina-waypoints.json";
@@ -25,6 +26,42 @@ function distanceM(a, b) {
   const lat1 = a.lat * rad, lat2 = b.lat * rad;
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
   return 2 * EARTH_RADIUS_M * Math.asin(Math.sqrt(h));
+}
+
+const normalise = name => String(name).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+function pointSegmentDistance(point, a, b) {
+  const dx = b.x - a.x, dz = b.z - a.z;
+  const lengthSq = dx * dx + dz * dz || 1;
+  const t = Math.max(0, Math.min(1, ((point.x - a.x) * dx + (point.z - a.z) * dz) / lengthSq));
+  return Math.hypot(point.x - (a.x + dx * t), point.z - (a.z + dz * t));
+}
+
+function isInsideApprovedCorridor(edge, outboundEdges, radiusM = 85) {
+  const highway = edge.osm?.highway;
+  const effectiveRadiusM = ["motorway", "motorway_link", "primary", "primary_link", "trunk", "trunk_link"].includes(highway)
+    ? Math.max(radiusM, 300) : radiusM;
+  const line = edge.centerline || [];
+  if (line.length < 2 || !outboundEdges.length) return false;
+  return line.every(point => outboundEdges.some(referenceEdge => {
+    const reference = referenceEdge.centerline || [];
+    for (let i = 1; i < reference.length; i++) {
+      if (pointSegmentDistance(point, reference[i - 1], reference[i]) <= effectiveRadiusM) return true;
+    }
+    return false;
+  }));
+}
+
+function isShortAdjacentConnector(edge, outboundEdges, maxDistanceM = 35, maxLengthM = 40) {
+  const line = edge.centerline || [];
+  if (!(edge.lengthM > 0 && edge.lengthM <= maxLengthM) || line.length < 2 || !outboundEdges.length) return false;
+  return line.every(point => outboundEdges.some(referenceEdge => {
+    const reference = referenceEdge.centerline || [];
+    for (let i = 1; i < reference.length; i++) {
+      if (pointSegmentDistance(point, reference[i - 1], reference[i]) <= maxDistanceM) return true;
+    }
+    return false;
+  }));
 }
 
 function nearestRoadNodes(network, waypoint, maxDistanceM = 1400, limit = 40) {
@@ -66,7 +103,7 @@ function nearestBidirectionallyConnectedRoadNode(network, index, waypoint, previ
     (nearest ? Math.round(nearest.distanceM) + " m" : "none") + ")");
 }
 
-function weightedRoute(index, startNodeId, endNodeId) {
+function weightedRoute(index, startNodeId, endNodeId, allowedEdgeIds = null) {
   const distance = new Map([[startNodeId, 0]]), previous = new Map(), heap = [];
   const push = item => {
     heap.push(item); let i = heap.length - 1;
@@ -87,6 +124,7 @@ function weightedRoute(index, startNodeId, endNodeId) {
     settled.add(current.id);
     if (current.id === endNodeId) break;
     for (const arc of index.outgoing.get(current.id) || []) {
+      if (allowedEdgeIds && !allowedEdgeIds.has(arc.edge.id)) continue;
       if (settled.has(arc.to)) continue;
       const factor = CLASS_FACTOR[arc.edge.osm?.highway] ?? 5.5;
       const cost = current.cost + arc.edge.lengthM * factor;
@@ -139,11 +177,28 @@ async function main() {
     waypointAfterSteps.push(steps.length);
     for (const step of leg) totalDistanceM += source.edges.find(edge => edge.id === step.edgeId).lengthM;
   }
+  // Build the reverse direction inside the outbound road corridor.
+  // Opposing one-way carriageways may be separate OSM ways and therefore have
+  // different physicalRoadIds; use mapped geometry plus road identity to pair them.
+  const outboundEdgeIds = new Set(steps.map(step => step.edgeId));
+  const outboundEdges = source.edges.filter(edge => outboundEdgeIds.has(edge.id));
+  const outboundRoadNames = new Set(steps.map(step => normalise(step.name)).filter(Boolean));
+  const corridorEdgeIds = new Set(source.edges.filter(edge => {
+    const name = normalise(edge.osm?.name);
+    const matchesRoadIdentity = !name || outboundRoadNames.has(name);
+    const followsNamedCorridor = matchesRoadIdentity && isInsideApprovedCorridor(edge, outboundEdges, 85);
+    // Interchange ramps can curve well outside the ordinary carriageway envelope.
+    // Retain mapped motorway links within that wider envelope, and admit only very
+    // short (<=40 m), tightly adjacent named connectors needed to join the same road.
+    const shortAdjacentConnector = isShortAdjacentConnector(edge, outboundEdges, 35, 40);
+    return followsNamedCorridor || shortAdjacentConnector;
+  }).map(edge => edge.id));
+  for (const id of outboundEdgeIds) corridorEdgeIds.add(id);
   const returnSteps = [];
   const returnWaypointAfterSteps = [0];
   let returnDistanceM = 0;
   for (let i = snapped.length - 1; i > 0; i--) {
-    const leg = weightedRoute(index, snapped[i].nodeId, snapped[i - 1].nodeId);
+    const leg = weightedRoute(index, snapped[i].nodeId, snapped[i - 1].nodeId, corridorEdgeIds);
     if (!leg?.length) throw new Error("No legal return OSM route from " + snapped[i].name + " to " + snapped[i - 1].name);
     if (returnSteps.length && returnSteps[returnSteps.length - 1].toNodeId !== leg[0].fromNodeId) {
       throw new Error("Disconnected return route at " + snapped[i].name);
@@ -158,6 +213,7 @@ async function main() {
     schemaVersion: 1, routeId: "lapaz-madina-highway", networkId: source.id,
     title: "Lapaz to Madina", direction: "Lapaz → Madina",
     closed: false, startNodeId: snapped[0].nodeId, endNodeId: snapped.at(-1).nodeId,
+    lanePolicy: PLAYABLE_ROUTE_LANE_POLICY,
     routeReference: waypointDoc.routeReference || null,
     renderZones: waypointDoc.renderZones || [],
     distanceM: Math.round(totalDistanceM), stepCount: steps.length, namedRoads,
