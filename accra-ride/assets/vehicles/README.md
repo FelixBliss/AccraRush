@@ -15,3 +15,12 @@ Important: copying the asset into master does not mean it has been integrated in
 ## v2 (issue #30)
 
 The model was improved in place (interior, steering wheel node, exterior fixes). See `MODEL_REPORT.md` for numbers, the animation contract, evidence and what was not verified. Rebuild with `source/build_corolla_taxi.py`. Preview: `accra-ride/prototypes/corolla-taxi-preview.html` (serve the repo root over HTTP).
+
+
+## Toyota Vitz Hybrid (provisional integration)
+
+File: `Toyota Vitz Hybrid rebuilt.glb`
+
+The GLB is present in the repository and is selectable as the second garage vehicle. The asset filename and badge do not independently confirm the exact hybrid engine/market variant. Until verified, the game uses provisional tuning values (165 km/h forward cap, 80 km/h reverse cap; acceleration 68, handling 82, braking 74 and sound 70 out of 100). These are game-balance inputs, not Toyota factory specifications.
+
+The Vitz model is loaded independently from the Corolla. Its visual length is fitted to a provisional 3.78 m target; inspect orientation, ground contact, wheel pivots, materials and proportions in the actual Android browser before acceptance. AI traffic retains the Corolla model. The Corolla's existing tuning and garage choice remain unchanged.
