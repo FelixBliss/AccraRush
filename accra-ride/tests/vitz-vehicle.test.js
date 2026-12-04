@@ -25,6 +25,9 @@ test("selected player model and Corolla traffic model load independently", () =>
   assert.ok(game.includes("function loadPlayerVehicle(modelId)"));
   assert.ok(game.includes("trafficCorollaModel"));
   assert.ok(game.includes("await playerModelReady"));
+  assert.ok(game.includes("(playerVehicle.acceleration/72)"));
+  assert.ok(game.includes("(playerVehicle.braking/70)"));
+  assert.ok(game.includes("(playerVehicle.handling/78)"));
   assert.ok(menu.includes("vehicle:selectedVehicle"));
   assert.ok(menu.includes("window.AccraRushApplyVehicleConfig"));
 });
