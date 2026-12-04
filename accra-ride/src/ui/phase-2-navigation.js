@@ -3,11 +3,25 @@
   const validPaints={"taxi-yellow":"#e7b83d",white:"#e9edf0","midnight-blue":"#18364d",red:"#b93632",green:"#24784c"};
   const paintNames={"taxi-yellow":"Taxi Yellow",white:"White","midnight-blue":"Midnight Blue",red:"Red",green:"Green"};
   const screens=["home","areas","garage","settings"];
-  let selectedArea="accra-central",selectedRoute="osm-free-drive",selectedPaint="taxi-yellow";
+  let selectedArea="accra-central",selectedRoute="osm-free-drive",selectedPaint="taxi-yellow",selectedVehicle="corolla-taxi";
   // Accra–Labadi is the default map for new setups. Preserve an existing v2
   // area choice when the player has already saved their setup.
-  try{const saved=JSON.parse(localStorage.getItem("accrarush.setup")||"{}");if(saved.version===2){if(["accra-central","circle-kaneshie","lapaz"].includes(saved.area))selectedArea=saved.area;if(typeof saved.route==="string")selectedRoute=saved.route;if(Object.hasOwn(validPaints,saved.paint))selectedPaint=saved.paint}}catch{}
-  const vehicleName="Toyota Corolla Taxi";
+  try{const saved=JSON.parse(localStorage.getItem("accrarush.setup")||"{}");if(saved.version===2||saved.version===3){if(["accra-central","circle-kaneshie","lapaz"].includes(saved.area))selectedArea=saved.area;if(typeof saved.route==="string")selectedRoute=saved.route;if(Object.hasOwn(validPaints,saved.paint))selectedPaint=saved.paint;if(["corolla-taxi","toyota-vitz-hybrid"].includes(saved.vehicle))selectedVehicle=saved.vehicle}}catch{}
+  const vehicleCatalog={
+ "corolla-taxi":{name:"Toyota Corolla Taxi",display:"Toyota Corolla",category:"TOYOTA · COMPACT SEDAN · GHANA TAXI",top:180,reverse:100,acceleration:72,handling:78,braking:70,sound:82,note:"Existing Corolla tuning baseline",asset:"./assets/vehicles/accrarush_corolla_taxi.glb"},
+ "toyota-vitz-hybrid":{name:"Toyota Vitz Hybrid",display:"Toyota Vitz Hybrid",category:"TOYOTA · COMPACT HATCHBACK · ENGINE VARIANT UNCONFIRMED",top:165,reverse:80,acceleration:68,handling:82,braking:74,sound:70,note:"PROVISIONAL GAME TUNING · confirm actual engine variant before final specifications",asset:"./assets/vehicles/Toyota%20Vitz%20Hybrid%20rebuilt.glb"}
+};
+let vehicleName=vehicleCatalog[selectedVehicle].name;
+function updateVehicleSelection(){
+ const spec=vehicleCatalog[selectedVehicle];vehicleName=spec.name;
+ document.querySelectorAll(".ar-model-choice[data-model]").forEach(button=>{const active=button.dataset.model===selectedVehicle;button.classList.toggle("is-selected",active);button.setAttribute("aria-pressed",String(active));});
+ const viewer=$("taxi-model");if(viewer&&viewer.getAttribute("src")!==spec.asset)viewer.setAttribute("src",spec.asset);
+ const set=(id,value)=>{const el=$(id);if(el)el.textContent=String(value);};
+ set("vehicle-name",spec.display);set("vehicle-category",spec.category);set("vehicle-top-speed",spec.top+" KM/H");set("vehicle-reverse-speed",spec.reverse+" KM/H");
+ set("vehicle-acceleration",spec.acceleration+" /100");set("vehicle-handling",spec.handling+" /100");set("vehicle-braking",spec.braking+" /100");set("vehicle-sound",spec.sound+" /100");set("vehicle-tuning-note",spec.note);
+ for(const [key,value] of [["top-speed",spec.top/200*100],["reverse",spec.reverse/200*100],["acceleration",spec.acceleration],["handling",spec.handling],["braking",spec.braking],["sound",spec.sound]]){const bar=$("vehicle-"+key+"-bar");if(bar)bar.style.width=Math.max(0,Math.min(100,value))+"%";}
+ applyPaint();
+}
   const areaInfo={
     "accra-central":{n:"Accra to Labadi",d:"Drive the selected Accra–Labadi corridor via Ring Road East and La Road.",df:2},
     "circle-kaneshie":{n:"Circle to Kaneshie",d:"Drive the verified Circle–Kaneshie corridor in either direction, using the same physical OSM road edges.",df:2},
@@ -273,7 +287,7 @@
   try{const stored=JSON.parse(localStorage.getItem("accrarush.settings")||"{}");for(const k of Object.keys(settings))if(typeof stored[k]==="boolean")settings[k]=stored[k]}catch{}
   window.AccraRushSettings=settings;
   function applyPaint(){const hex=validPaints[selectedPaint];const preview=$("taxi-preview");if(preview)preview.style.setProperty("--taxi-paint",hex);const viewer=$("taxi-model");if(viewer&&viewer.model){const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);viewer.model.materials.forEach(material=>{const name=(material.name||"").toLowerCase();if(!/glass|window|wheel|tyre|tire|rubber|chrome|light|lamp|interior|glass/i.test(name)){material.pbrMetallicRoughness.setBaseColorFactor([...rgb,1]);}});}document.querySelectorAll("[data-paint]").forEach(el=>{const active=el.dataset.paint===selectedPaint;el.classList.toggle("is-selected",active);el.setAttribute("aria-pressed",String(active))});}
-  function save(){const activeRoute=roadNetworks[selectedArea]?.routes.find(route=>route.id===selectedRoute);const config={version:2,area:selectedArea,areaName:areaInfo[selectedArea]?.n||"Lapaz to Madina",route:selectedRoute,routeName:activeRoute?.label||"",routeNodes:activeRoute?.nodes||[],routeEdges:activeRoute?.edges||[],vehicle:"corolla-taxi",vehicleName,paint:selectedPaint,paintHex:validPaints[selectedPaint]};window.AccraRushMenuConfig=config;try{localStorage.setItem("accrarush.setup",JSON.stringify(config))}catch{}window.AccraRushApplyVehicleConfig?.(config);applyPaint();}
+  function save(){const activeRoute=roadNetworks[selectedArea]?.routes.find(route=>route.id===selectedRoute);const config={version:3,area:selectedArea,areaName:areaInfo[selectedArea]?.n||"Lapaz to Madina",route:selectedRoute,routeName:activeRoute?.label||"",routeNodes:activeRoute?.nodes||[],routeEdges:activeRoute?.edges||[],vehicle:selectedVehicle,vehicleName,paint:selectedPaint,paintHex:validPaints[selectedPaint]};window.AccraRushMenuConfig=config;try{localStorage.setItem("accrarush.setup",JSON.stringify(config))}catch{}window.AccraRushApplyVehicleConfig?.(config);applyPaint();}
   let activeScreen="home",navigationBusy=false,pendingScreen=null;
   const reduceMotion=()=>window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function show(name){
@@ -400,7 +414,7 @@
   if(exitDialog)exitDialog.addEventListener("click",event=>{if(event.target===exitDialog)closeExitDialog();});
   document.addEventListener("visibilitychange",()=>{if(document.hidden)closeExitDialog();});
   function chooseArea(button){if(button.disabled)return;selectArea(button.dataset.area);}
-  function chooseModel(button){if(button.dataset.model!=="corolla-taxi")return;document.querySelectorAll(".ar-model-choice[data-model]").forEach(item=>{const active=item===button;item.classList.toggle("is-selected",active);item.setAttribute("aria-pressed",String(active));});}
+  function chooseModel(button){if(!Object.hasOwn(vehicleCatalog,button.dataset.model))return;selectedVehicle=button.dataset.model;updateVehicleSelection();save();}
   function choosePaint(button){if(!Object.hasOwn(validPaints,button.dataset.paint))return;selectedPaint=button.dataset.paint;save();}
   function launch(mode){
     save();
@@ -426,6 +440,7 @@
   });
   document.querySelectorAll("[data-area-card][role=button]").forEach(card=>card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();chooseArea(card);}}));
   const garageModel=$("taxi-model");if(garageModel)garageModel.addEventListener("load",()=>applyPaint());
+  updateVehicleSelection();
   document.querySelectorAll(".ar-setting-row").forEach(row=>{
     const key=row.dataset.k;row.classList.toggle("on",!!settings[key]);row.setAttribute("aria-pressed",String(!!settings[key]));
     row.addEventListener("click",()=>{settings[key]=!settings[key];row.classList.toggle("on",settings[key]);row.setAttribute("aria-pressed",String(settings[key]));window.AccraRushSettings=settings;try{localStorage.setItem("accrarush.settings",JSON.stringify(settings))}catch{}if(key==="missionHints"&&$("mission"))$("mission").style.display=settings[key]?"":"none";});
