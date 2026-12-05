@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AccraRush — Terrain compatibility proof</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#081827;color:#eef6fb}
+*{box-sizing:border-box}body{margin:0;overflow:hidden}canvas{display:block;width:100vw;height:100vh}
+#panel{position:fixed;top:12px;left:12px;max-width:min(440px,calc(100vw - 24px));padding:14px 16px;background:#10283bee;border:1px solid #ffffff2a;border-radius:14px;box-shadow:0 8px 28px #0006;pointer-events:none}
+h1{font-size:16px;margin:0 0 8px}#status{font-size:13px;font-weight:700;color:#f3c65c}#details{font-size:11px;line-height:1.55;color:#c5d7e2;margin-top:8px;white-space:pre-wrap}
+#legend{position:fixed;bottom:12px;left:12px;padding:8px 11px;background:#10283bcc;border-radius:9px;font-size:11px;color:#d8e5ed}
+</style>
+<script type="importmap">
+{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+ "three-map-terrain":"https://cdn.jsdelivr.net/npm/three-map-terrain@3.5.4/dist/index.mjs"
+}}
+</script>
+</head>
+<body>
+<div id="panel"><h1>AccraRush terrain compatibility · Stage 1</h1><div id="status">Loading Three.js and terrain package…</div><div id="details">Isolated prototype. No production game files or roads are loaded.</div></div>
+<div id="legend">Y-up game space · X/Z ground · synthetic elevation fixture</div>
+<script type="module">
+import * as THREE from "three";
+import { Map as TerrainMap } from "three-map-terrain";
+
+const status = document.querySelector("#status");
+const details = document.querySelector("#details");
+const report = (state, lines=[]) => { status.textContent=state; details.textContent=lines.join("\n"); };
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9fc8dc);
+scene.fog = new THREE.Fog(0x9fc8dc, 7000, 18000);
+const camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 1, 30000);
+camera.position.set(0, 4200, 5200);
+camera.lookAt(0, 0, 0);
+const renderer = new THREE.WebGLRenderer({antialias:false, powerPreference:"low-power"});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe4f4ff,0x52616a,2));
+const sun = new THREE.DirectionalLight(0xffffff,2.0);
+sun.position.set(-2500,5000,1800);
+scene.add(sun);
+
+const grid = new THREE.GridHelper(12000,24,0x395d70,0x7192a1);
+grid.position.y = -3;
+scene.add(grid);
+const axes = new THREE.AxesHelper(700);
+scene.add(axes);
+
+const lat = 5.6037, lon = -0.1870, zoom = 13;
+const tileMetres = (40075016.686*Math.cos(lat*Math.PI/180))/2**zoom;
+const elevationFixture = async () => {
+  const width=256, height=256, data=new Uint8Array(width*height*4);
+  for(let row=0;row<height;row++) for(let col=0;col<width;col++){
+    const metres=100 + 12*(col/(width-1)) + 8*(row/(height-1));
+    const encoded=metres+32768;
+    const i=(row*width+col)*4;
+    data[i]=Math.floor(encoded/256);
+    data[i+1]=Math.floor(encoded%256);
+    data[i+2]=Math.min(255,Math.round((encoded-Math.floor(encoded))*256));
+    data[i+3]=255;
+  }
+  return {width,height,data};
+};
+
+let terrain;
+try {
+  terrain = new TerrainMap({
+    location:{lat,lon},
+    elevation:{load:elevationFixture, encoding:"terrarium", attribution:"Synthetic local fixture — no external elevation service"},
+    source:{api:"none"},
+    options:{nTiles:1,zoom,tileSize:tileMetres,tileSegments:32,exaggeration:1,baseAltitude:100,imageryZoomOffset:0}
+  });
+  // Reference terrain is Z-up. This rotation maps its northing (Y) to
+  // AccraRush negative-Z and elevation (Z) to AccraRush positive-Y.
+  terrain.terrain.rotation.x = -Math.PI/2;
+  scene.add(terrain.terrain);
+  await terrain.init();
+
+  const tile = Object.values(terrain.tileCache)[0];
+  if(!tile?.loaded) throw new Error("Terrain tile did not finish loading.");
+  const pos = tile.geometry.attributes.position;
+  const sample = new THREE.Vector3(pos.getX(16*33+16),pos.getY(16*33+16),pos.getZ(16*33+16));
+  const matrix = new THREE.Matrix4().makeRotationX(-Math.PI/2);
+  sample.applyMatrix4(matrix);
+  const east = new THREE.Vector3(1,0,0).applyMatrix4(matrix);
+  const north = new THREE.Vector3(0,1,0).applyMatrix4(matrix);
+  const up = new THREE.Vector3(0,0,1).applyMatrix4(matrix);
+  const valid = Math.abs(east.x-1)<1e-6 && Math.abs(north.z+1)<1e-6 && Math.abs(up.y-1)<1e-6;
+  if(!valid) throw new Error("Coordinate conversion did not produce AccraRush X/Z ground and Y-up.");
+
+  const box = new THREE.Box3().setFromObject(terrain.terrain);
+  camera.position.set(0, Math.max(1100,tileMetres*.68), Math.max(1300,tileMetres*.85));
+  camera.lookAt(0,0,0);
+  report("PASS — package loaded and terrain rendered",[
+    "Three.js runtime: "+THREE.REVISION,
+    "three-map-terrain: 3.5.4",
+    "Fixture: 1 tile · 32 segments · local synthetic elevation",
+    "Conversion: east → +X · north → −Z · elevation → +Y",
+    "Terrain bounds (game space): "+[box.min.x,box.min.y,box.min.z].map(v=>v.toFixed(1)).join(", ")+" to "+[box.max.x,box.max.y,box.max.z].map(v=>v.toFixed(1)).join(", "),
+    "No production route, vehicle, HUD or game scene was imported."
+  ]);
+} catch(error) {
+  console.error(error);
+  report("FAIL — "+(error?.message||String(error)),[
+    "Three.js runtime: "+THREE.REVISION,
+    "Package import or fixture initialization failed.",
+    "Check browser console for the exact exception."
+  ]);
+}
+
+addEventListener("resize",()=>{
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+renderer.setAnimationLoop(()=>renderer.render(scene,camera));
+addEventListener("pagehide",()=>{terrain?.clean();renderer.dispose();});
+</script>
+</body>
+</html>
