@@ -50,3 +50,10 @@ test('minimap initialization supplies a defined world-forward vector and cannot 
   assert.match(js, /drawMinimap\(start\.x,start\.z,dx,end\.z-start\.z,0\)/);
   assert.doesNotMatch(js, /drawMinimap\(start\.x,start\.z,dx,dz\)/);
 });
+
+test('steering keeps original touch sensitivity with only mild high-speed damping', () => {
+  assert.match(html, /steerTarget\+dx\/85/);
+  assert.match(html, /highSpeedSteerScale=1-Math\.min\(\.22,speedKmh\*\.0022\)/);
+  assert.match(html, /\*highSpeedSteerScale\*dt/);
+  assert.doesNotMatch(html, /speedSteerScale|highSpeedSteerScale=1\/\(/);
+});
