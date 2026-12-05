@@ -22,10 +22,33 @@
 #mission{top:116px!important}
 @media(max-height:500px) and (orientation:landscape){#controls #leftActions{top:54px!important;grid-template-columns:repeat(4,40px);grid-template-rows:40px;gap:8px!important}#controls #leftActions .actionBtn{width:40px!important;height:40px!important;min-width:40px!important}#mission{top:102px!important}}
 @media(orientation:landscape){#mission{top:116px!important}}
+
+/* User-requested cockpit control refinements. */
+#controls .wheelwrap{width:clamp(150px,25vh,178px)!important;height:clamp(150px,25vh,178px)!important}
+#controls .wheel{width:100%!important;height:100%!important}
+#controls #leftActions{position:fixed!important;left:max(10px,env(safe-area-inset-left))!important;top:50%!important;transform:translateY(-50%)!important;display:flex!important;flex-direction:column!important;gap:10px!important;z-index:1300!important}
+#controls #leftActions .actionBtn{width:42px!important;height:42px!important;min-width:42px!important}
+#controls #leftActions .actionBtn svg{width:24px;height:24px}
+#controls #rightControls{gap:8px}
+#controls #pedals{gap:8px;align-items:flex-end}
+#controls .pedal-image{width:clamp(54px,9vw,72px)!important;height:clamp(76px,17vh,96px)!important;padding:4px!important;display:grid!important;place-items:center!important;overflow:hidden;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+#controls .pedal-image img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#controls .pedal-image:active,#controls .pedal-image.down{transform:translateY(3px)!important;filter:brightness(1.12)}
+#controls .gear-switch{display:flex;flex-direction:column;gap:3px;padding:4px;border:1px solid #ffffff55;border-radius:12px;background:#10283bed;box-shadow:0 3px 9px #0005}
+#controls .gear-switch button{width:38px;height:31px;padding:0;border:0;border-radius:7px;background:transparent;color:#dce6ec;font-size:15px;font-weight:900;touch-action:manipulation}
+#controls .gear-switch button.is-active{background:#f2bd42;color:#142938;box-shadow:inset 0 1px #fff8}
+#controls .gear-switch button[data-gear="R"].is-active{background:#ef766b;color:#24100e}
+@media(max-height:500px) and (orientation:landscape){
+ #controls .wheelwrap{width:clamp(130px,28vh,150px)!important;height:clamp(130px,28vh,150px)!important}
+ #controls #leftActions{gap:6px!important}
+ #controls #leftActions .actionBtn{width:38px!important;height:38px!important;min-width:38px!important}
+ #controls .pedal-image{height:64px!important;width:48px!important}
+ #controls .gear-switch button{width:32px;height:25px;font-size:13px}
+}
 </style><link rel="stylesheet" href="./src/ui/tokens.css"><link rel="stylesheet" href="./src/ui/components.css"><link rel="stylesheet" href="./src/ui/game-integration.css"><link rel="stylesheet" href="./src/ui/phase-2-navigation.css"><link rel="stylesheet" href="./src/ui/claude-menu-theme.css"><link rel="stylesheet" href="./src/ui/standalone-game-hud.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script><script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script></head><body class="ar-screen">
 <div id="rotateNotice" style="position:fixed;inset:0;z-index:100001;background:#10283b;color:#fff;align-items:center;justify-content:center;text-align:center;padding:28px;font-weight:800;font-size:20px"><div><div class="rotateIcon" style="font-size:44px;margin-bottom:14px">📱</div>ROTATE YOUR PHONE<br>TO LANDSCAPE<small style="display:block;font-size:12px;font-weight:500;color:#c0d1dc;margin-top:12px">Accra Rush is designed for landscape play</small></div></div>
 <div id="hud"><div class="chip ar-game-chip brand">ACCRA RUSH</div><div class="chip ar-game-chip">SPEED<b><span id="speed">0</span> km/h</b></div><div class="chip ar-game-chip">COINS<b id="coins">20</b></div></div><div id="mission" class="ar-game-mission">Follow the road · Keep right</div>
-<div id="controls"><div class="side" id="leftControls"><div class="wheelwrap" id="wheelArea"><img class="wheel" id="wheel" src="./assets/Steer2.png" alt="Steering wheel" draggable="false"></div></div><div id="leftActions" aria-label="Driving controls"><button class="actionBtn ar-game-action" id="cameraBtn" type="button" aria-label="Change camera" title="Camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.6-2h6.8L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="actionBtn ar-game-action" id="lightBtn" type="button" aria-label="Toggle headlights" title="Headlights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5a6 6 0 0 1 0 10H3z"/><path d="M14 7h7M15 12h8M14 17h7"/></svg></button><button class="actionBtn ar-game-action" id="hornBtn" type="button" aria-label="Horn" title="Horn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5H3Z"/><path d="M19 9a5 5 0 0 1 0 6M21 6a9 9 0 0 1 0 12"/></svg></button><button class="actionBtn ar-game-action" id="resetBtn" type="button" aria-label="Reset vehicle" title="Reset vehicle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 9a7 7 0 0 1 12-2l2 5M4 12l2 5a7 7 0 0 0 12-2"/></svg></button></div><div class="side" id="rightControls"><div id="rightActions"><button id="gear" class="ar-game-gear" aria-label="Select drive or reverse" title="Select drive or reverse">⇅</button></div><div id="pedals"><button class="pedal ar-game-pedal" id="brake" aria-label="Brake" title="Brake">▥</button><button class="pedal gas ar-game-pedal ar-game-pedal--gas" id="gas" aria-label="Accelerator" title="Accelerator">ACCEL</button></div></div></div><div id="toast"></div>
+<div id="controls"><div class="side" id="leftControls"><div class="wheelwrap" id="wheelArea"><img class="wheel" id="wheel" src="./assets/Steer2.png" alt="Steering wheel" draggable="false"></div></div><div id="leftActions" aria-label="Driving controls"><button class="actionBtn ar-game-action" id="cameraBtn" type="button" aria-label="Change camera" title="Camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.6-2h6.8L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="actionBtn ar-game-action" id="lightBtn" type="button" aria-label="Toggle headlights" title="Headlights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5a6 6 0 0 1 0 10H3z"/><path d="M14 7h7M15 12h8M14 17h7"/></svg></button><button class="actionBtn ar-game-action" id="hornBtn" type="button" aria-label="Horn" title="Horn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5H3Z"/><path d="M19 9a5 5 0 0 1 0 6M21 6a9 9 0 0 1 0 12"/></svg></button><button class="actionBtn ar-game-action" id="resetBtn" type="button" aria-label="Reset vehicle" title="Reset vehicle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 9a7 7 0 0 1 12-2l2 5M4 12l2 5a7 7 0 0 0 12-2"/></svg></button></div><div class="side" id="rightControls"><div id="rightActions"><div id="gearSwitch" class="gear-switch" role="group" aria-label="Transmission selector"><button type="button" data-gear="P" aria-label="Park">P</button><button type="button" data-gear="R" aria-label="Reverse">R</button><button type="button" data-gear="N" aria-label="Neutral">N</button><button type="button" data-gear="D" class="is-active" aria-label="Drive">D</button></div></div><div id="pedals"><button class="pedal ar-game-pedal pedal-image" id="brake" aria-label="Brake" title="Brake"><img src="./assets/Brake.png" alt=""></button><button class="pedal gas ar-game-pedal ar-game-pedal--gas pedal-image" id="gas" aria-label="Accelerator" title="Accelerator"><img src="./assets/Accelerator.png" alt=""></button></div></div></div><div id="toast"></div>
 <div id="startcover" class="ar-menu-cover">
   <img class="ar-menu-backdrop" src="./assets/vehicles/accrarush-main-menu.webp" alt="" aria-hidden="true">
   <section id="startcard" class="ar-panel ar-panel--spacious ar-stack ar-menu-card" aria-label="AccraRush navigation">
@@ -194,7 +217,7 @@ const steeringWheel=new THREE.Group();const steeringMaterial=mat(0x17191b,.35,.1
 const headlamps=[];for(const x of [-.43,.43]){const lamp=new THREE.SpotLight(0xfff1ce,0,68,Math.PI/7,.45,1.3);lamp.position.set(x,.57,-1.43);lamp.target.position.set(x,-.05,-28);player.add(lamp);player.add(lamp.target);headlamps.push(lamp);const lens=new THREE.Mesh(new THREE.BoxGeometry(.3,.15,.055),mat(0xfff4c8,.25));lens.position.set(x,.61,-1.43);player.add(lens);const glow=new THREE.PointLight(0xffe7a1,0,4);glow.position.set(x,.6,-1.5);player.add(glow);headlamps.push(glow)}
 const traffic=[];const sameReverseTraffic=new Set();const colors=[0xd94b40,0x287cb6,0xe4e4dc,0x3b4a54,0xe3a34b,0x4b9a66];
 let lightPhase=2,lightTime=0,redWarning=false;
-let speed=0,steer=0,steerTarget=0,lateralVelocity=0,gas=false,brake=false,reverse=false,active=false,coins=20,hitLock=0,collisionRecovery=0,driveDistance=0,last=performance.now(),wheelTouch=null,gasLevel=0,brakeLevel=0,throttleResponse=0,cameraMode=0,lightsOn=false,audioCtx=null,engineOsc=null,engineGain=null,hornOsc=null,hornGain=null;let roadRuntime=null,playerRouteDistance=0,playerLaneOffset=0,playerPose=null,networkLoading=false,lastStreetName=null;
+let speed=0,steer=0,steerTarget=0,lateralVelocity=0,gas=false,brake=false,reverse=false,gearState='D',active=false,coins=20,hitLock=0,collisionRecovery=0,driveDistance=0,last=performance.now(),wheelTouch=null,gasLevel=0,brakeLevel=0,throttleResponse=0,cameraMode=0,lightsOn=false,audioCtx=null,engineOsc=null,engineGain=null,hornOsc=null,hornGain=null;let roadRuntime=null,playerRouteDistance=0,playerLaneOffset=0,playerPose=null,networkLoading=false,lastStreetName=null;
 if(new URLSearchParams(location.search).has("debug"))window.AccraRushDebug={
  get scene(){return scene},get camera(){return camera},get player(){return player},
  get roadRuntime(){return roadRuntime},get playerPose(){return playerPose},
@@ -268,7 +291,7 @@ function applyRoadPose(vehicle,pose,lateralOffset=0){
  vehicle.rotation.y=-pose.headingRad;
 }
 function reset(){
- speed=0;steer=0;steerTarget=0;lateralVelocity=0;gas=false;brake=false;collisionRecovery=0;playerWheelSpin=0;
+ speed=0;steer=0;steerTarget=0;lateralVelocity=0;gas=false;brake=false;reverse=false;gearState='D';document.querySelectorAll('#gearSwitch [data-gear]').forEach(b=>b.classList.toggle('is-active',b.dataset.gear==='D'));collisionRecovery=0;playerWheelSpin=0;
  playerWheelNodes.forEach(node=>node.rotation.x=0);playerSteerNodes.forEach(node=>node.rotation.y=0);if(playerSteeringNode)playerSteeringNode.rotation.z=0;
  gasLevel=0;brakeLevel=0;throttleResponse=0;driveDistance=0;redWarning=false;reverse=false;
  playerRouteDistance=0;playerLaneOffset=0;lastStreetName=null;$('gear').setAttribute('aria-label','Drive gear selected');$('gear').title='Drive gear selected';
@@ -279,7 +302,7 @@ function reset(){
 }
 function bindHold(id,fn,levelSetter){const e=$(id);let heldPointer=null;const down=ev=>{ev.preventDefault();ev.stopPropagation();if(heldPointer!==null)return;heldPointer=ev.pointerId;e.classList.add('down');fn(true);levelSetter(1);try{e.setPointerCapture(ev.pointerId)}catch{}};const up=ev=>{if(ev&&heldPointer!==null&&ev.pointerId!==heldPointer)return;if(ev)ev.preventDefault();heldPointer=null;e.classList.remove('down');fn(false);levelSetter(0)};e.addEventListener('pointerdown',down);['pointerup','pointercancel','lostpointercapture'].forEach(n=>e.addEventListener(n,up));e.addEventListener('contextmenu',ev=>ev.preventDefault())}
 bindHold('gas',v=>gas=v,v=>gasLevel=v);bindHold('brake',v=>brake=v,v=>brakeLevel=v);
-$('gear').addEventListener('click',()=>{if(Math.abs(speed)>2){say('Brake to a near stop before changing gear');return}reverse=!reverse;$('gear').setAttribute('aria-label',reverse?'Reverse gear selected':'Drive gear selected');$('gear').title=reverse?'Reverse gear selected':'Drive gear selected';say(reverse?'Reverse selected — hold ACCEL':'Drive selected — hold ACCEL')});
+document.querySelectorAll('#gearSwitch [data-gear]').forEach(button=>button.addEventListener('click',()=>{const next=button.dataset.gear;if(Math.abs(speed)>2){say('Stop almost completely before shifting');return}gearState=next;reverse=next==='R';document.querySelectorAll('#gearSwitch [data-gear]').forEach(b=>b.classList.toggle('is-active',b===button));say(({P:'Park selected',R:'Reverse selected',N:'Neutral selected',D:'Drive selected'})[next])}));
 const cameraModes=[{name:'CHASE',x:0,y:5.6,z:10.5,lookZ:-18},{name:'CLOSE',x:0,y:3.5,z:6.8,lookZ:-16},{name:'DRIVER',x:0,y:1.22,z:.12,lookZ:-24}];
 const cameraAction=ev=>{ev.preventDefault();ev.stopPropagation();cameraMode=(cameraMode+1)%cameraModes.length;$('cameraBtn').setAttribute('aria-label','Camera: '+cameraModes[cameraMode].name);$('cameraBtn').title='Camera: '+cameraModes[cameraMode].name;say('Camera: '+cameraModes[cameraMode].name)};$('cameraBtn').addEventListener('pointerdown',cameraAction);
 const lightAction=ev=>{ev.preventDefault();ev.stopPropagation();lightsOn=!lightsOn;headlamps.forEach(l=>l.intensity=lightsOn?55:0);$('lightBtn').setAttribute('aria-label',lightsOn?'Headlights on':'Headlights off');$('lightBtn').title=lightsOn?'Headlights on':'Headlights off';$('lightBtn').classList.toggle('on',lightsOn);say(lightsOn?'Headlights on':'Headlights off')};$('lightBtn').addEventListener('pointerdown',lightAction);
@@ -302,13 +325,13 @@ function update(dt){
  lightTime+=dt;if(lightTime>7){lightTime=0;lightPhase=(lightPhase+1)%3}
  steer+=(steerTarget-steer)*Math.min(1,dt*(Math.abs(speed)>35?7.5:8.5));
  collisionRecovery=Math.max(0,collisionRecovery-dt);
- const requestedThrottle=gas&&!brake&&collisionRecovery<=0?1:0;
+ const requestedThrottle=gas&&!brake&&collisionRecovery<=0&&(gearState==='D'||gearState==='R')?1:0;
  throttleResponse+=(requestedThrottle-throttleResponse)*Math.min(1,dt*(requestedThrottle?2.4:3.2));
  const throttle=throttleResponse,accel=(reverse?16:18+Math.min(12,Math.abs(speed)*.12)*(playerVehicle.acceleration/72));
- if(throttle>0)speed+=(reverse?-1:1)*accel*throttle*dt;
+ if(throttle>0&&gearState!=='N'&&gearState!=='P')speed+=(reverse?-1:1)*accel*throttle*dt;
  if(Math.abs(speed)>.1){const drag=.006*Math.abs(speed)+.00016*speed*speed;speed-=Math.sign(speed)*drag*dt}
  if(brake&&Math.abs(speed)>.05){const decel=(reverse?42:Math.min(82,62+Math.abs(speed)*.12))*(playerVehicle.braking/70);speed-=Math.sign(speed)*decel*Math.max(.35,brakeLevel)*dt}
- speed=Math.max(reverse?-playerVehicle.maxReverseKmh:0,Math.min(reverse?0:playerVehicle.maxForwardKmh,speed));
+ speed=gearState==='R'?Math.max(-playerVehicle.maxReverseKmh,Math.min(0,speed)):gearState==='D'?Math.max(0,Math.min(playerVehicle.maxForwardKmh,speed)):Math.max(-playerVehicle.maxReverseKmh,Math.min(playerVehicle.maxForwardKmh,speed));
  const move=speed/3.6*dt;driveDistance+=Math.abs(move);
  // Player steering controls the vehicle heading directly. The road geometry does
  // not pull the car around bends; the driver must steer through every curve.
@@ -391,7 +414,7 @@ function update(dt){
  camera.lookAt(player.position.x+playerPose.forwardX*lookDistance,cm.name==='DRIVER'?1.15:1.35,player.position.z+playerPose.forwardZ*lookDistance);
  $('speed').textContent=Math.round(Math.abs(speed));
  $('mission').textContent=(reverse?'REVERSE GEAR':'DRIVE')+' · '+(window.AccraRushMenuConfig?.areaName||roadRuntime.areaId)+' · '+Math.round(driveDistance)+' m';
- window.AccraRushStandaloneHUD?.update({speed:Math.abs(speed),gear:reverse?'R':'D',tripDistance:driveDistance,coins,signal:2,signalDistance:0,headlightsOn:lightsOn,playerX:player.position.x,playerZ:player.position.z,playerForwardX:forwardX,playerForwardZ:forwardZ,playerHeading:player.rotation.y,reverse:reverse&&speed<0});
+ window.AccraRushStandaloneHUD?.update({speed:Math.abs(speed),gear:gearState,tripDistance:driveDistance,coins,signal:2,signalDistance:0,headlightsOn:lightsOn,playerX:player.position.x,playerZ:player.position.z,playerForwardX:forwardX,playerForwardZ:forwardZ,playerHeading:player.rotation.y,reverse:reverse&&speed<0});
 }
 function animate(now){requestAnimationFrame(animate);const elapsed=(now-last)/1000;const dt=Math.min(.033,Math.max(.001,elapsed||.016));last=now;if(active)update(dt);renderer.render(scene,camera)}requestAnimationFrame(animate);
 $('resetBtn').addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();reset();say('Game reset — traffic restored in both directions')});
@@ -421,7 +444,7 @@ $('start').addEventListener('click',async()=>{
  $('startcover').style.display='none';$('startcover').setAttribute('aria-hidden','true');startAudio();active=true;reset();
  $('start').disabled=false;networkLoading=false;
  window.AccraRushStandaloneHUD?.show();
- window.AccraRushStandaloneHUD?.update({speed:Math.abs(speed),gear:reverse?'R':'D',tripDistance:driveDistance,coins,signal:2,signalDistance:0,headlightsOn:lightsOn});
+ window.AccraRushStandaloneHUD?.update({speed:Math.abs(speed),gear:gearState,tripDistance:driveDistance,coins,signal:2,signalDistance:0,headlightsOn:lightsOn});
 });document.addEventListener('accrarush:show-menu',()=>{active=false;});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth>innerHeight?72:66;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
 })();
