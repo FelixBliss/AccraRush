@@ -45,10 +45,53 @@
  #controls .pedal-image{height:64px!important;width:48px!important}
  #controls .gear-switch button{width:32px;height:25px;font-size:13px}
 }
+
+/* Latest cockpit layout: four utility controls form a compact horizontal rail at the side. */
+#controls #leftActions{
+ position:fixed!important;left:max(12px,env(safe-area-inset-left))!important;top:50%!important;
+ transform:translateY(-50%)!important;display:flex!important;flex-direction:row!important;
+ align-items:center!important;gap:5px!important;z-index:1300!important;
+}
+#controls #leftActions .actionBtn{width:38px!important;height:38px!important;min-width:38px!important}
+#controls #leftActions .actionBtn svg{width:22px;height:22px}
+/* Larger pedal art; contain preserves every edge of both supplied PNGs. */
+#controls #pedals{display:flex!important;align-items:flex-end!important;gap:10px!important}
+#controls .pedal-image{width:clamp(76px,11vw,96px)!important;height:clamp(112px,24vh,138px)!important;padding:0!important;overflow:visible!important}
+#controls .pedal-image img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important}
+#controls #gas.pedal-image{width:clamp(84px,12vw,108px)!important;height:clamp(120px,27vh,150px)!important}
+#controls .gear-switch{
+ order:3;align-self:flex-end;display:flex!important;flex-direction:column!important;gap:4px!important;
+ padding:5px!important;border:1px solid #9da9b3!important;border-radius:9px!important;
+ background:linear-gradient(145deg,#343b42 0%,#11161b 48%,#4b535b 100%)!important;
+ box-shadow:inset 0 1px 2px #ffffff55,inset 0 -2px 3px #000b,0 4px 9px #0009!important;
+}
+#controls .gear-switch button{
+ width:42px!important;height:38px!important;border:1px solid #89939c!important;border-radius:5px!important;
+ background:linear-gradient(145deg,#555e67,#20262c 55%,#101418)!important;color:#e6edf2!important;
+ font-size:16px!important;font-weight:900!important;text-shadow:0 1px 2px #000!important;
+ box-shadow:inset 0 1px 1px #ffffff35,0 1px 2px #0009!important;
+}
+#controls .gear-switch button.is-active{
+ color:#111820!important;background:linear-gradient(145deg,#f2f4f5,#9ba6af 48%,#e2e6e9)!important;
+ border-color:#f4f6f7!important;text-shadow:0 1px #fff!important;
+ box-shadow:inset 0 1px 2px #fff,0 0 0 1px #626c75!important;
+}
+#controls .gear-switch button[data-gear="R"].is-active{
+ color:#fff!important;background:linear-gradient(145deg,#737d86,#252c33 55%,#11161b)!important;
+ border-color:#d0d6dc!important;text-shadow:0 1px 2px #000!important;
+}
+@media(max-height:500px) and (orientation:landscape){
+ #controls #leftActions{gap:3px!important}
+ #controls #leftActions .actionBtn{width:34px!important;height:34px!important;min-width:34px!important}
+ #controls .pedal-image{width:68px!important;height:94px!important}
+ #controls #gas.pedal-image{width:76px!important;height:104px!important}
+ #controls .gear-switch button{width:36px!important;height:31px!important}
+}
+
 </style><link rel="stylesheet" href="./src/ui/tokens.css"><link rel="stylesheet" href="./src/ui/components.css"><link rel="stylesheet" href="./src/ui/game-integration.css"><link rel="stylesheet" href="./src/ui/phase-2-navigation.css"><link rel="stylesheet" href="./src/ui/claude-menu-theme.css"><link rel="stylesheet" href="./src/ui/standalone-game-hud.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script><script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script></head><body class="ar-screen">
 <div id="rotateNotice" style="position:fixed;inset:0;z-index:100001;background:#10283b;color:#fff;align-items:center;justify-content:center;text-align:center;padding:28px;font-weight:800;font-size:20px"><div><div class="rotateIcon" style="font-size:44px;margin-bottom:14px">📱</div>ROTATE YOUR PHONE<br>TO LANDSCAPE<small style="display:block;font-size:12px;font-weight:500;color:#c0d1dc;margin-top:12px">Accra Rush is designed for landscape play</small></div></div>
 <div id="hud"><div class="chip ar-game-chip brand">ACCRA RUSH</div><div class="chip ar-game-chip">SPEED<b><span id="speed">0</span> km/h</b></div><div class="chip ar-game-chip">COINS<b id="coins">20</b></div></div><div id="mission" class="ar-game-mission">Follow the road · Keep right</div>
-<div id="controls"><div class="side" id="leftControls"><div class="wheelwrap" id="wheelArea"><img class="wheel" id="wheel" src="./assets/Steer2.png" alt="Steering wheel" draggable="false"></div></div><div id="leftActions" aria-label="Driving controls"><button class="actionBtn ar-game-action" id="cameraBtn" type="button" aria-label="Change camera" title="Camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.6-2h6.8L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="actionBtn ar-game-action" id="lightBtn" type="button" aria-label="Toggle headlights" title="Headlights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5a6 6 0 0 1 0 10H3z"/><path d="M14 7h7M15 12h8M14 17h7"/></svg></button><button class="actionBtn ar-game-action" id="hornBtn" type="button" aria-label="Horn" title="Horn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5H3Z"/><path d="M19 9a5 5 0 0 1 0 6M21 6a9 9 0 0 1 0 12"/></svg></button><button class="actionBtn ar-game-action" id="resetBtn" type="button" aria-label="Reset vehicle" title="Reset vehicle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 9a7 7 0 0 1 12-2l2 5M4 12l2 5a7 7 0 0 0 12-2"/></svg></button></div><div class="side" id="rightControls"><div id="rightActions"><div id="gearSwitch" class="gear-switch ar-game-gear" role="group" aria-label="Transmission selector"><button type="button" data-gear="P" aria-label="Park">P</button><button type="button" data-gear="R" aria-label="Reverse">R</button><button type="button" data-gear="N" aria-label="Neutral">N</button><button type="button" data-gear="D" class="is-active" aria-label="Drive">D</button></div></div><div id="pedals"><button class="pedal ar-game-pedal pedal-image" id="brake" aria-label="Brake" title="Brake"><img src="./assets/Brake.png" alt=""></button><button class="pedal gas ar-game-pedal ar-game-pedal--gas pedal-image" id="gas" aria-label="Accelerator" title="Accelerator"><img src="./assets/Accelerator.png" alt=""></button></div></div></div><div id="toast"></div>
+<div id="controls"><div class="side" id="leftControls"><div class="wheelwrap" id="wheelArea"><img class="wheel" id="wheel" src="./assets/Steer2.png" alt="Steering wheel" draggable="false"></div></div><div id="leftActions" aria-label="Driving controls"><button class="actionBtn ar-game-action" id="cameraBtn" type="button" aria-label="Change camera" title="Camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.6-2h6.8L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="actionBtn ar-game-action" id="lightBtn" type="button" aria-label="Toggle headlights" title="Headlights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5a6 6 0 0 1 0 10H3z"/><path d="M14 7h7M15 12h8M14 17h7"/></svg></button><button class="actionBtn ar-game-action" id="hornBtn" type="button" aria-label="Horn" title="Horn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5H3Z"/><path d="M19 9a5 5 0 0 1 0 6M21 6a9 9 0 0 1 0 12"/></svg></button><button class="actionBtn ar-game-action" id="resetBtn" type="button" aria-label="Reset vehicle" title="Reset vehicle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 9a7 7 0 0 1 12-2l2 5M4 12l2 5a7 7 0 0 0 12-2"/></svg></button></div><div class="side" id="rightControls"><div id="rightActions"></div><div id="pedals"><button class="pedal ar-game-pedal pedal-image" id="brake" aria-label="Brake" title="Brake"><img src="./assets/Brake.png" alt=""></button><button class="pedal gas ar-game-pedal ar-game-pedal--gas pedal-image" id="gas" aria-label="Accelerator" title="Accelerator"><img src="./assets/Accelerator.png" alt=""></button><div id="gearSwitch" class="gear-switch ar-game-gear" role="group" aria-label="Drive and reverse selector"><button type="button" data-gear="R" aria-label="Reverse">R</button><button type="button" data-gear="D" class="is-active" aria-label="Drive">D</button></div></div></div></div><div id="toast"></div>
 <div id="startcover" class="ar-menu-cover">
   <img class="ar-menu-backdrop" src="./assets/vehicles/accrarush-main-menu.webp" alt="" aria-hidden="true">
   <section id="startcard" class="ar-panel ar-panel--spacious ar-stack ar-menu-card" aria-label="AccraRush navigation">
