@@ -1,11 +1,132 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#10283b"><title>AccraRush — Accra Street Racing</title>
 <style>
-*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button,canvas,#hud,#mission,#controls,#rotateNotice{ -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8fc8e5;color:#fff;font-family:system-ui,sans-serif;touch-action:none}canvas{display:block;width:100%;height:100%}#hud{position:fixed;inset:10px 10px auto;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.chip{background:#10283bea;border:1px solid #ffffff25;border-radius:12px;padding:7px 11px;font-size:11px;box-shadow:0 3px 12px #0003}.chip b{display:block;font-size:16px}.brand{font-weight:900}.brand small{display:block;font-size:9px;color:#c0d1dc;font-weight:500}#mission{position:fixed;top:68px;left:50%;transform:translateX(-50%);padding:7px 12px;border-radius:11px;background:#10283bea;border:1px solid #ffffff20;text-align:center;font-size:10px;white-space:nowrap} #controls{position:fixed;inset:auto 0 max(12px,env(safe-area-inset-bottom));display:flex;align-items:end;justify-content:space-between;padding:0 18px;gap:14px;pointer-events:none}.side{display:flex;align-items:end;gap:10px;pointer-events:auto}#leftControls,#rightControls{display:flex;flex-direction:column;gap:8px;pointer-events:auto}#leftControls{flex-direction:row;align-items:center;gap:10px}#leftActions{display:flex;flex-direction:column;gap:7px;justify-content:center;align-items:stretch}#rightActions{display:flex;gap:9px;align-items:end;justify-content:center}#pedals{display:flex;gap:9px;align-items:end;justify-content:center}#controls .pedal{height:74px;width:58px}#controls .wheelwrap{width:112px;height:112px}#controls .wheel{width:104px;height:104px}#gear{min-width:72px}.pedal{width:66px;height:96px;border-radius:48% 48% 24% 24%;border:2px solid #ffffff80;color:#fff;font-weight:900;font-size:11px;background:linear-gradient(110deg,#dfe7ec,#8b9da9 48%,#dce5e9);color:#1b2d3b;box-shadow:inset 0 0 0 3px #ffffff42,0 5px 0 #536674;touch-action:none;transform:perspective(90px) rotateX(-8deg)}.pedal.gas{background:linear-gradient(110deg,#b4f5c4,#29a65a 50%,#16763b);color:#062e18}.pedal:active,.pedal.down{transform:perspective(90px) rotateX(-8deg) translateY(4px);box-shadow:inset 0 0 0 3px #ffffff42,0 1px 0 #536674}.wheelwrap{width:132px;height:132px;display:grid;place-items:center;pointer-events:auto;touch-action:none}.wheel{width:122px;height:122px;border:12px solid #1d2932;border-radius:50%;position:relative;background:#ffffff12;box-shadow:inset 0 0 0 3px #89949a,0 4px 12px #0005;touch-action:none}.wheel:before{content:"";position:absolute;left:calc(50% - 5px);top:0;width:10px;height:51%;background:#273944;border-radius:8px}.wheel:after{content:"";position:absolute;left:15%;right:15%;top:49%;height:9px;background:#273944;border-radius:8px}.hub{position:absolute;left:calc(50% - 15px);top:calc(50% - 15px);width:30px;height:30px;border-radius:50%;background:#e7b73e;border:4px solid #273944;z-index:2}#gear{height:42px;border:1px solid #ffffff66;border-radius:12px;background:#10283bed;color:white;padding:0 12px;font-weight:800}.actionBtn{height:38px;min-width:58px;border:1px solid #ffffff70;border-radius:11px;background:#10283bed;color:#fff;font-size:10px;font-weight:900;padding:0 8px;touch-action:none;user-select:none;-webkit-user-select:none} .actionBtn.on{background:#e6b83e;color:#182b37}#gear{min-width:68px;height:48px;border:2px solid #f2bd42;border-radius:13px;background:#f2bd42;color:#142938;font-size:14px;font-weight:1000;box-shadow:0 3px 0 #8d6820;touch-action:manipulation}#gear:active{transform:translateY(2px);box-shadow:0 1px 0 #8d6820}@media(max-width:720px){.actionBtn{min-width:36px;padding:0 5px;font-size:9px}}#toast{position:fixed;left:50%;bottom:160px;transform:translateX(-50%);background:#10283bef;border-radius:12px;padding:9px 13px;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#startcover{position:fixed;inset:0;background:linear-gradient(#092236b8,#092236ee);display:grid;place-items:center;padding:22px}#startcard{max-width:360px;text-align:center;background:#10283bf2;border:1px solid #ffffff2b;border-radius:24px;padding:24px;box-shadow:0 18px 50px #0005}#startcard h1{margin:6px 0;font-size:29px}#startcard p{font-size:13px;line-height:1.55;color:#d2e1e9}#start{border:0;border-radius:14px;background:#f2bd42;color:#172a37;font-weight:900;padding:14px 24px;font-size:14px}#note{font-size:10px;color:#aec3cf;margin-top:12px}@media(max-height:650px){#leftControls{gap:5px}#leftActions{gap:4px}.actionBtn{height:32px;min-width:52px;padding:0 4px;font-size:8px}.wheelwrap{width:88px!important;height:88px!important}.wheel{width:82px!important;height:82px!important;border-width:8px}.wheel:before{height:50%}.pedal{height:60px!important;width:52px!important}#controls{padding-bottom:2px;gap:8px}#leftControls,#rightControls{gap:5px}#leftActions,#rightActions,#pedals{gap:5px}}@keyframes rotatePhone{from{transform:rotate(0deg)}to{transform:rotate(90deg)}}.rotateIcon{display:inline-block;animation:rotatePhone 1.5s ease-in-out infinite alternate;transform-origin:center}@media(orientation:portrait){#rotateNotice{display:flex!important;z-index:100001!important}#hud,#mission,#controls,#toast,#startcover{visibility:hidden!important}}@media(orientation:landscape){#rotateNotice{display:none!important}#mission{top:58px;font-size:9px;padding:5px 9px}.chip{padding:5px 9px;font-size:10px}.chip b{font-size:14px}#controls{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom))}.wheelwrap{width:106px;height:106px}.wheel{width:98px;height:98px;border-width:9px}.wheel:before{height:50%}.pedal{height:68px!important;width:56px!important}#gear{height:42px;padding:0 10px}#toast{bottom:100px}#startcard{max-width:520px;padding:16px 24px}#startcard h1{font-size:25px}#startcard p{font-size:12px;margin:8px 0}}@media(orientation:portrait){#controls{display:none}#hud{opacity:.8}#mission{top:auto;bottom:18px;white-space:normal;max-width:90%;font-size:12px}#rotateNotice{z-index:99999}#startcover{z-index:100000}}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button,canvas,#hud,#mission,#controls,#rotateNotice{ -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8fc8e5;color:#fff;font-family:system-ui,sans-serif;touch-action:none}canvas{display:block;width:100%;height:100%}#hud{position:fixed;inset:10px 10px auto;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.chip{background:#10283bea;border:1px solid #ffffff25;border-radius:12px;padding:7px 11px;font-size:11px;box-shadow:0 3px 12px #0003}.chip b{display:block;font-size:16px}.brand{font-weight:900}.brand small{display:block;font-size:9px;color:#c0d1dc;font-weight:500}#mission{position:fixed;top:68px;left:50%;transform:translateX(-50%);padding:7px 12px;border-radius:11px;background:#10283bea;border:1px solid #ffffff20;text-align:center;font-size:10px;white-space:nowrap} #controls{position:fixed;inset:auto 0 max(12px,env(safe-area-inset-bottom));display:flex;align-items:end;justify-content:space-between;padding:0 18px;gap:14px;pointer-events:none}.side{display:flex;align-items:end;gap:10px;pointer-events:auto}#leftControls,#rightControls{display:flex;flex-direction:column;gap:8px;pointer-events:auto}#leftControls{flex-direction:row;align-items:center;gap:10px}#leftActions{display:flex;flex-direction:column;gap:7px;justify-content:center;align-items:stretch}#rightActions{display:flex;gap:9px;align-items:end;justify-content:center}#pedals{display:flex;gap:9px;align-items:end;justify-content:center}#controls .pedal{height:74px;width:58px}#controls .wheelwrap{width:148px;height:148px}#controls .wheel{width:140px;height:140px}#gear{min-width:72px}.pedal{width:66px;height:96px;border-radius:48% 48% 24% 24%;border:2px solid #ffffff80;color:#fff;font-weight:900;font-size:11px;background:linear-gradient(110deg,#dfe7ec,#8b9da9 48%,#dce5e9);color:#1b2d3b;box-shadow:inset 0 0 0 3px #ffffff42,0 5px 0 #536674;touch-action:none;transform:perspective(90px) rotateX(-8deg)}.pedal.gas{background:linear-gradient(110deg,#b4f5c4,#29a65a 50%,#16763b);color:#062e18}.pedal:active,.pedal.down{transform:perspective(90px) rotateX(-8deg) translateY(4px);box-shadow:inset 0 0 0 3px #ffffff42,0 1px 0 #536674}.wheelwrap{width:132px;height:132px;display:grid;place-items:center;pointer-events:auto;touch-action:none}.wheel{display:block;width:122px;height:122px;object-fit:contain;position:relative;flex:none;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;filter:contrast(1.04) saturate(1.03);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;transform-origin:center center}#gear{height:42px;border:1px solid #ffffff66;border-radius:12px;background:#10283bed;color:white;padding:0 12px;font-weight:800}.actionBtn{height:42px;width:44px;min-width:44px;display:grid;place-items:center;border:1px solid #ffffff70;border-radius:12px;background:#10283bed;color:#fff;font-size:21px;line-height:1;font-weight:900;padding:0;touch-action:none;user-select:none;-webkit-user-select:none} .actionBtn.on{background:#e6b83e;color:#182b37}#gear{width:48px;min-width:48px;height:48px;display:grid;place-items:center;border:2px solid #f2bd42;border-radius:13px;background:#f2bd42;color:#142938;font-size:25px;font-weight:1000;line-height:1;box-shadow:0 3px 0 #8d6820;touch-action:manipulation}#gear:active{transform:translateY(2px);box-shadow:0 1px 0 #8d6820}@media(max-width:720px){.actionBtn{width:42px;min-width:42px;padding:0;font-size:20px}}#toast{position:fixed;left:50%;bottom:160px;transform:translateX(-50%);background:#10283bef;border-radius:12px;padding:9px 13px;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#startcover{position:fixed;inset:0;background:linear-gradient(#092236b8,#092236ee);display:grid;place-items:center;padding:22px}#startcard{max-width:360px;text-align:center;background:#10283bf2;border:1px solid #ffffff2b;border-radius:24px;padding:24px;box-shadow:0 18px 50px #0005}#startcard h1{margin:6px 0;font-size:29px}#startcard p{font-size:13px;line-height:1.55;color:#d2e1e9}#start{border:0;border-radius:14px;background:#f2bd42;color:#172a37;font-weight:900;padding:14px 24px;font-size:14px}#note{font-size:10px;color:#aec3cf;margin-top:12px}@media(max-height:650px){#leftControls{gap:5px}#leftActions{gap:4px}.actionBtn{height:38px;width:42px;min-width:42px;padding:0;font-size:20px}.wheelwrap{width:124px!important;height:124px!important}.wheel{width:116px!important;height:116px!important;border-width:0}.pedal{height:60px!important;width:52px!important;font-size:22px!important}#controls{padding-bottom:2px;gap:8px}#leftControls,#rightControls{gap:5px}#leftActions,#rightActions,#pedals{gap:5px}}@keyframes rotatePhone{from{transform:rotate(0deg)}to{transform:rotate(90deg)}}.rotateIcon{display:inline-block;animation:rotatePhone 1.5s ease-in-out infinite alternate;transform-origin:center}@media(orientation:portrait){#rotateNotice{display:flex!important;z-index:100001!important}#hud,#mission,#controls,#toast,#startcover{visibility:hidden!important}}@media(orientation:landscape){#rotateNotice{display:none!important}#mission{top:58px;font-size:9px;padding:5px 9px}.chip{padding:5px 9px;font-size:10px}.chip b{font-size:14px}#controls{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom))}.wheelwrap{width:148px;height:148px}.wheel{width:140px;height:140px;border-width:0}.pedal{height:68px!important;width:56px!important;font-size:22px!important}#gear{height:42px;padding:0 10px}#toast{bottom:100px}#startcard{max-width:520px;padding:16px 24px}#startcard h1{font-size:25px}#startcard p{font-size:12px;margin:8px 0}}@media(orientation:portrait){#controls{display:none}#hud{opacity:.8}#mission{top:auto;bottom:18px;white-space:normal;max-width:90%;font-size:12px}#rotateNotice{z-index:99999}#startcover{z-index:100000}}
+
+/* Steering overlay: balanced 2x2 secondary-control cluster with full touch targets. */
+#controls .wheelwrap{position:relative!important;width:clamp(190px,34vh,230px)!important;height:clamp(190px,34vh,230px)!important;flex:none;display:grid;place-items:center;overflow:visible}
+#controls .wheel{display:block;width:100%!important;height:100%!important;object-fit:contain;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;filter:contrast(1.04) saturate(1.03);touch-action:none;transform-origin:center center}
+#controls .wheel::before,#controls .wheel::after{content:none!important;display:none!important}
+/* Camera and lamps sit above; horn and reset sit below. All four hit areas are equal. */
+#controls #leftActions{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:grid!important;grid-template-columns:repeat(2,44px);grid-template-rows:repeat(2,44px);gap:6px!important;place-content:center;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;z-index:4;pointer-events:auto}
+#controls #leftActions .actionBtn{display:grid!important;place-items:center;width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#f4f7f9!important;line-height:1;touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+#controls #leftActions .actionBtn:active,#controls #leftActions .actionBtn.on{background:transparent!important;box-shadow:none!important}
+#controls #leftActions .actionBtn svg{display:block;width:25px;height:25px;fill:none;stroke:#f4f7f9;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #071723);pointer-events:none}
+#controls #leftActions .actionBtn.on svg{stroke:#f2bd42}
+#controls #leftActions .actionBtn:focus-visible{outline:2px solid #f2bd42!important;outline-offset:-3px}
+@media(max-height:500px) and (orientation:landscape){#controls .wheelwrap{width:clamp(164px,37vh,190px)!important;height:clamp(164px,37vh,190px)!important}#controls #leftActions{grid-template-columns:repeat(2,40px);grid-template-rows:repeat(2,40px);gap:4px!important}#controls #leftActions .actionBtn{width:40px!important;height:40px!important;min-width:40px!important}#controls #leftActions .actionBtn svg{width:22px;height:22px}}
+
+/* Driving utility icons: transparent horizontal row directly beneath the top HUD. */
+#controls #leftActions{position:fixed!important;left:50%!important;top:58px!important;transform:translateX(-50%)!important;display:grid!important;grid-template-columns:repeat(4,44px);grid-template-rows:44px;gap:12px!important;place-content:center;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;z-index:30;pointer-events:auto}
+#controls #leftActions .actionBtn{width:44px!important;height:44px!important;min-width:44px!important}
+#mission{top:116px!important}
+@media(max-height:500px) and (orientation:landscape){#controls #leftActions{top:54px!important;grid-template-columns:repeat(4,40px);grid-template-rows:40px;gap:8px!important}#controls #leftActions .actionBtn{width:40px!important;height:40px!important;min-width:40px!important}#mission{top:102px!important}}
+@media(orientation:landscape){#mission{top:116px!important}}
+
+/* User-requested cockpit control refinements. */
+#controls .wheelwrap{width:clamp(150px,25vh,178px)!important;height:clamp(150px,25vh,178px)!important}
+#controls .wheel{width:100%!important;height:100%!important}
+#controls #leftActions{position:fixed!important;left:max(10px,env(safe-area-inset-left))!important;top:50%!important;transform:translateY(-50%)!important;display:flex!important;flex-direction:column!important;gap:10px!important;z-index:1300!important}
+#controls #leftActions .actionBtn{width:42px!important;height:42px!important;min-width:42px!important}
+#controls #leftActions .actionBtn svg{width:24px;height:24px}
+#controls #rightControls{gap:8px}
+#controls #pedals{gap:8px;align-items:flex-end}
+#controls .pedal-image{width:clamp(54px,9vw,72px)!important;height:clamp(76px,17vh,96px)!important;padding:4px!important;display:grid!important;place-items:center!important;overflow:hidden;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+#controls .pedal-image img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#controls .pedal-image:active,#controls .pedal-image.down{transform:translateY(3px)!important;filter:brightness(1.12)}
+#controls .gear-switch{display:flex;flex-direction:column;gap:3px;padding:4px;border:1px solid #ffffff55;border-radius:12px;background:#10283bed;box-shadow:0 3px 9px #0005}
+#controls .gear-switch button{width:38px;height:31px;padding:0;border:0;border-radius:7px;background:transparent;color:#dce6ec;font-size:15px;font-weight:900;touch-action:manipulation}
+#controls .gear-switch button.is-active{background:#f2bd42;color:#142938;box-shadow:inset 0 1px #fff8}
+#controls .gear-switch button[data-gear="R"].is-active{background:#ef766b;color:#24100e}
+@media(max-height:500px) and (orientation:landscape){
+ #controls .wheelwrap{width:clamp(130px,28vh,150px)!important;height:clamp(130px,28vh,150px)!important}
+ #controls #leftActions{gap:6px!important}
+ #controls #leftActions .actionBtn{width:38px!important;height:38px!important;min-width:38px!important}
+ #controls .pedal-image{height:64px!important;width:48px!important}
+ #controls .gear-switch button{width:32px;height:25px;font-size:13px}
+}
+
+/* Latest cockpit layout: four utility controls form a compact horizontal rail at the side. */
+#controls #leftActions{
+ position:fixed!important;left:max(12px,env(safe-area-inset-left))!important;top:50%!important;
+ transform:translateY(-50%)!important;display:flex!important;flex-direction:row!important;
+ align-items:center!important;gap:5px!important;z-index:1300!important;
+}
+#controls #leftActions .actionBtn{width:38px!important;height:38px!important;min-width:38px!important}
+#controls #leftActions .actionBtn svg{width:22px;height:22px}
+/* Larger pedal art; contain preserves every edge of both supplied PNGs. */
+#controls #pedals{display:flex!important;align-items:flex-end!important;gap:10px!important}
+#controls .pedal-image{width:clamp(76px,11vw,96px)!important;height:clamp(112px,24vh,138px)!important;padding:0!important;overflow:visible!important}
+#controls .pedal-image img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important}
+#controls #gas.pedal-image{width:clamp(84px,12vw,108px)!important;height:clamp(120px,27vh,150px)!important}
+#controls .gear-switch{
+ order:3;align-self:flex-end;display:flex!important;flex-direction:column!important;gap:4px!important;
+ padding:5px!important;border:1px solid #9da9b3!important;border-radius:9px!important;
+ background:linear-gradient(145deg,#343b42 0%,#11161b 48%,#4b535b 100%)!important;
+ box-shadow:inset 0 1px 2px #ffffff55,inset 0 -2px 3px #000b,0 4px 9px #0009!important;
+}
+#controls .gear-switch button{
+ width:42px!important;height:38px!important;border:1px solid #89939c!important;border-radius:5px!important;
+ background:linear-gradient(145deg,#555e67,#20262c 55%,#101418)!important;color:#e6edf2!important;
+ font-size:16px!important;font-weight:900!important;text-shadow:0 1px 2px #000!important;
+ box-shadow:inset 0 1px 1px #ffffff35,0 1px 2px #0009!important;
+}
+#controls .gear-switch button.is-active{
+ color:#111820!important;background:linear-gradient(145deg,#f2f4f5,#9ba6af 48%,#e2e6e9)!important;
+ border-color:#f4f6f7!important;text-shadow:0 1px #fff!important;
+ box-shadow:inset 0 1px 2px #fff,0 0 0 1px #626c75!important;
+}
+#controls .gear-switch button[data-gear="R"].is-active{
+ color:#fff!important;background:linear-gradient(145deg,#737d86,#252c33 55%,#11161b)!important;
+ border-color:#d0d6dc!important;text-shadow:0 1px 2px #000!important;
+}
+@media(max-height:500px) and (orientation:landscape){
+ #controls #leftActions{gap:3px!important}
+ #controls #leftActions .actionBtn{width:34px!important;height:34px!important;min-width:34px!important}
+ #controls .pedal-image{width:68px!important;height:94px!important}
+ #controls #gas.pedal-image{width:76px!important;height:104px!important}
+ #controls .gear-switch button{width:36px!important;height:31px!important}
+}
+
+
+/* Final requested layout: utility controls share the top instrument-panel line. */
+#controls #leftActions{
+ position:fixed!important;left:max(8px,env(safe-area-inset-left))!important;
+ top:max(8px,env(safe-area-inset-top))!important;right:auto!important;bottom:auto!important;
+ transform:none!important;display:flex!important;flex-direction:row!important;
+ flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;
+ gap:2px!important;width:auto!important;height:auto!important;z-index:1301!important;
+}
+#controls #leftActions .actionBtn{
+ width:32px!important;height:32px!important;min-width:32px!important;
+ display:grid!important;place-items:center!important;padding:0!important;
+}
+#controls #leftActions .actionBtn svg{width:19px!important;height:19px!important}
+/* Larger pedals for clearer, easier touch input; preserve the complete PNG artwork. */
+#controls #pedals{gap:6px!important;align-items:flex-end!important}
+#controls .pedal-image{
+ width:82px!important;height:112px!important;min-width:82px!important;flex:0 0 auto!important;
+ padding:0!important;overflow:visible!important;clip-path:none!important;
+ display:flex!important;align-items:flex-end!important;justify-content:center!important;
+}
+#controls #gas.pedal-image{width:88px!important;height:120px!important;min-width:88px!important}
+#controls .pedal-image img{
+ display:block!important;width:auto!important;height:100%!important;
+ max-width:100%!important;max-height:100%!important;object-fit:contain!important;
+ object-position:center bottom!important;overflow:visible!important;
+}
+@media(max-height:500px) and (orientation:landscape){
+ #controls #leftActions{top:max(5px,env(safe-area-inset-top))!important;gap:1px!important}
+ #controls #leftActions .actionBtn{width:29px!important;height:29px!important;min-width:29px!important}
+ #controls #leftActions .actionBtn svg{width:17px!important;height:17px!important}
+ #controls .pedal-image{width:72px!important;height:98px!important;min-width:72px!important}
+ #controls #gas.pedal-image{width:78px!important;height:106px!important;min-width:78px!important}
+}
+
 </style><link rel="stylesheet" href="./src/ui/tokens.css"><link rel="stylesheet" href="./src/ui/components.css"><link rel="stylesheet" href="./src/ui/game-integration.css"><link rel="stylesheet" href="./src/ui/phase-2-navigation.css"><link rel="stylesheet" href="./src/ui/claude-menu-theme.css"><link rel="stylesheet" href="./src/ui/standalone-game-hud.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script><script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script></head><body class="ar-screen">
 <div id="rotateNotice" style="position:fixed;inset:0;z-index:100001;background:#10283b;color:#fff;align-items:center;justify-content:center;text-align:center;padding:28px;font-weight:800;font-size:20px"><div><div class="rotateIcon" style="font-size:44px;margin-bottom:14px">📱</div>ROTATE YOUR PHONE<br>TO LANDSCAPE<small style="display:block;font-size:12px;font-weight:500;color:#c0d1dc;margin-top:12px">Accra Rush is designed for landscape play</small></div></div>
 <div id="hud"><div class="chip ar-game-chip brand">ACCRA RUSH</div><div class="chip ar-game-chip">SPEED<b><span id="speed">0</span> km/h</b></div><div class="chip ar-game-chip">COINS<b id="coins">20</b></div></div><div id="mission" class="ar-game-mission">Follow the road · Keep right</div>
-<div id="controls"><div class="side" id="leftControls"><div id="leftActions"><button class="actionBtn ar-game-action" id="cameraBtn">CAM</button><button class="actionBtn ar-game-action" id="lightBtn">LIGHTS OFF</button><button class="actionBtn ar-game-action" id="hornBtn">HORN</button><button class="actionBtn ar-game-action" id="resetBtn">RESET</button></div><div class="wheelwrap" id="wheelArea"><div class="wheel" id="wheel"><div class="hub"></div></div></div></div><div class="side" id="rightControls"><div id="rightActions"><button id="gear" class="ar-game-gear">GEAR: D</button></div><div id="pedals"><button class="pedal ar-game-pedal" id="brake">BRAKE</button><button class="pedal gas ar-game-pedal ar-game-pedal--gas" id="gas">ACCEL</button></div></div></div><div id="toast"></div>
+<div id="controls"><div class="side" id="leftControls"><div class="wheelwrap" id="wheelArea"><img class="wheel" id="wheel" src="./assets/Steer2.png" alt="Steering wheel" draggable="false"></div></div><div id="leftActions" aria-label="Driving controls"><button class="actionBtn ar-game-action" id="cameraBtn" type="button" aria-label="Change camera" title="Camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.6-2h6.8L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="actionBtn ar-game-action" id="lightBtn" type="button" aria-label="Toggle headlights" title="Headlights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5a6 6 0 0 1 0 10H3z"/><path d="M14 7h7M15 12h8M14 17h7"/></svg></button><button class="actionBtn ar-game-action" id="hornBtn" type="button" aria-label="Horn" title="Horn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5H3Z"/><path d="M19 9a5 5 0 0 1 0 6M21 6a9 9 0 0 1 0 12"/></svg></button><button class="actionBtn ar-game-action" id="resetBtn" type="button" aria-label="Reset vehicle" title="Reset vehicle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 9a7 7 0 0 1 12-2l2 5M4 12l2 5a7 7 0 0 0 12-2"/></svg></button></div><div class="side" id="rightControls"><div id="rightActions"></div><div id="pedals"><button class="pedal ar-game-pedal pedal-image" id="brake" aria-label="Brake" title="Brake"><img src="./assets/Brake.png" alt=""></button><button class="pedal gas ar-game-pedal ar-game-pedal--gas pedal-image" id="gas" aria-label="Accelerator" title="Accelerator"><img src="./assets/Accelerator.png" alt=""></button><div id="gearSwitch" class="gear-switch ar-game-gear" role="group" aria-label="Drive and reverse selector"><button type="button" data-gear="R" aria-label="Reverse">R</button><button type="button" data-gear="D" class="is-active" aria-label="Drive">D</button></div></div></div></div><div id="toast"></div>
 <div id="startcover" class="ar-menu-cover">
   <img class="ar-menu-backdrop" src="./assets/vehicles/accrarush-main-menu.webp" alt="" aria-hidden="true">
   <section id="startcard" class="ar-panel ar-panel--spacious ar-stack ar-menu-card" aria-label="AccraRush navigation">
@@ -174,7 +295,7 @@ const steeringWheel=new THREE.Group();const steeringMaterial=mat(0x17191b,.35,.1
 const headlamps=[];for(const x of [-.43,.43]){const lamp=new THREE.SpotLight(0xfff1ce,0,68,Math.PI/7,.45,1.3);lamp.position.set(x,.57,-1.43);lamp.target.position.set(x,-.05,-28);player.add(lamp);player.add(lamp.target);headlamps.push(lamp);const lens=new THREE.Mesh(new THREE.BoxGeometry(.3,.15,.055),mat(0xfff4c8,.25));lens.position.set(x,.61,-1.43);player.add(lens);const glow=new THREE.PointLight(0xffe7a1,0,4);glow.position.set(x,.6,-1.5);player.add(glow);headlamps.push(glow)}
 const traffic=[];const sameReverseTraffic=new Set();const colors=[0xd94b40,0x287cb6,0xe4e4dc,0x3b4a54,0xe3a34b,0x4b9a66];
 let lightPhase=2,lightTime=0,redWarning=false;
-let speed=0,steer=0,steerTarget=0,lateralVelocity=0,gas=false,brake=false,reverse=false,active=false,coins=20,hitLock=0,collisionRecovery=0,driveDistance=0,last=performance.now(),wheelTouch=null,gasLevel=0,brakeLevel=0,throttleResponse=0,cameraMode=0,lightsOn=false,audioCtx=null,engineOsc=null,engineGain=null,hornOsc=null,hornGain=null;let roadRuntime=null,playerRouteDistance=0,playerLaneOffset=0,playerPose=null,networkLoading=false,lastStreetName=null;
+let speed=0,steer=0,steerTarget=0,lateralVelocity=0,gas=false,brake=false,reverse=false,gearState='D',active=false,coins=20,hitLock=0,collisionRecovery=0,driveDistance=0,last=performance.now(),wheelTouch=null,gasLevel=0,brakeLevel=0,throttleResponse=0,cameraMode=0,lightsOn=false,audioCtx=null,engineOsc=null,engineGain=null,hornOsc=null,hornGain=null;let roadRuntime=null,playerRouteDistance=0,playerLaneOffset=0,playerPose=null,networkLoading=false,lastStreetName=null;
 if(new URLSearchParams(location.search).has("debug"))window.AccraRushDebug={
  get scene(){return scene},get camera(){return camera},get player(){return player},
  get roadRuntime(){return roadRuntime},get playerPose(){return playerPose},
@@ -248,10 +369,10 @@ function applyRoadPose(vehicle,pose,lateralOffset=0){
  vehicle.rotation.y=-pose.headingRad;
 }
 function reset(){
- speed=0;steer=0;steerTarget=0;lateralVelocity=0;gas=false;brake=false;collisionRecovery=0;playerWheelSpin=0;
+ speed=0;steer=0;steerTarget=0;lateralVelocity=0;gas=false;brake=false;reverse=false;gearState='D';document.querySelectorAll('#gearSwitch [data-gear]').forEach(b=>b.classList.toggle('is-active',b.dataset.gear==='D'));collisionRecovery=0;playerWheelSpin=0;
  playerWheelNodes.forEach(node=>node.rotation.x=0);playerSteerNodes.forEach(node=>node.rotation.y=0);if(playerSteeringNode)playerSteeringNode.rotation.z=0;
  gasLevel=0;brakeLevel=0;throttleResponse=0;driveDistance=0;redWarning=false;reverse=false;
- playerRouteDistance=0;playerLaneOffset=0;lastStreetName=null;$('gear').textContent='GEAR: D';
+ playerRouteDistance=0;playerLaneOffset=0;lastStreetName=null;document.querySelectorAll('#gearSwitch [data-gear]').forEach(b=>b.classList.toggle('is-active',b.dataset.gear==='D'));
  if(roadRuntime){playerPose=roadRuntime.sample(roadRuntime.playerRoute,playerRouteDistance);applyRoadPose(player,playerPose,roadLaneOffset(playerPose));}
  coins=20;$('coins').textContent=coins;
  traffic.forEach((o,index)=>{const u=o.userData;u.progress=u.initialProgress??0;u.speed=u.cruiseSpeed;u.collisionCooldown=0;u.lateralOffset=0;u.targetLateralOffset=0;u.overtaking=false;u.pose=roadRuntime.sample(u.route,u.progress);const count=routeLaneCount(u.pose);u.laneIndex=count>1?index%Math.min(2,count):0;applyRoadPose(o,u.pose,roadLaneOffset(u.pose,u.laneIndex));});
@@ -259,10 +380,10 @@ function reset(){
 }
 function bindHold(id,fn,levelSetter){const e=$(id);let heldPointer=null;const down=ev=>{ev.preventDefault();ev.stopPropagation();if(heldPointer!==null)return;heldPointer=ev.pointerId;e.classList.add('down');fn(true);levelSetter(1);try{e.setPointerCapture(ev.pointerId)}catch{}};const up=ev=>{if(ev&&heldPointer!==null&&ev.pointerId!==heldPointer)return;if(ev)ev.preventDefault();heldPointer=null;e.classList.remove('down');fn(false);levelSetter(0)};e.addEventListener('pointerdown',down);['pointerup','pointercancel','lostpointercapture'].forEach(n=>e.addEventListener(n,up));e.addEventListener('contextmenu',ev=>ev.preventDefault())}
 bindHold('gas',v=>gas=v,v=>gasLevel=v);bindHold('brake',v=>brake=v,v=>brakeLevel=v);
-$('gear').addEventListener('click',()=>{if(Math.abs(speed)>2){say('Brake to a near stop before changing gear');return}reverse=!reverse;$('gear').textContent=reverse?'GEAR: R':'GEAR: D';say(reverse?'Reverse selected — hold ACCEL':'Drive selected — hold ACCEL')});
+document.querySelectorAll('#gearSwitch [data-gear]').forEach(button=>button.addEventListener('click',()=>{const next=button.dataset.gear;if(Math.abs(speed)>2){say('Stop almost completely before shifting');return}gearState=next;reverse=next==='R';document.querySelectorAll('#gearSwitch [data-gear]').forEach(b=>b.classList.toggle('is-active',b===button));say(({P:'Park selected',R:'Reverse selected',N:'Neutral selected',D:'Drive selected'})[next])}));
 const cameraModes=[{name:'CHASE',x:0,y:5.6,z:10.5,lookZ:-18},{name:'CLOSE',x:0,y:3.5,z:6.8,lookZ:-16},{name:'DRIVER',x:0,y:1.22,z:.12,lookZ:-24}];
-const cameraAction=ev=>{ev.preventDefault();ev.stopPropagation();cameraMode=(cameraMode+1)%cameraModes.length;$('cameraBtn').textContent=cameraModes[cameraMode].name;say('Camera: '+cameraModes[cameraMode].name)};$('cameraBtn').addEventListener('pointerdown',cameraAction);
-const lightAction=ev=>{ev.preventDefault();ev.stopPropagation();lightsOn=!lightsOn;headlamps.forEach(l=>l.intensity=lightsOn?55:0);$('lightBtn').textContent=lightsOn?'LIGHTS ON':'LIGHTS OFF';$('lightBtn').classList.toggle('on',lightsOn);say(lightsOn?'Headlights on':'Headlights off')};$('lightBtn').addEventListener('pointerdown',lightAction);
+const cameraAction=ev=>{ev.preventDefault();ev.stopPropagation();cameraMode=(cameraMode+1)%cameraModes.length;$('cameraBtn').setAttribute('aria-label','Camera: '+cameraModes[cameraMode].name);$('cameraBtn').title='Camera: '+cameraModes[cameraMode].name;say('Camera: '+cameraModes[cameraMode].name)};$('cameraBtn').addEventListener('pointerdown',cameraAction);
+const lightAction=ev=>{ev.preventDefault();ev.stopPropagation();lightsOn=!lightsOn;headlamps.forEach(l=>l.intensity=lightsOn?55:0);$('lightBtn').setAttribute('aria-label',lightsOn?'Headlights on':'Headlights off');$('lightBtn').title=lightsOn?'Headlights on':'Headlights off';$('lightBtn').classList.toggle('on',lightsOn);say(lightsOn?'Headlights on':'Headlights off')};$('lightBtn').addEventListener('pointerdown',lightAction);
 function startAudio(){if(window.AccraRushSettings&&window.AccraRushSettings.engineSound===false)return;if(audioCtx){if(audioCtx.state==='suspended')audioCtx.resume();return}const AC=window.AudioContext||window.webkitAudioContext;if(!AC){say('Audio is not supported in this browser');return}audioCtx=new AC();engineOsc=audioCtx.createOscillator();engineOsc.type='sawtooth';engineOsc.frequency.value=55;const engineFilter=audioCtx.createBiquadFilter();engineFilter.type='lowpass';engineFilter.frequency.value=420;engineGain=audioCtx.createGain();engineGain.gain.value=.018;engineOsc.connect(engineFilter);engineFilter.connect(engineGain);engineGain.connect(audioCtx.destination);engineOsc.start()}
 function playHorn(){if(window.AccraRushSettings&&window.AccraRushSettings.engineSound===false)return;if(!audioCtx){startAudio()}if(!audioCtx)return;if(audioCtx.state==='suspended')audioCtx.resume();if(hornOsc){try{hornOsc.stop()}catch{}hornOsc=null}hornOsc=audioCtx.createOscillator();hornOsc.type='sawtooth';hornOsc.frequency.setValueAtTime(390,audioCtx.currentTime);hornOsc.frequency.setValueAtTime(330,audioCtx.currentTime+.12);hornGain=audioCtx.createGain();hornGain.gain.setValueAtTime(.0001,audioCtx.currentTime);hornGain.gain.exponentialRampToValueAtTime(.16,audioCtx.currentTime+.025);hornGain.gain.setTargetAtTime(.0001,audioCtx.currentTime+.28,.08);hornOsc.connect(hornGain);hornGain.connect(audioCtx.destination);hornOsc.start();hornOsc.stop(audioCtx.currentTime+.65)}
 $('hornBtn').addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();playHorn()});
@@ -282,13 +403,13 @@ function update(dt){
  lightTime+=dt;if(lightTime>7){lightTime=0;lightPhase=(lightPhase+1)%3}
  steer+=(steerTarget-steer)*Math.min(1,dt*(Math.abs(speed)>35?7.5:8.5));
  collisionRecovery=Math.max(0,collisionRecovery-dt);
- const requestedThrottle=gas&&!brake&&collisionRecovery<=0?1:0;
+ const requestedThrottle=gas&&!brake&&collisionRecovery<=0&&(gearState==='D'||gearState==='R')?1:0;
  throttleResponse+=(requestedThrottle-throttleResponse)*Math.min(1,dt*(requestedThrottle?2.4:3.2));
  const throttle=throttleResponse,accel=(reverse?16:18+Math.min(12,Math.abs(speed)*.12)*(playerVehicle.acceleration/72));
- if(throttle>0)speed+=(reverse?-1:1)*accel*throttle*dt;
+ if(throttle>0&&gearState!=='N'&&gearState!=='P')speed+=(reverse?-1:1)*accel*throttle*dt;
  if(Math.abs(speed)>.1){const drag=.006*Math.abs(speed)+.00016*speed*speed;speed-=Math.sign(speed)*drag*dt}
  if(brake&&Math.abs(speed)>.05){const decel=(reverse?42:Math.min(82,62+Math.abs(speed)*.12))*(playerVehicle.braking/70);speed-=Math.sign(speed)*decel*Math.max(.35,brakeLevel)*dt}
- speed=Math.max(reverse?-playerVehicle.maxReverseKmh:0,Math.min(reverse?0:playerVehicle.maxForwardKmh,speed));
+ speed=gearState==='R'?Math.max(-playerVehicle.maxReverseKmh,Math.min(0,speed)):gearState==='D'?Math.max(0,Math.min(playerVehicle.maxForwardKmh,speed)):Math.max(-playerVehicle.maxReverseKmh,Math.min(playerVehicle.maxForwardKmh,speed));
  const move=speed/3.6*dt;driveDistance+=Math.abs(move);
  // Player steering controls the vehicle heading directly. The road geometry does
  // not pull the car around bends; the driver must steer through every curve.
@@ -371,7 +492,7 @@ function update(dt){
  camera.lookAt(player.position.x+playerPose.forwardX*lookDistance,cm.name==='DRIVER'?1.15:1.35,player.position.z+playerPose.forwardZ*lookDistance);
  $('speed').textContent=Math.round(Math.abs(speed));
  $('mission').textContent=(reverse?'REVERSE GEAR':'DRIVE')+' · '+(window.AccraRushMenuConfig?.areaName||roadRuntime.areaId)+' · '+Math.round(driveDistance)+' m';
- window.AccraRushStandaloneHUD?.update({speed:Math.abs(speed),gear:reverse?'R':'D',tripDistance:driveDistance,coins,signal:2,signalDistance:0,headlightsOn:lightsOn,playerX:player.position.x,playerZ:player.position.z,playerForwardX:forwardX,playerForwardZ:forwardZ,playerHeading:player.rotation.y,reverse:reverse&&speed<0});
+ window.AccraRushStandaloneHUD?.update({speed:Math.abs(speed),gear:gearState,tripDistance:driveDistance,coins,signal:2,signalDistance:0,headlightsOn:lightsOn,playerX:player.position.x,playerZ:player.position.z,playerForwardX:forwardX,playerForwardZ:forwardZ,playerHeading:player.rotation.y,reverse:reverse&&speed<0});
 }
 function animate(now){requestAnimationFrame(animate);const elapsed=(now-last)/1000;const dt=Math.min(.033,Math.max(.001,elapsed||.016));last=now;if(active)update(dt);renderer.render(scene,camera)}requestAnimationFrame(animate);
 $('resetBtn').addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();reset();say('Game reset — traffic restored in both directions')});
@@ -401,7 +522,7 @@ $('start').addEventListener('click',async()=>{
  $('startcover').style.display='none';$('startcover').setAttribute('aria-hidden','true');startAudio();active=true;reset();
  $('start').disabled=false;networkLoading=false;
  window.AccraRushStandaloneHUD?.show();
- window.AccraRushStandaloneHUD?.update({speed:Math.abs(speed),gear:reverse?'R':'D',tripDistance:driveDistance,coins,signal:2,signalDistance:0,headlightsOn:lightsOn});
+ window.AccraRushStandaloneHUD?.update({speed:Math.abs(speed),gear:gearState,tripDistance:driveDistance,coins,signal:2,signalDistance:0,headlightsOn:lightsOn});
 });document.addEventListener('accrarush:show-menu',()=>{active=false;});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth>innerHeight?72:66;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
 })();
