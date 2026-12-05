@@ -26,7 +26,7 @@ test('speed, gear, distance, coins and traffic signal are connected to live game
   assert.match(html, /src="\.\/assets\/Accelerator\.png"/);
   assert.match(html, /src="\.\/assets\/Brake\.png"/);
   assert.match(html, /object-fit:contain!important/);
-  assert.match(html, /linear-gradient\\(145deg,#343b42/);
+  assert.match(html, /linear-gradient\(145deg,#343b42/);
   assert.match(html, /flex-direction:row!important/);
   assert.match(js, /d\.speed/);
   assert.match(js, /d\.tripDistance/);
