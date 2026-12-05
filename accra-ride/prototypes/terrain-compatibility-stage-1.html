@@ -14,7 +14,7 @@ h1{font-size:16px;margin:0 0 8px}#status{font-size:13px;font-weight:700;color:#f
 <script type="importmap">
 {"imports":{
  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
- "three-map-terrain":"https://cdn.jsdelivr.net/npm/three-map-terrain@3.5.4/+esm"
+ "three-map-terrain":"https://cdn.jsdelivr.net/npm/three-map-terrain@3.5.4/dist/index.mjs"
 }}
 </script>
 </head>
@@ -57,13 +57,11 @@ const elevationFixture = async () => {
   const width=256, height=256, data=new Uint8Array(width*height*4);
   for(let row=0;row<height;row++) for(let col=0;col<width;col++){
     const metres=100 + 12*(col/(width-1)) + 8*(row/(height-1));
-    const whole=Math.floor(metres), fraction=Math.round((metres-whole)*256);
-    const i=(row*width+col)*4;
-    data[i]=128; data[i+1]=whole-128*256+32768-128*256; // overwritten below with exact Terrarium channels
     const encoded=metres+32768;
+    const i=(row*width+col)*4;
     data[i]=Math.floor(encoded/256);
     data[i+1]=Math.floor(encoded%256);
-    data[i+2]=fraction;
+    data[i+2]=Math.min(255,Math.round((encoded-Math.floor(encoded))*256));
     data[i+3]=255;
   }
   return {width,height,data};
