@@ -20,11 +20,11 @@ test('legacy top readouts are hidden and the replacement cluster is top-centred'
 
 test('speed, gear, distance, coins and traffic signal are connected to live game state', () => {
   assert.match(html, /AccraRushStandaloneHUD\?\.update\(\{speed:Math\.abs\(speed\),gear:gearState,tripDistance:driveDistance,coins,signal:2,signalDistance:0/);
-  assert.match(html, /aria-label="Drive and reverse selector"[\\s\\S]*data-gear="R"[\\s\\S]*data-gear="D"/);
+  assert.match(html, /aria-label="Drive and reverse selector"[\s\S]*data-gear="R"[\s\S]*data-gear="D"/);
   assert.doesNotMatch(html, /data-gear="P"|data-gear="N"/);
-  assert.match(html, /id="pedals"[\\s\\S]*id="gas"[\\s\\S]*id="gearSwitch"/);
-  assert.match(html, /src="\\.\\/assets\\/Accelerator\\.png"/);
-  assert.match(html, /src="\\.\\/assets\\/Brake\\.png"/);
+  assert.match(html, /id="pedals"[\s\S]*id="gas"[\s\S]*id="gearSwitch"/);
+  assert.match(html, /src="\.\/assets\/Accelerator\.png"/);
+  assert.match(html, /src="\.\/assets\/Brake\.png"/);
   assert.match(html, /object-fit:contain!important/);
   assert.match(html, /linear-gradient\\(145deg,#343b42/);
   assert.match(html, /flex-direction:row!important/);
