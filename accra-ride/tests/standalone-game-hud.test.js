@@ -50,3 +50,10 @@ test('minimap initialization supplies a defined world-forward vector and cannot 
   assert.match(js, /drawMinimap\(start\.x,start\.z,dx,end\.z-start\.z,0\)/);
   assert.doesNotMatch(js, /drawMinimap\(start\.x,start\.z,dx,dz\)/);
 });
+
+test('steering sensitivity and yaw response reduce progressively at high speed', () => {
+  assert.match(html, /speedSteerScale=1\+Math\.min\(1,Math\.abs\(speed\)\/100\)\*\.7/);
+  assert.match(html, /steerTarget\+dx\/\(85\*speedSteerScale\)/);
+  assert.match(html, /highSpeedSteerScale=1\/\(1\+speedKmh\*\.025\)/);
+  assert.match(html, /steer\*\.34\*highSpeedSteerScale/);
+});
