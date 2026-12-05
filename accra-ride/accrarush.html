@@ -413,7 +413,7 @@ function update(dt){
  const move=speed/3.6*dt;driveDistance+=Math.abs(move);
  // Player steering controls the vehicle heading directly. The road geometry does
  // not pull the car around bends; the driver must steer through every curve.
- player.rotation.y-=steer*(.34+Math.min(100,Math.abs(speed))*.012)*(playerVehicle.handling/78)*dt*(reverse?-1:1);
+ const speedKmh=Math.abs(speed),highSpeedSteerScale=1-Math.min(.22,speedKmh*.0022);player.rotation.y-=steer*(.34+Math.min(100,speedKmh)*.012)*(playerVehicle.handling/78)*highSpeedSteerScale*dt*(reverse?-1:1);
  player.position.x+=-Math.sin(player.rotation.y)*move;
  player.position.z+=-Math.cos(player.rotation.y)*move;
  const forwardX=-Math.sin(player.rotation.y),forwardZ=-Math.cos(player.rotation.y);
