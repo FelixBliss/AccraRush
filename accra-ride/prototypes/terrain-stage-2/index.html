@@ -86,7 +86,7 @@ try {
   const manifestResponse = await fetch('./data/terrain-stage-2/manifest.json');
   if (!manifestResponse.ok) throw new Error('Processed DEM manifest missing. Run the Stage 2 preprocessing script first.');
   const manifest = await manifestResponse.json();
-  status.textContent = `Loaded ${map.placedTiles?.().length ?? Object.keys(map.tileCache).length} real elevation tile(s).`;
+  status.textContent = `Loaded ${Object.keys(map.tileCache).length} real elevation tile(s).`;
   detail.textContent = `Source: ${manifest.source.product}; ${manifest.processing.target_crs}; zoom ${manifest.processing.zoom}; vertical exaggeration 1.0×. This is a DSM, not surveyed road height.`;
   document.querySelector('#credits').textContent = map.attributions.join(' · ');
 } catch (error) {
