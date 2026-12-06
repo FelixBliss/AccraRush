@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a small XYZ Terrarium tile set from a Copernicus GLO-30 GeoTIFF.
 
-Dependencies: rasterio, numpy, mercantile, Pillow.
+Dependencies: rasterio, numpy, Pillow.
 The input GeoTIFF is deliberately kept outside the browser bundle.
 """
 from __future__ import annotations
@@ -9,9 +9,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 
-import mercantile
 import numpy as np
 import rasterio
 from PIL import Image
@@ -22,6 +22,35 @@ from datetime import datetime, timezone
 
 DEFAULT_BOUNDS = (-0.2510, 5.5580, -0.1380, 5.6745)  # west, south, east, north; route buffer
 TILE_SIZE = 256
+WEB_MERCATOR_HALF_WORLD = 20037508.342789244
+
+
+def lon_to_tile_x(lon: float, zoom: int) -> float:
+    return (lon + 180.0) / 360.0 * (2 ** zoom)
+
+
+def lat_to_tile_y(lat: float, zoom: int) -> float:
+    radians = math.radians(lat)
+    return (1.0 - math.asinh(math.tan(radians)) / math.pi) * 0.5 * (2 ** zoom)
+
+
+def xyz_tile_bounds(x: int, y: int, zoom: int):
+    span = (2.0 * WEB_MERCATOR_HALF_WORLD) / (2 ** zoom)
+    left = -WEB_MERCATOR_HALF_WORLD + x * span
+    right = left + span
+    top = WEB_MERCATOR_HALF_WORLD - y * span
+    bottom = top - span
+    return left, bottom, right, top
+
+
+def xyz_tiles(bounds, zoom: int):
+    west, south, east, north = bounds
+    n = 2 ** zoom
+    x0 = max(0, min(n - 1, math.floor(lon_to_tile_x(west, zoom))))
+    x1 = max(0, min(n - 1, math.floor(lon_to_tile_x(math.nextafter(east, -math.inf), zoom))))
+    y0 = max(0, min(n - 1, math.floor(lat_to_tile_y(north, zoom))))
+    y1 = max(0, min(n - 1, math.floor(lat_to_tile_y(math.nextafter(south, math.inf), zoom))))
+    return [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]
 
 
 def sha256(path: Path) -> str:
@@ -78,13 +107,13 @@ def main() -> None:
         if source_unit not in (None, "m", "metre", "meter", "metres", "meters"):
             raise SystemExit(f"Unexpected vertical unit {source_unit!r}; convert explicitly first")
 
-        tiles = list(mercantile.tiles(west, south, east, north, [args.zoom]))
+        tiles = xyz_tiles((west, south, east, north), args.zoom)
         if not tiles:
             raise SystemExit("No XYZ tiles intersect the requested bounds")
 
-        for tile in tiles:
-            bounds = mercantile.xy_bounds(tile)
-            dst_transform = from_bounds(bounds.left, bounds.bottom, bounds.right, bounds.top,
+        for tile_x, tile_y in tiles:
+            left, bottom, right, top = xyz_tile_bounds(tile_x, tile_y, args.zoom)
+            dst_transform = from_bounds(left, bottom, right, top,
                                          TILE_SIZE, TILE_SIZE)
             elevation = np.full((TILE_SIZE, TILE_SIZE), np.nan, dtype=np.float32)
             reproject(
@@ -102,11 +131,11 @@ def main() -> None:
             if not valid.any():
                 continue
             rgba = terrarium_rgba(elevation, valid)
-            tile_path = args.out / "tiles" / str(tile.z) / str(tile.x) / f"{tile.y}.png"
+            tile_path = args.out / "tiles" / str(args.zoom) / str(tile_x) / f"{tile_y}.png"
             tile_path.parent.mkdir(parents=True, exist_ok=True)
             Image.fromarray(rgba, mode="RGBA").save(tile_path, optimize=True)
             produced.append({
-                "z": tile.z, "x": tile.x, "y": tile.y,
+                "z": args.zoom, "x": tile_x, "y": tile_y,
                 "path": tile_path.relative_to(args.out).as_posix(),
                 "sha256": sha256(tile_path),
                 "valid_pixels": int(valid.sum()),
