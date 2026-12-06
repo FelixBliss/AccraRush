@@ -19,6 +19,17 @@ class TerrariumEncodingTests(unittest.TestCase):
         decoded = rgba[..., 0] * 256 + rgba[..., 1] + rgba[..., 2] / 256 - 32768
         np.testing.assert_allclose(decoded, values, atol=1 / 512)
 
+    def test_xyz_bounds_are_ordered_and_match_zoom_scale(self):
+        left, bottom, right, top = MODULE.xyz_tile_bounds(2048, 2048, 12)
+        self.assertLess(left, right)
+        self.assertLess(bottom, top)
+        self.assertAlmostEqual(right - left, 9783.93962050256, places=5)
+
+    def test_route_extent_resolves_to_xyz_tiles(self):
+        tiles = MODULE.xyz_tiles((-0.2510, 5.5580, -0.1380, 5.6745), 12)
+        self.assertGreaterEqual(len(tiles), 4)
+        self.assertTrue(all(0 <= x < 4096 and 0 <= y < 4096 for x, y in tiles))
+
     def test_nodata_encodes_as_zero_metres_not_invalid_rgb(self):
         values = np.array([[42.0, np.nan]], dtype=np.float32)
         valid = np.array([[True, False]])
