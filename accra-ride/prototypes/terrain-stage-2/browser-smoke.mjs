@@ -14,7 +14,7 @@ try {
   await page.waitForFunction(() => {
     const status = document.querySelector("#status")?.textContent || "";
     return status.startsWith("Loaded ");
-  }, {timeout:90000});
+  }, null, {timeout:90000});
   const status = await page.locator("#status").textContent();
   const detail = await page.locator("#detail").textContent();
   if (!detail.includes("Accra–Labadi:") || !detail.includes("Lapaz–Madina:")) {
