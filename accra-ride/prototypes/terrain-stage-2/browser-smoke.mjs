@@ -20,8 +20,11 @@ try {
   if (!detail.includes("Accra–Labadi:") || !detail.includes("Lapaz–Madina:")) {
     throw new Error("Both route diagnostic overlays were not reported: " + detail);
   }
-  if (!detail.includes("route vertices sampled")) {
-    throw new Error("Route centre-lines were not sampled against the DEM: " + detail);
+  for (const label of ["Accra–Labadi", "Lapaz–Madina"]) {
+    const match = detail.match(new RegExp(label + ": (\\d+)/(\\d+) route vertices sampled"));
+    if (!match || Number(match[1]) === 0) {
+      throw new Error(label + " route centre-line did not sample against the DEM: " + detail);
+    }
   }
   if (pageErrors.length) throw new Error("Browser page errors: " + pageErrors.join(" | "));
   await mkdir("artifacts", {recursive:true});
