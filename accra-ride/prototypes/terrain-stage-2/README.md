@@ -59,3 +59,53 @@ Official references:
 - No route centreline may be altered to make it fit the DEM.
 - No missing or unavailable tile may be replaced with guessed heights.
 - No PR merge or production integration until the real-data prototype, automated checks and Android review pass.
+
+
+## Stage 2 implementation added
+
+This branch now contains the first executable Stage 2 scaffold:
+
+- `prepare_dem_tiles.py` converts a locally acquired Copernicus GLO-30 GeoTIFF into deterministic XYZ Terrarium PNG tiles in EPSG:3857.
+- `index.html` loads `three-map-terrain@3.5.4` with Three.js `0.160.0`, supplies a custom `ElevationSource.load()`, and renders the resulting terrain in AccraRush's Y-up coordinate convention.
+- The viewer has no synthetic fallback. Missing processed tiles produce an explicit error rather than invented terrain.
+- The input GeoTIFF remains outside the browser bundle. Only the derived XYZ PNG tiles and their manifest belong under `accra-ride/data/terrain-stage-2/`.
+
+### Acquire and process the source
+
+The candidate GLO-30 COG object URL is:
+
+`https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N05_00_W001_00_DEM/Copernicus_DSM_COG_10_N05_00_W001_00_DEM.tif`
+
+This URL follows the documented Copernicus tile naming scheme and is also used by an independent Accra terrain project. **Its current HTTP availability and public GLO-30 release status have not yet been verified in this workflow.** Do not treat it as downloaded until the acquisition command succeeds and its checksum/metadata are recorded. If it is unavailable, test the official GLO-90 object and clearly record the coarser resolution instead of fabricating a GLO-30 result.
+
+Example local workflow (run from repository root):
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install rasterio numpy mercantile Pillow
+mkdir -p data/source-dem
+curl -fL --retry 3 \
+  'https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N05_00_W001_00_DEM/Copernicus_DSM_COG_10_N05_00_W001_00_DEM.tif' \
+  -o data/source-dem/copernicus-glo30-N05-W001.tif
+python accra-ride/prototypes/terrain-stage-2/prepare_dem_tiles.py \
+  --input data/source-dem/copernicus-glo30-N05-W001.tif \
+  --out accra-ride/data/terrain-stage-2/tiles
+```
+
+Serve the repository using its normal static web server and open:
+
+`/prototypes/terrain-stage-2/index.html`
+
+The viewer expects the generated manifest at `/data/terrain-stage-2/manifest.json` and tiles under `/data/terrain-stage-2/tiles/{z}/{x}/{y}.png`. Keep the source GeoTIFF outside the published site. The script writes a manifest with source checksum, raster metadata, tile checksums, bounds, resampling method and NoData policy.
+
+### Library-specific integration notes
+
+The viewer uses the library's documented custom elevation loader. Copernicus float elevations are first reprojected into Web Mercator XYZ tiles and encoded as Terrarium RGB, which is the library's supported custom elevation encoding. The map terrain is then rotated by `-π/2) around X: package Z-up becomes game Y-up, package north (+Y) becomes game north (-Z). See the library's [ElevationSource implementation](https://github.com/whidrubeld/three-map-terrain/blob/master/src/sources/ElevationSource.class.ts) and [README](https://github.com/whidrubeld/three-map-terrain).
+
+### Current verification state
+
+- Repository code for the custom `ElevationSource.load()` contract and map constructor was inspected.
+- The preprocessing script and standalone viewer have been committed to this isolated branch.
+- **Not yet verified:** COG download/availability, generated tile files, browser rendering with real Accra heights, route-overlay alignment, Android Chrome performance.
+- No production game code, route manifest, or `master` branch has been changed.
