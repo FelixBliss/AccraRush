@@ -53,7 +53,7 @@ const bounds = { west: -0.2510, south: 5.5580, east: -0.1380, north: 5.6745 };
 const grid = { minX: tileX(bounds.west), maxX: tileX(bounds.east), minY: tileY(bounds.north), maxY: tileY(bounds.south) };
 
 async function loadTile({z, x, y, signal}) {
-  const response = await fetch(`./data/terrain-stage-2/tiles/${z}/${x}/${y}.png`, {signal});
+  const response = await fetch(`../../data/terrain-stage-2/tiles/${z}/${x}/${y}.png`, {signal});
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`DEM tile ${z}/${x}/${y}: HTTP ${response.status}`);
   const bitmap = await createImageBitmap(await response.blob());
@@ -88,7 +88,7 @@ camera.lookAt(target);
 
 try {
   await map.init();
-  const manifestResponse = await fetch('./data/terrain-stage-2/manifest.json');
+  const manifestResponse = await fetch('../../data/terrain-stage-2/manifest.json');
   if (!manifestResponse.ok) throw new Error('Processed DEM manifest missing. Run the Stage 2 preprocessing script first.');
   const manifest = await manifestResponse.json();
 
