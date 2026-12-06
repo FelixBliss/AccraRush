@@ -104,7 +104,7 @@ try {
   // Draw the current AccraRush route centre-lines as a diagnostic overlay only.
   // Route coordinates are parsed from the exact OSM node IDs in the manifests.
   function nodeLatLon(nodeId) {
-    const match = /^osm-node-(-?\\d+\\.\\d+)_(-?\\d+\\.\\d+)$/.exec(nodeId || '');
+    const match = /^osm-node-(-?\d+\.\d+)_(-?\d+\.\d+)$/.exec(nodeId || '');
     return match ? {lat:Number(match[1]), lon:Number(match[2])} : null;
   }
   function terrainPoint(lat, lon) {
