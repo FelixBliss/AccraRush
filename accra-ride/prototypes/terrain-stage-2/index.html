@@ -86,8 +86,58 @@ try {
   const manifestResponse = await fetch('./data/terrain-stage-2/manifest.json');
   if (!manifestResponse.ok) throw new Error('Processed DEM manifest missing. Run the Stage 2 preprocessing script first.');
   const manifest = await manifestResponse.json();
+
+  // Draw the current AccraRush route centre-lines as a diagnostic overlay only.
+  // Route coordinates are parsed from the exact OSM node IDs in the manifests.
+  function nodeLatLon(nodeId) {
+    const match = /^osm-node-(-?\\d+\\.\\d+)_(-?\\d+\\.\\d+)$/.exec(nodeId || '');
+    return match ? {lat:Number(match[1]), lon:Number(match[2])} : null;
+  }
+  function terrainPoint(lat, lon) {
+    const fx = (lon + 180) / 360 * world;
+    const fy = (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * world;
+    const x = Math.floor(fx), y = Math.floor(fy);
+    const tile = map.tileCache[`${zoom}/${x}/${y}`];
+    if (!tile || !tile.loaded) return null;
+    const u = fx - x, v = fy - y;
+    const height = tile.heightAt(u, v);
+    return new THREE.Vector3(
+      tile.mesh.position.x + (u - 0.5) * map.options.tileSize,
+      tile.mesh.position.y + (0.5 - v) * map.options.tileSize,
+      height + 0.35
+    );
+  }
+  async function addRouteOverlay(url, color, label) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`${label} route manifest HTTP ${response.status}`);
+    const route = await response.json();
+    const vertices = [];
+    let sampled = 0;
+    const allSteps = [...(route.steps || []), ...(route.returnSteps || [])];
+    for (const step of allSteps) {
+      const a = nodeLatLon(step.fromNodeId), b = nodeLatLon(step.toNodeId);
+      if (!a || !b) continue;
+      const pa = terrainPoint(a.lat, a.lon), pb = terrainPoint(b.lat, b.lon);
+      if (!pa || !pb) continue;
+      vertices.push(pa.x, pa.y, pa.z, pb.x, pb.y, pb.z);
+      sampled += 2;
+    }
+    if (vertices.length) {
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+      const line = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({color, transparent:true, opacity:0.95}));
+      line.name = `${label} DEM diagnostic centreline`;
+      orientedTerrain.add(line);
+    }
+    return {label, sampled, steps:allSteps.length};
+  }
+  const overlays = await Promise.all([
+    addRouteOverlay('../../data/osm/accra-labadi-route.json', 0xffc857, 'Accra–Labadi'),
+    addRouteOverlay('../../data/osm/lapaz-madina-route.json', 0x66d9ef, 'Lapaz–Madina')
+  ]);
+  const summary = overlays.map(item => `${item.label}: ${item.sampled}/${item.steps*2} route vertices sampled`).join(' · ');
   status.textContent = `Loaded ${Object.keys(map.tileCache).length} real elevation tile(s).`;
-  detail.textContent = `Source: ${manifest.source.product}; ${manifest.processing.target_crs}; zoom ${manifest.processing.zoom}; vertical exaggeration 1.0×. This is a DSM, not surveyed road height.`;
+  detail.textContent = `Source: ${manifest.source.product}; ${manifest.processing.target_crs}; zoom ${manifest.processing.zoom}; 1.0× vertical scale. ${summary}. Diagnostic centre-lines are positioned on the DEM only; live roads are untouched. DSM, not surveyed road height.`;
   document.querySelector('#credits').textContent = map.attributions.join(' · ');
 } catch (error) {
   console.error(error);
