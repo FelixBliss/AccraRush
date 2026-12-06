@@ -87,6 +87,9 @@ const map = new TerrainMap({
 });
 const orientedTerrain = new THREE.Group();
 orientedTerrain.rotation.x = -Math.PI / 2; // package Z-up XY plane -> AccraRush Y-up XZ plane
+const gridCenterX = ((grid.minX + grid.maxX) / 2 - map.center.x) * map.options.tileSize;
+const gridCenterY = (map.center.y - (grid.minY + grid.maxY) / 2) * map.options.tileSize;
+orientedTerrain.position.set(-gridCenterX, 0, gridCenterY); // centre the multi-tile rectangle around the viewer
 orientedTerrain.add(map.terrain);
 scene.add(orientedTerrain);
 const target = new THREE.Vector3(0,0,0);
