@@ -19,10 +19,15 @@
   <div id="detail">Isolated terrain only. No live roads, vehicles or gameplay are loaded.</div>
   <div id="credits">Elevation: Copernicus DEM GLO-30 DSM. Attribution and source manifest are displayed after loading.</div>
 </div>
-<script type="importmap">\n{"imports":{"three":"https://esm.sh/three@0.160.0"}}\n</script>\n<script type="module">
-import * as THREE from 'https://esm.sh/three@0.160.0';
-import { OrbitControls } from 'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js?external=three';
-import { Map as TerrainMap, ElevationSource } from 'https://esm.sh/three-map-terrain@3.5.4?external=three';
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three-map-terrain":"https://cdn.jsdelivr.net/npm/three-map-terrain@3.5.4/dist/index.mjs"
+}}
+</script>\n<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import { Map as TerrainMap, ElevationSource } from 'three-map-terrain';
 
 const status = document.querySelector('#status');
 const detail = document.querySelector('#detail');
