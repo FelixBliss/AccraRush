@@ -12,7 +12,7 @@ on:
       - "accra-ride/prototypes/terrain-stage-2/**"
       - ".github/workflows/terrain-stage-2.yml"
 permissions:
-  contents: write
+  contents: read
 jobs:
   real-dem-prototype:
     runs-on: ubuntu-latest
@@ -57,9 +57,21 @@ jobs:
               assert path.is_file() and path.stat().st_size > 0, path
           print(f"Validated {len(manifest['tiles'])} real DEM tiles")
           PY
+      - name: Install browser test dependency
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Serve and inspect the real DEM viewer
+        run: |
+          python -m http.server 4173 --directory accra-ride >/tmp/terrain-stage-2-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:4173/prototypes/terrain-stage-2/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          node accra-ride/prototypes/terrain-stage-2/browser-smoke.mjs
       - name: Upload processed DEM package
         uses: actions/upload-artifact@v4
         with:
           name: accrarush-stage-2-real-dem
-          path: accra-ride/data/terrain-stage-2/
+          path: |\n            accra-ride/data/terrain-stage-2/\n            artifacts/terrain-stage-2-real-dem.png
           if-no-files-found: error
