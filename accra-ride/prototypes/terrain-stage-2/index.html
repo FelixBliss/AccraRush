@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>AccraRush — Stage 2 real DEM / three-map-terrain</title>
+<style>
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#eef3f5;font:14px system-ui,sans-serif}
+  #view{display:block;width:100%;height:100%}
+  #panel{position:fixed;top:12px;left:12px;max-width:min(430px,calc(100vw - 48px));padding:12px 14px;background:#101820e8;border:1px solid #52616b;border-radius:10px;line-height:1.45}
+  #status{color:#9fe3bd} #credits{font-size:11px;color:#b6c1c8;margin-top:8px}
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="panel">
+  <strong>AccraRush terrain — Stage 2</strong>
+  <div id="status">Loading three-map-terrain and real DEM tiles…</div>
+  <div id="detail">Isolated terrain only. No live roads, vehicles or gameplay are loaded.</div>
+  <div id="credits">Elevation: Copernicus DEM GLO-30 DSM. Attribution and source manifest are displayed after loading.</div>
+</div>
+<script type="module">
+import * as THREE from 'https://esm.sh/three@0.160.0';
+import { Map as TerrainMap, ElevationSource } from 'https://esm.sh/three-map-terrain@3.5.4?external=three';
+
+const status = document.querySelector('#status');
+const detail = document.querySelector('#detail');
+const canvas = document.querySelector('#view');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x101820);
+const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 1, 150000);
+camera.up.set(0, 1, 0);
+camera.position.set(0, 6500, 9000);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.setSize(innerWidth, innerHeight);
+scene.add(new THREE.HemisphereLight(0xddeeff, 0x39434a, 2));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.position.set(-4000, 8000, 5000);
+scene.add(sun);
+
+const center = { lat: 5.616, lon: -0.195 };
+const zoom = 12;
+const world = 2 ** zoom;
+const tileX = lon => Math.floor((lon + 180) / 360 * world);
+const tileY = lat => Math.floor((1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * world);
+const bounds = { west: -0.2510, south: 5.5580, east: -0.1380, north: 5.6745 };
+const grid = { minX: tileX(bounds.west), maxX: tileX(bounds.east), minY: tileY(bounds.north), maxY: tileY(bounds.south) };
+
+async function loadTile({z, x, y, signal}) {
+  const response = await fetch(`./data/terrain-stage-2/tiles/${z}/${x}/${y}.png`, {signal});
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`DEM tile ${z}/${x}/${y}: HTTP ${response.status}`);
+  const bitmap = await createImageBitmap(await response.blob());
+  const tileCanvas = document.createElement('canvas');
+  tileCanvas.width = bitmap.width; tileCanvas.height = bitmap.height;
+  const context = tileCanvas.getContext('2d', {willReadFrequently:true});
+  context.drawImage(bitmap, 0, 0);
+  bitmap.close();
+  const pixels = context.getImageData(0, 0, tileCanvas.width, tileCanvas.height);
+  return {width:pixels.width, height:pixels.height, data:pixels.data};
+}
+
+const elevation = new ElevationSource({
+  load: loadTile,
+  encoding: 'terrarium',
+  maxZoom: zoom,
+  attribution: 'Copernicus DEM GLO-30 Public (DSM), © European Union / Copernicus'
+});
+const map = new TerrainMap({
+  location: center,
+  source: {api:'none'},
+  elevation,
+  options: {zoom, grid, tileSize:1000, tileSegments:64, exaggeration:1, imageryZoomOffset:0},
+  material: {color:0x8b9a83, lights:true}
+});
+const orientedTerrain = new THREE.Group();
+orientedTerrain.rotation.x = -Math.PI / 2; // package Z-up XY plane -> AccraRush Y-up XZ plane
+orientedTerrain.add(map.terrain);
+scene.add(orientedTerrain);
+const target = new THREE.Vector3(0,0,0);
+camera.lookAt(target);
+
+try {
+  await map.init();
+  const manifestResponse = await fetch('./data/terrain-stage-2/manifest.json');
+  if (!manifestResponse.ok) throw new Error('Processed DEM manifest missing. Run the Stage 2 preprocessing script first.');
+  const manifest = await manifestResponse.json();
+  status.textContent = `Loaded ${map.placedTiles?.().length ?? Object.keys(map.tileCache).length} real elevation tile(s).`;
+  detail.textContent = `Source: ${manifest.source.product}; ${manifest.processing.target_crs}; zoom ${manifest.processing.zoom}; vertical exaggeration 1.0×. This is a DSM, not surveyed road height.`;
+  document.querySelector('#credits').textContent = map.attributions.join(' · ');
+} catch (error) {
+  console.error(error);
+  status.textContent = 'Terrain did not load: ' + error.message;
+  detail.textContent = 'No synthetic fallback is used. Add the verified Copernicus DEM extract and generated XYZ tiles, then reload.';
+}
+
+function animate(){requestAnimationFrame(animate);renderer.render(scene,camera);}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+</script>
+</body>
+</html>
