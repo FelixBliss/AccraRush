@@ -9,16 +9,16 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
 from pathlib import Path
 
 import mercantile
 import numpy as np
 import rasterio
 from PIL import Image
-from rasterio.warp import Resampling, calculate_default_transform, reproject
+from rasterio.warp import Resampling, reproject
 from rasterio.transform import from_bounds
 from rasterio.crs import CRS
+from datetime import datetime, timezone
 
 DEFAULT_BOUNDS = (-0.2510, 5.5580, -0.1380, 5.6745)  # west, south, east, north; route buffer
 TILE_SIZE = 256
@@ -102,7 +102,7 @@ def main() -> None:
             if not valid.any():
                 continue
             rgba = terrarium_rgba(elevation, valid)
-            tile_path = args.out / str(tile.z) / str(tile.x) / f"{tile.y}.png"
+            tile_path = args.out / "tiles" / str(tile.z) / str(tile.x) / f"{tile.y}.png"
             tile_path.parent.mkdir(parents=True, exist_ok=True)
             Image.fromarray(rgba, mode="RGBA").save(tile_path, optimize=True)
             produced.append({
@@ -130,6 +130,7 @@ def main() -> None:
             "source_nodata": source_nodata,
             "tags": source_tags,
             "model": "DSM; includes surface objects such as vegetation and buildings",
+            "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
         },
         "processing": {
             "target_crs": "EPSG:3857",
@@ -139,7 +140,7 @@ def main() -> None:
             "zoom": args.zoom,
             "bounds_wsen": [west, south, east, north],
             "vertical_exaggeration": 1.0,
-            "nodata_policy": "alpha=0; valid elevation pixels alpha=255",
+            "nodata_policy": "source NoData pixels are encoded as 0 m because three-map-terrain decodes RGB and ignores alpha; verify inland voids and coastline before acceptance",
         },
         "tiles": produced,
     }
