@@ -102,7 +102,7 @@ The viewer expects the generated manifest at `/data/terrain-stage-2/manifest.jso
 
 ### Library-specific integration notes
 
-The viewer uses the library's documented custom elevation loader. Copernicus float elevations are first reprojected into Web Mercator XYZ tiles and encoded as Terrarium RGB, which is the library's supported custom elevation encoding. The map terrain is then rotated by `-π/2` around X: package Z-up becomes game Y-up, package north (+Y) becomes game north (-Z). See the library's [ElevationSource implementation](https://github.com/whidrubeld/three-map-terrain/blob/master/src/sources/ElevationSource.class.ts) and [README](https://github.com/whidrubeld/three-map-terrain).
+The Copernicus heights are orthometric metres referenced to the EGM2008 geoid (EPSG:3855); this vertical reference is recorded in the generated manifest. The viewer uses the library's documented custom elevation loader. Copernicus float elevations are first reprojected into Web Mercator XYZ tiles and encoded as Terrarium RGB, which is the library's supported custom elevation encoding. The map terrain is then rotated by `-π/2` around X: package Z-up becomes game Y-up, package north (+Y) becomes game north (-Z). See the library's [ElevationSource implementation](https://github.com/whidrubeld/three-map-terrain/blob/master/src/sources/ElevationSource.class.ts) and [README](https://github.com/whidrubeld/three-map-terrain).
 
 ### Current verification state
 
