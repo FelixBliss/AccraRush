@@ -11,7 +11,7 @@
     "resampling": "bilinear",
     "target_crs": "EPSG:3857",
     "tile_size": 256,
-    "vertical_exaggeration": 1.0,
+    "vertical_exaggeration": 1,
     "zoom": 12
   },
   "schema": "accrarush-terrain-stage-2/1",
@@ -52,7 +52,7 @@
     },
     {
       "max_elevation_m": 67.95658874511719,
-      "min_elevation_m": 0.0,
+      "min_elevation_m": 0,
       "path": "tiles/12/2045/1984.png",
       "sha256": "5eca833fcac948274a9972d2af7eb1c41de85992aa69330098d6491b0e59657a",
       "valid_pixels": 65536,
@@ -72,7 +72,7 @@
     },
     {
       "max_elevation_m": 74.24346923828125,
-      "min_elevation_m": 0.0,
+      "min_elevation_m": 0,
       "path": "tiles/12/2046/1984.png",
       "sha256": "7b1c075e14758427d464b7316b265950ccd17930022217d1def31adc9f9f526d",
       "valid_pixels": 65536,
