@@ -21,6 +21,7 @@
 </div>
 <script type="module">
 import * as THREE from 'https://esm.sh/three@0.160.0';
+import { OrbitControls } from 'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js?external=three';
 import { Map as TerrainMap, ElevationSource } from 'https://esm.sh/three-map-terrain@3.5.4?external=three';
 
 const status = document.querySelector('#status');
@@ -30,10 +31,14 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x101820);
 const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 1, 150000);
 camera.up.set(0, 1, 0);
-camera.position.set(0, 6500, 9000);
+camera.position.set(0, 2300, 3000);
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.setSize(innerWidth, innerHeight);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0, 0);
+controls.enableDamping = true;
+controls.update();
 scene.add(new THREE.HemisphereLight(0xddeeff, 0x39434a, 2));
 const sun = new THREE.DirectionalLight(0xffffff, 2.2);
 sun.position.set(-4000, 8000, 5000);
@@ -145,7 +150,7 @@ try {
   detail.textContent = 'No synthetic fallback is used. Add the verified Copernicus DEM extract and generated XYZ tiles, then reload.';
 }
 
-function animate(){requestAnimationFrame(animate);renderer.render(scene,camera);}
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}
 animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 </script>
