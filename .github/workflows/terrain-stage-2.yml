@@ -11,6 +11,9 @@ on:
     paths:
       - "accra-ride/prototypes/terrain-stage-2/**"
       - ".github/workflows/terrain-stage-2.yml"
+concurrency:
+  group: terrain-stage-2-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
