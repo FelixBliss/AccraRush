@@ -57,16 +57,6 @@ jobs:
               assert path.is_file() and path.stat().st_size > 0, path
           print(f"Validated {len(manifest['tiles'])} real DEM tiles")
           PY
-      - name: Commit processed terrain tiles to Stage 2 branch
-        if: github.event_name == 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add accra-ride/data/terrain-stage-2
-          if ! git diff --cached --quiet; then
-            git commit -m "data(terrain): add processed Accra GLO-30 elevation tiles"
-            git push origin HEAD:terrain/stage-2-real-accra-dem
-          fi
       - name: Upload processed DEM package
         uses: actions/upload-artifact@v4
         with:
