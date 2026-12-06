@@ -67,6 +67,7 @@ This branch now contains the first executable Stage 2 scaffold:
 
 - `prepare_dem_tiles.py` converts a locally acquired Copernicus GLO-30 GeoTIFF into deterministic XYZ Terrarium PNG tiles in EPSG:3857.
 - `index.html` loads `three-map-terrain@3.5.4` with Three.js `0.160.0`, supplies a custom `ElevationSource.load()`, and renders the resulting terrain in AccraRush's Y-up coordinate convention.
+- The viewer reads the existing Accra–Labadi and Lapaz–Madina route manifests and draws their OSM route centre-lines as diagnostic overlays sampled against the DEM. It does not load or modify live road meshes.
 - The viewer has no synthetic fallback. Missing processed tiles produce an explicit error rather than invented terrain.
 - The input GeoTIFF remains outside the browser bundle. Only the derived XYZ PNG tiles and their manifest belong under `accra-ride/data/terrain-stage-2/`.
 
@@ -97,7 +98,7 @@ Serve the repository using its normal static web server and open:
 
 `/prototypes/terrain-stage-2/index.html`
 
-The viewer expects the generated manifest at `/data/terrain-stage-2/manifest.json` and tiles under `/data/terrain-stage-2/tiles/{z}/{x}/{y}.png`. Keep the source GeoTIFF outside the published site. The script writes a manifest with source checksum, raster metadata, tile checksums, bounds, resampling method and NoData policy.
+The viewer expects the generated manifest at `/data/terrain-stage-2/manifest.json` and tiles under `/data/terrain-stage-2/tiles/{z}/{x}/{y}.png`. Keep the source GeoTIFF outside the published site. The script writes a manifest with source checksum, raster metadata, tile checksums, bounds, resampling method and NoData policy. It writes `manifest.json` at the output root and the PNG tiles under its `tiles/` child.
 
 ### Library-specific integration notes
 
@@ -107,5 +108,5 @@ The viewer uses the library's documented custom elevation loader. Copernicus flo
 
 - Repository code for the custom `ElevationSource.load()` contract and map constructor was inspected.
 - The preprocessing script and standalone viewer have been committed to this isolated branch.
-- **Not yet verified:** COG download/availability, generated tile files, browser rendering with real Accra heights, route-overlay alignment, Android Chrome performance.
+- **Not yet verified:** COG download/availability, generated tile files, browser rendering with real Accra heights, route-overlay alignment, Android Chrome performance. The automated encoding unit tests are present but have not yet been run in this environment.
 - No production game code, route manifest, or `master` branch has been changed.
