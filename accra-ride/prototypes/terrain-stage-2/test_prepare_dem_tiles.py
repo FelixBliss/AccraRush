@@ -16,7 +16,8 @@ class TerrariumEncodingTests(unittest.TestCase):
         values = np.array([[-20.5, 0.0, 12.25, 153.75]], dtype=np.float32)
         valid = np.ones(values.shape, dtype=bool)
         rgba = MODULE.terrarium_rgba(values, valid)
-        decoded = rgba[..., 0] * 256 + rgba[..., 1] + rgba[..., 2] / 256 - 32768
+        pixels = rgba.astype(np.float32)
+        decoded = pixels[..., 0] * 256 + pixels[..., 1] + pixels[..., 2] / 256 - 32768
         np.testing.assert_allclose(decoded, values, atol=1 / 512)
 
     def test_xyz_bounds_are_ordered_and_match_zoom_scale(self):
