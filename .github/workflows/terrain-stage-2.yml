@@ -53,7 +53,7 @@ jobs:
           assert manifest["processing"]["encoding"].startswith("Mapzen Terrarium")
           assert manifest["tiles"], "No terrain tiles were generated"
           for tile in manifest["tiles"]:
-              path = root / "tiles" / tile["path"]
+              path = root / tile["path"]
               assert path.is_file() and path.stat().st_size > 0, path
           print(f"Validated {len(manifest['tiles'])} real DEM tiles")
           PY
