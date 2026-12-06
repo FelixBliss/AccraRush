@@ -60,7 +60,7 @@ const grid = { minX: tileX(bounds.west), maxX: tileX(bounds.east), minY: tileY(b
 
 async function loadTile({z, x, y, signal}) {
   const response = await fetch(`../../data/terrain-stage-2/tiles/${z}/${x}/${y}.png`, {signal});
-  if (response.status === 404) return null;
+  if (response.status === 404) throw new Error(`Required real DEM tile is missing: ${z}/${x}/${y}`);
   if (!response.ok) throw new Error(`DEM tile ${z}/${x}/${y}: HTTP ${response.status}`);
   const bitmap = await createImageBitmap(await response.blob());
   const tileCanvas = document.createElement('canvas');
@@ -137,13 +137,17 @@ try {
     addRouteOverlay('../../data/osm/lapaz-madina-route.json', 0x66d9ef, 'Lapaz–Madina')
   ]);
   const summary = overlays.map(item => `${item.label}: ${item.sampled}/${item.steps*2} route vertices sampled`).join(' · ');
-  status.textContent = `Loaded ${Object.keys(map.tileCache).length} real elevation tile(s).`;
+  const cachedTiles = Object.values(map.tileCache);
+  const loadedTileCount = cachedTiles.filter(tile => tile.loaded).length;
+  if (loadedTileCount !== cachedTiles.length) throw new Error(`Only ${loadedTileCount}/${cachedTiles.length} elevation tiles contain decoded terrain data`);
+  status.textContent = `Loaded ${loadedTileCount} real elevation tile(s).`;
   detail.textContent = `Source: ${manifest.source.product}; ${manifest.processing.target_crs}; zoom ${manifest.processing.zoom}; 1.0× vertical scale. ${summary}. Diagnostic centre-lines are positioned on the DEM only; live roads are untouched. DSM, not surveyed road height.`;
   document.querySelector('#credits').textContent = map.attributions.join(' · ');
 } catch (error) {
   console.error(error);
   status.textContent = 'Terrain did not load: ' + error.message;
-  detail.textContent = 'No synthetic fallback is used. Add the verified Copernicus DEM extract and generated XYZ tiles, then reload.';
+  const cacheState = Object.values(map.tileCache).map(tile => `${tile.z}/${tile.x}/${tile.y}:${tile.loaded ? 'loaded' : 'empty'}`).join(', ');
+  detail.textContent = `No synthetic fallback is used. Tile cache: ${cacheState || 'empty'}. ${error.message}`;
 }
 
 function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}
