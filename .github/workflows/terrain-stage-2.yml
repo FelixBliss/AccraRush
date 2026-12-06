@@ -16,12 +16,13 @@ permissions:
 jobs:
   real-dem-prototype:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Check out Stage 2 branch
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
-          persist-credentials: true
+          persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -68,6 +69,7 @@ jobs:
             if curl --silent --fail http://127.0.0.1:4173/prototypes/terrain-stage-2/index.html >/dev/null; then break; fi
             sleep 1
           done
+          curl --silent --fail http://127.0.0.1:4173/prototypes/terrain-stage-2/index.html >/dev/null
           node accra-ride/prototypes/terrain-stage-2/browser-smoke.mjs
       - name: Upload processed DEM package
         uses: actions/upload-artifact@v4
