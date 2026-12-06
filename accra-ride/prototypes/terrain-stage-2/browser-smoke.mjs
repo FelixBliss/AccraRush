@@ -13,10 +13,11 @@ try {
   await page.goto(baseUrl, {waitUntil:"domcontentloaded", timeout:30000});
   await page.waitForFunction(() => {
     const status = document.querySelector("#status")?.textContent || "";
-    return status.startsWith("Loaded ");
+    return status.startsWith("Loaded ") || status.startsWith("Terrain did not load:");
   }, null, {timeout:90000});
   const status = await page.locator("#status").textContent();
   const detail = await page.locator("#detail").textContent();
+  if (!status.startsWith("Loaded ")) throw new Error(status + " | " + detail);
   if (!detail.includes("Accra–Labadi:") || !detail.includes("Lapaz–Madina:")) {
     throw new Error("Both route diagnostic overlays were not reported: " + detail);
   }
