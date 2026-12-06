@@ -19,7 +19,7 @@
     "horizontal_crs": "EPSG:4326",
     "model": "DSM; includes surface objects such as vegetation and buildings",
     "product": "Copernicus DEM GLO-30 Public",
-    "retrieved_at_utc": "2026-12-06T13:53:58.237492+00:00",
+    "retrieved_at_utc": "2026-12-06T13:54:55.348678+00:00",
     "source_bounds": [
       -1.000138888888889,
       5.0001388888888885,
@@ -36,7 +36,8 @@
     "tags": {
       "AREA_OR_POINT": "Point"
     },
-    "vertical_unit": "not declared; Copernicus DEM product convention is metres"
+    "vertical_reference": "EGM2008 geoid (orthometric height; EPSG:3855), per Copernicus DEM product specification",
+    "vertical_unit": "m"
   },
   "tiles": [
     {
