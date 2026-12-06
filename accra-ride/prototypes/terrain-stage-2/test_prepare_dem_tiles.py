@@ -35,7 +35,8 @@ class TerrariumEncodingTests(unittest.TestCase):
         values = np.array([[42.0, np.nan]], dtype=np.float32)
         valid = np.array([[True, False]])
         rgba = MODULE.terrarium_rgba(values, valid)
-        decoded = rgba[..., 0] * 256 + rgba[..., 1] + rgba[..., 2] / 256 - 32768
+        pixels = rgba.astype(np.float32)
+        decoded = pixels[..., 0] * 256 + pixels[..., 1] + pixels[..., 2] / 256 - 32768
         self.assertAlmostEqual(float(decoded[0, 0]), 42.0, delta=1 / 512)
         self.assertEqual(float(decoded[0, 1]), 0.0)
         self.assertEqual(int(rgba[0, 1, 3]), 0)
