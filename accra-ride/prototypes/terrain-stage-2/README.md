@@ -90,7 +90,7 @@ curl -fL --retry 3 \
   -o data/source-dem/copernicus-glo30-N05-W001.tif
 python accra-ride/prototypes/terrain-stage-2/prepare_dem_tiles.py \
   --input data/source-dem/copernicus-glo30-N05-W001.tif \
-  --out accra-ride/data/terrain-stage-2/tiles
+  --out accra-ride/data/terrain-stage-2
 ```
 
 Serve the repository using its normal static web server and open:
@@ -101,7 +101,7 @@ The viewer expects the generated manifest at `/data/terrain-stage-2/manifest.jso
 
 ### Library-specific integration notes
 
-The viewer uses the library's documented custom elevation loader. Copernicus float elevations are first reprojected into Web Mercator XYZ tiles and encoded as Terrarium RGB, which is the library's supported custom elevation encoding. The map terrain is then rotated by `-π/2) around X: package Z-up becomes game Y-up, package north (+Y) becomes game north (-Z). See the library's [ElevationSource implementation](https://github.com/whidrubeld/three-map-terrain/blob/master/src/sources/ElevationSource.class.ts) and [README](https://github.com/whidrubeld/three-map-terrain).
+The viewer uses the library's documented custom elevation loader. Copernicus float elevations are first reprojected into Web Mercator XYZ tiles and encoded as Terrarium RGB, which is the library's supported custom elevation encoding. The map terrain is then rotated by `-π/2` around X: package Z-up becomes game Y-up, package north (+Y) becomes game north (-Z). See the library's [ElevationSource implementation](https://github.com/whidrubeld/three-map-terrain/blob/master/src/sources/ElevationSource.class.ts) and [README](https://github.com/whidrubeld/three-map-terrain).
 
 ### Current verification state
 
