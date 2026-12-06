@@ -66,7 +66,7 @@ Serve the `accra-ride` directory with the project's static server and open `/pro
 
 ## Verification
 
-<badge>Passed</badge> **Automated Stage 2 checks**
+**Automated Stage 2 checks — passed**
 - Terrarium encoding/decoding and NoData policy unit tests.
 - XYZ tile projection and Accra coverage tests.
 - Live Copernicus COG download, processing and manifest/tile checksum validation.
