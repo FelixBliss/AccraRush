@@ -75,5 +75,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: accrarush-stage-2-real-dem
-          path: |\n            accra-ride/data/terrain-stage-2/\n            artifacts/terrain-stage-2-real-dem.png
+          path: |
+            accra-ride/data/terrain-stage-2/
+            artifacts/terrain-stage-2-real-dem.png
           if-no-files-found: error
