@@ -117,12 +117,24 @@ try {
     const route = await response.json();
     const vertices = [];
     let sampled = 0;
+    let firstMissing = null;
     const allSteps = [...(route.steps || []), ...(route.returnSteps || [])];
     for (const step of allSteps) {
       const a = nodeLatLon(step.fromNodeId), b = nodeLatLon(step.toNodeId);
       if (!a || !b) continue;
       const pa = terrainPoint(a.lat, a.lon), pb = terrainPoint(b.lat, b.lon);
-      if (!pa || !pb) continue;
+      if (!pa || !pb) {
+        if (!firstMissing) {
+          firstMissing = {
+            node: step.fromNodeId,
+            expectedKey: `${zoom}/${tileX(a.lon)}/${tileY(a.lat)}`,
+            cacheKeys: Object.keys(map.tileCache),
+            center: map.center,
+            optionsZoom: map.options.zoom
+          };
+        }
+        continue;
+      }
       vertices.push(pa.x, pa.y, pa.z, pb.x, pb.y, pb.z);
       sampled += 2;
     }
@@ -133,18 +145,20 @@ try {
       line.name = `${label} DEM diagnostic centreline`;
       orientedTerrain.add(line);
     }
-    return {label, sampled, steps:allSteps.length};
+    return {label, sampled, steps:allSteps.length, firstMissing};
   }
   const overlays = await Promise.all([
     addRouteOverlay('../../data/osm/accra-labadi-route.json', 0xffc857, 'Accra–Labadi'),
     addRouteOverlay('../../data/osm/lapaz-madina-route.json', 0x66d9ef, 'Lapaz–Madina')
   ]);
   const summary = overlays.map(item => `${item.label}: ${item.sampled}/${item.steps*2} route vertices sampled`).join(' · ');
+  const missingDebug = overlays.find(item => item.firstMissing)?.firstMissing;
+  if (missingDebug) console.warn('DEM route sample diagnostic', missingDebug);
   const cachedTiles = Object.values(map.tileCache);
   const loadedTileCount = cachedTiles.filter(tile => tile.loaded).length;
   if (loadedTileCount !== cachedTiles.length) throw new Error(`Only ${loadedTileCount}/${cachedTiles.length} elevation tiles contain decoded terrain data`);
   status.textContent = `Loaded ${loadedTileCount} real elevation tile(s).`;
-  detail.textContent = `Source: ${manifest.source.product}; ${manifest.processing.target_crs}; zoom ${manifest.processing.zoom}; 1.0× vertical scale. ${summary}. Diagnostic centre-lines are positioned on the DEM only; live roads are untouched. DSM, not surveyed road height.`;
+  detail.textContent = `Source: ${manifest.source.product}; ${manifest.processing.target_crs}; zoom ${manifest.processing.zoom}; 1.0× vertical scale. ${summary}. Diagnostic centre-lines are positioned on the DEM only; live roads are untouched. DSM, not surveyed road height. ${missingDebug ? 'Debug: ' + JSON.stringify(missingDebug) : ''}`;
   document.querySelector('#credits').textContent = map.attributions.join(' · ');
 } catch (error) {
   console.error(error);
