@@ -101,6 +101,37 @@ try {
   if (!manifestResponse.ok) throw new Error('Processed DEM manifest missing. Run the Stage 2 preprocessing script first.');
   const manifest = await manifestResponse.json();
 
+  // Hypsometric tint makes subtle real-world relief legible without changing heights.
+  const loadedTiles = Object.values(map.tileCache).filter(tile => tile.loaded);
+  const tileHeights = loadedTiles.map(tile => {
+    const position = tile.geometry.attributes.position;
+    const heights = new Float32Array(position.count);
+    for (let i = 0; i < position.count; i++) {
+      heights[i] = position.getZ(i) / map.options.zScale + (map.options.baseAltitude || 0);
+    }
+    return {tile, heights};
+  });
+  const allHeights = tileHeights.flatMap(entry => Array.from(entry.heights));
+  const minElevation = Math.min(...allHeights);
+  const maxElevation = Math.max(...allHeights);
+  const lowColor = new THREE.Color(0x648b70);
+  const middleColor = new THREE.Color(0xb2a77f);
+  const highColor = new THREE.Color(0xd9d7c9);
+  for (const entry of tileHeights) {
+    const colors = new Float32Array(entry.heights.length * 3);
+    const color = new THREE.Color();
+    for (let i = 0; i < entry.heights.length; i++) {
+      const t = Math.max(0, Math.min(1, (entry.heights[i] - minElevation) / Math.max(0.001, maxElevation - minElevation)));
+      if (t < 0.5) color.copy(lowColor).lerp(middleColor, t * 2);
+      else color.copy(middleColor).lerp(highColor, (t - 0.5) * 2);
+      colors[i * 3] = color.r;
+      colors[i * 3 + 1] = color.g;
+      colors[i * 3 + 2] = color.b;
+    }
+    entry.tile.geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    entry.tile.mesh.material = new THREE.MeshStandardMaterial({vertexColors:true, roughness:1, metalness:0});
+  }
+
   // Draw the current AccraRush route centre-lines as a diagnostic overlay only.
   // Route coordinates are parsed from the exact OSM node IDs in the manifests.
   function nodeLatLon(nodeId) {
@@ -158,7 +189,7 @@ try {
   const loadedTileCount = cachedTiles.filter(tile => tile.loaded).length;
   if (loadedTileCount !== cachedTiles.length) throw new Error(`Only ${loadedTileCount}/${cachedTiles.length} elevation tiles contain decoded terrain data`);
   status.textContent = `Loaded ${loadedTileCount} real elevation tile(s).`;
-  detail.textContent = `Source: ${manifest.source.product}; ${manifest.processing.target_crs}; zoom ${manifest.processing.zoom}; 1.0× vertical scale. ${summary}. Diagnostic centre-lines are positioned on the DEM only; live roads are untouched. DSM, not surveyed road height. ${missingDebug ? 'Debug: ' + JSON.stringify(missingDebug) : ''}`;
+  detail.textContent = `Source: ${manifest.source.product}; ${manifest.processing.target_crs}; zoom ${manifest.processing.zoom}; 1.0× vertical scale; elevation range ${minElevation.toFixed(1)}–${maxElevation.toFixed(1)} m. ${summary}. Diagnostic centre-lines are positioned on the DEM only; live roads are untouched. DSM, not surveyed road height. ${missingDebug ? 'Debug: ' + JSON.stringify(missingDebug) : ''}`;
   document.querySelector('#credits').textContent = map.attributions.join(' · ');
 } catch (error) {
   console.error(error);
