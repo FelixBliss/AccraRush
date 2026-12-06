@@ -99,18 +99,8 @@ try {
     return match ? {lat:Number(match[1]), lon:Number(match[2])} : null;
   }
   function terrainPoint(lat, lon) {
-    const fx = (lon + 180) / 360 * world;
-    const fy = (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * world;
-    const x = Math.floor(fx), y = Math.floor(fy);
-    const tile = map.tileCache[`${zoom}/${x}/${y}`];
-    if (!tile || !tile.loaded) return null;
-    const u = fx - x, v = fy - y;
-    const height = tile.heightAt(u, v);
-    return new THREE.Vector3(
-      tile.mesh.position.x + (u - 0.5) * map.options.tileSize,
-      tile.mesh.position.y + (0.5 - v) * map.options.tileSize,
-      height + 0.35
-    );
+    const point = map.getTerrainPositionSync({lat, lon}, {loadTile:false});
+    return point ? new THREE.Vector3(point.x, point.y, point.z + 0.35) : null;
   }
   async function addRouteOverlay(url, color, label) {
     const response = await fetch(url);
