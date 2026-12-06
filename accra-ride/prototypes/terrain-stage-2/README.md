@@ -77,7 +77,7 @@ The candidate GLO-30 COG object URL is:
 
 `https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N05_00_W001_00_DEM/Copernicus_DSM_COG_10_N05_00_W001_00_DEM.tif`
 
-This URL follows the documented Copernicus tile naming scheme and is also used by an independent Accra terrain project. **Its current HTTP availability and public GLO-30 release status have not yet been verified in this workflow.** Do not treat it as downloaded until the acquisition command succeeds and its checksum/metadata are recorded. If it is unavailable, test the official GLO-90 object and clearly record the coarser resolution instead of fabricating a GLO-30 result.
+This URL follows the documented Copernicus tile naming scheme and is also used by an independent Accra terrain project. A live Firecrawl request reached the object and identified its response as `image/tiff`, confirming that the URL is serving a TIFF response. **The raw bytes have not yet been acquired and checksummed in this session.** The Stage 2 GitHub Actions workflow now performs the actual download, processing and manifest validation on the isolated branch. If that download fails, test the official GLO-90 object and clearly record the coarser resolution instead of fabricating a GLO-30 result.
 
 Example local workflow (run from repository root):
 
@@ -108,5 +108,6 @@ The viewer uses the library's documented custom elevation loader. Copernicus flo
 
 - Repository code for the custom `ElevationSource.load()` contract and map constructor was inspected.
 - The preprocessing script and standalone viewer have been committed to this isolated branch.
-- **Not yet verified:** COG download/availability, generated tile files, browser rendering with real Accra heights, route-overlay alignment, Android Chrome performance. The automated encoding unit tests are present but have not yet been run in this environment.
+- **Source URL check:** live fetch returned `image/tiff`; raw data acquisition and checksum remain pending the branch workflow.
+- **Not yet verified:** generated tile files, browser rendering with real Accra heights, route-overlay alignment, Android Chrome performance. The automated encoding and XYZ projection unit tests are present but have not yet been run in this environment.
 - No production game code, route manifest, or `master` branch has been changed.
