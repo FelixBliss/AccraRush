@@ -1,4 +1,3 @@
 rasterio>=1.3,<2
 numpy>=1.24
-mercantile>=1.2
 Pillow>=10
