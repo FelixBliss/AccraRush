@@ -36,7 +36,11 @@ export function buildAsphaltTextureData({ width = 256, height = 256, seed = 0xAC
       }
       // A very low-contrast binder variation keeps the surface from reading as a flat fill.
       const binder = Math.sin(TAU * (3 * u - 2 * v) + phase * 0.73) * 2.4;
-      const value = clamp(Math.round(220 + grain + binder), 178, 246);
+      // Fine deterministic aggregate speckle adds the granular breakup visible on
+      // bituminous roads while keeping the compact tile inexpensive on mobile.
+      const aggregate = hashNoise(x, y, seed >>> 0) * 4.2;
+      const clusteredGrain = hashNoise(Math.floor(x / 2), Math.floor(y / 2), (seed ^ 0x51f15e) >>> 0) * 2.1;
+      const value = clamp(Math.round(220 + grain + binder + aggregate + clusteredGrain), 178, 246);
       const index = (y * width + x) * 4;
       data[index] = value;
       data[index + 1] = value;
