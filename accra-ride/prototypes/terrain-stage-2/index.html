@@ -106,7 +106,7 @@ try{
      if(cross.length>=2){for(let k=0;k+1<cross.length;k+=2)contourPositions.push(...cross[k],...cross[k+1]);}
     }
    }
-   if(contourPositions.length){const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(contourPositions,3));entry.tile.mesh.add(new THREE.LineSegments(cg,new THREE.LineBasicMaterial({color:0x26343a,transparent:true,opacity:.72}))); }
+   if(contourPositions.length){const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(contourPositions,3));entry.tile.mesh.add(new THREE.LineSegments(cg,new THREE.LineBasicMaterial({color:0x26343a,transparent:true,opacity:.78})));const contourBase=new Float32Array(cg.attributes.position.count);for(let i=0;i<contourBase.length;i++)contourBase[i]=cg.attributes.position.getZ(i);routeLines.push({geometry:cg,base:contourBase}); }
   }
  }
  function nodeLatLon(id){const m=/^osm-node-(-?\d+\.\d+)_(-?\d+\.\d+)$/.exec(id||'');return m?{lat:+m[1],lon:+m[2]}:null;}
@@ -126,15 +126,16 @@ try{
  const results=await Promise.all([addRoute('../../data/osm/accra-labadi-route.json',0xffc857,'Accra–Labadi'),addRoute('../../data/osm/lapaz-madina-route.json',0x66d9ef,'Lapaz–Madina')]);
  // Add coloured slope diagnostics as a separate overlay; red arrowheads = uphill direction, blue arrowheads = downhill direction; dark lines = DEM elevation contours.
  for(const result of results){const routeName=result.label;const route=await (await fetch(routeName==='Accra–Labadi'?'../../data/osm/accra-labadi-route.json':'../../data/osm/lapaz-madina-route.json')).json();const segs=[];for(const step of [...(route.steps||[]),...(route.returnSteps||[])]){const a=nodeLatLon(step.fromNodeId),b=nodeLatLon(step.toNodeId);if(!a||!b)continue;const pa=terrainPoint(a.lat,a.lon),pb=terrainPoint(b.lat,b.lon);if(!pa||!pb)continue;const grade=(pb.z-pa.z)/Math.max(1,distanceMeters(a,b))*100;segs.push({pa,pb,grade});}
+  const arrowPositions=[],arrowColours=[];
   for(const s of segs){
-   const colour=s.grade>=0?0xff3d32:0x19b9ff,offset=12,dx=s.pb.x-s.pa.x,dy=s.pb.y-s.pa.y,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;
+   const colour=s.grade>=0?new THREE.Color(0xff3d32):new THREE.Color(0x19b9ff),offset=12,dx=s.pb.x-s.pa.x,dy=s.pb.y-s.pa.y,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;
    const a=new THREE.Vector3(s.pa.x,s.pa.y,s.pa.z+offset),b=new THREE.Vector3(s.pb.x,s.pb.y,s.pb.z+offset);
-   const shaft=new THREE.BufferGeometry().setFromPoints([a,b]);orientedTerrain.add(new THREE.Line(shaft,new THREE.LineBasicMaterial({color:colour,transparent:true,opacity:1})));
    const mid=new THREE.Vector3((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2),head=36,wing=19,tip=new THREE.Vector3(mid.x+ux*head,mid.y+uy*head,mid.z);
-   const left=new THREE.Vector3(tip.x-ux*head+(-uy)*wing,tip.y-uy*head+ux*wing,tip.z),right=new THREE.Vector3(tip.x-ux*head+uy*wing,tip.y-uy*head-ux*wing,tip.z);
-   const arrowGeom=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(tip.x-ux*head,tip.y-uy*head,tip.z),tip,tip,left,tip,right]);
-   orientedTerrain.add(new THREE.LineSegments(arrowGeom,new THREE.LineBasicMaterial({color:colour,linewidth:2})));
+   const left=new THREE.Vector3(tip.x-ux*head-uy*wing,tip.y-uy*head+ux*wing,tip.z),right=new THREE.Vector3(tip.x-ux*head+uy*wing,tip.y-uy*head-ux*wing,tip.z);
+   arrowPositions.push(a.x,a.y,a.z,b.x,b.y,b.z,tip.x-ux*head,tip.y-uy*head,tip.z,tip.x,tip.y,tip.z,tip.x,tip.y,tip.z,left.x,left.y,left.z,tip.x,tip.y,tip.z,right.x,right.y,right.z);
+   for(let i=0;i<8;i++)arrowColours.push(colour.r,colour.g,colour.b);
   }
+  if(arrowPositions.length){const ag=new THREE.BufferGeometry();ag.setAttribute('position',new THREE.Float32BufferAttribute(arrowPositions,3));ag.setAttribute('color',new THREE.Float32BufferAttribute(arrowColours,3));orientedTerrain.add(new THREE.LineSegments(ag,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:1})));const base=new Float32Array(ag.attributes.position.count);for(let i=0;i<base.length;i++)base[i]=ag.attributes.position.getZ(i);routeLines.push({geometry:ag,base});}
  }
  grades.innerHTML=results.map(r=>r.gradeText).join('<br>');
  const cached=Object.values(map.tileCache),loaded=cached.filter(t=>t.loaded).length;if(loaded!==cached.length)throw new Error(`Only ${loaded}/${cached.length} DEM tiles loaded`);
