@@ -11,6 +11,7 @@
  */
 import { buildRoadFoundation } from "./road-foundations.js";
 import { buildRoadSurfaceData } from "./road-surface-geometry.js";
+import { createAsphaltTexture } from "./asphalt-texture.js";
 
 const CLASS_COLORS = {
   motorway: 0x55585a, motorway_link: 0x50565a, trunk: 0x50565a, trunk_link: 0x50565a,
@@ -21,6 +22,7 @@ const CLASS_COLORS = {
 const roadClass = edge => Object.hasOwn(CLASS_COLORS, edge.osm?.highway) ? edge.osm.highway : "residential";
 
 const SURFACE_Y = 0.035, JUNCTION_Y = 0.03, MARK_Y = 0.065;
+const ASPHALT_UV_REPEAT_M = 8;
 const LINE_W = 0.14, STOP_W = 0.4, END_CLEAR_M = 3, DASH_M = 3, GAP_M = 6;
 
 class Batch {
@@ -241,7 +243,7 @@ export function createRoadMeshes(THREE, network, options = {}) {
     let foundation, surface;
     try {
       foundation = buildRoadFoundation(edge);
-      surface = buildRoadSurfaceData(foundation, { surfaceOffsetM: SURFACE_Y });
+      surface = buildRoadSurfaceData(foundation, { surfaceOffsetM: SURFACE_Y, uvRepeatM: ASPHALT_UV_REPEAT_M });
     } catch (error) {
       skippedEdges++;
       continue;
@@ -358,8 +360,8 @@ export function createRoadMeshes(THREE, network, options = {}) {
     const sorted = pts.map(p => ({ p, a: Math.atan2(p.z - c.z, p.x - c.x) })).sort((u, v) => u.a - v.a).map(o => o.p);
     const n = junction.base;
     junction.positions.push(c.x, c.y + JUNCTION_Y, c.z);
-    junction.uvs.push(.5, .5);
-    for (const p of sorted) { junction.positions.push(p.x, p.y + JUNCTION_Y, p.z); junction.uvs.push(0, 0); }
+    junction.uvs.push(c.x / ASPHALT_UV_REPEAT_M, c.z / ASPHALT_UV_REPEAT_M);
+    for (const p of sorted) { junction.positions.push(p.x, p.y + JUNCTION_Y, p.z); junction.uvs.push(p.x / ASPHALT_UV_REPEAT_M, p.z / ASPHALT_UV_REPEAT_M); }
     for (let i = 0; i < sorted.length; i++) {
       const j = (i + 1) % sorted.length;
       const a = { x: sorted[i].x - c.x, z: sorted[i].z - c.z }, b = { x: sorted[j].x - c.x, z: sorted[j].z - c.z };
@@ -384,10 +386,18 @@ export function createRoadMeshes(THREE, network, options = {}) {
     mesh.name = name; mesh.userData = userData || {};
     group.add(mesh);
   };
+  // A single compact, seamless tile is shared by all road-class batches and junctions.
+  // Test doubles without DataTexture retain the previous solid material path.
+  const asphaltTexture = !options.roadMaterial && typeof THREE.DataTexture === "function"
+    ? createAsphaltTexture(THREE, options.asphaltTextureOptions)
+    : null;
+  const roadMaterial = color => options.roadMaterial ?? new THREE.MeshStandardMaterial({
+    color, map: asphaltTexture, roughness: 0.98, metalness: 0
+  });
   for (const [type, batch] of batches) {
-    addMesh("osm-roads:" + type, batch, options.roadMaterial ?? new THREE.MeshStandardMaterial({ color: CLASS_COLORS[type] ?? 0x363d41, roughness: 1, metalness: 0 }), { highwayClass: type });
+    addMesh("osm-roads:" + type, batch, roadMaterial(CLASS_COLORS[type] ?? 0x363d41), { highwayClass: type });
   }
-  addMesh("osm-road-junctions", junction, options.roadMaterial ?? new THREE.MeshStandardMaterial({ color: 0x4a5054, roughness: 1, metalness: 0 }), { junctions: junctionCount });
+  addMesh("osm-road-junctions", junction, roadMaterial(0x4a5054), { junctions: junctionCount });
   addMesh("osm-road-markings", marks, options.markingMaterial ?? new THREE.MeshStandardMaterial({ color: 0xe6e0bc, roughness: .9, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: THREE.DoubleSide }), { markings: true });
   addMesh("osm-road-medians", medians, options.medianMaterial ?? new THREE.MeshStandardMaterial({ color: 0x777d80, roughness: 1, metalness: 0, side: THREE.DoubleSide }), { medianSegments: medianCount, medianHeightM: 0.28, source: "paired-opposing-osm-carriageways" });
   addMesh("osm-road-median-grass", medianGrass, options.medianGrassMaterial ?? new THREE.MeshStandardMaterial({ color: 0x557c49, roughness: 1, metalness: 0 }), { medianSegments: medianCount, medianHeightM: 0.28, surface: "landscaped-grass" });
@@ -398,7 +408,10 @@ export function createRoadMeshes(THREE, network, options = {}) {
     roadMeshCount: batches.size + (junction.positions.length ? 1 : 0) + (bridges.positions.length ? 1 : 0) + (medians.positions.length ? 1 : 0),
     edgeCount: renderedEdges, skippedEdges, junctionCount, markingSegments, stopLines, arrows,
     bridgeEdges, bridgeLengthM: Number(bridgeLengthM.toFixed(1)), medianCount,
-    networkId: network.id, batched: true
+    networkId: network.id, batched: true,
+    asphaltTexture: !!asphaltTexture,
+    asphaltTextureSize: asphaltTexture?.image ? [asphaltTexture.image.width, asphaltTexture.image.height] : null,
+    ownedTextures: asphaltTexture ? [asphaltTexture] : []
   };
   return group;
 }
