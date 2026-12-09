@@ -18,6 +18,7 @@ try {
   const status = await page.locator("#status").textContent();
   const detail = await page.locator("#detail").textContent();
   const grades = await page.locator("#grades").textContent();
+  const indicators = await page.locator("#indicator-status").textContent();
   if (!status.startsWith("Loaded ")) throw new Error(status + " | " + detail);
   // Route diagnostics are intentionally rendered in #grades, separately from DEM metadata in #detail.
   for (const label of ["Accra–Labadi", "Lapaz–Madina"]) {
@@ -27,6 +28,7 @@ try {
       throw new Error(label + " route slope diagnostics were not reported: " + grades);
     }
   }
+  if (!/Visible overlays: [1-9][\d,]* contour segments · [1-9][\d,]* directional route arrows/.test(indicators)) throw new Error("Terrain overlays are missing: " + indicators);
   if (pageErrors.length) throw new Error("Browser page errors: " + pageErrors.join(" | "));
   await mkdir("artifacts", {recursive:true});
   await page.screenshot({path:"artifacts/terrain-stage-2-real-dem.png",fullPage:true});
