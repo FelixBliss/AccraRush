@@ -17,20 +17,20 @@ try {
   }, null, {timeout:90000});
   const status = await page.locator("#status").textContent();
   const detail = await page.locator("#detail").textContent();
+  const grades = await page.locator("#grades").textContent();
   if (!status.startsWith("Loaded ")) throw new Error(status + " | " + detail);
-  if (!detail.includes("Accra–Labadi:") || !detail.includes("Lapaz–Madina:")) {
-    throw new Error("Both route diagnostic overlays were not reported: " + detail);
-  }
+  // Route diagnostics are intentionally rendered in #grades, separately from DEM metadata in #detail.
   for (const label of ["Accra–Labadi", "Lapaz–Madina"]) {
-    const match = detail.match(new RegExp(label + ": (\\d+)/(\\d+) route vertices sampled"));
+    const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const match = grades.match(new RegExp(escaped + ": (\\d+) sampled segments"));
     if (!match || Number(match[1]) === 0) {
-      throw new Error(label + " route centre-line did not sample against the DEM: " + detail);
+      throw new Error(label + " route slope diagnostics were not reported: " + grades);
     }
   }
   if (pageErrors.length) throw new Error("Browser page errors: " + pageErrors.join(" | "));
   await mkdir("artifacts", {recursive:true});
   await page.screenshot({path:"artifacts/terrain-stage-2-real-dem.png",fullPage:true});
-  console.log(JSON.stringify({status,detail,screenshot:"artifacts/terrain-stage-2-real-dem.png"}));
+  console.log(JSON.stringify({status,detail,grades,screenshot:"artifacts/terrain-stage-2-real-dem.png"}));
 } finally {
   await browser.close();
 }
