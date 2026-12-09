@@ -47,7 +47,7 @@ export function buildRoadSurfaceData(foundation, options = {}) {
     maxWidthM = Math.max(maxWidthM, width);
     positions.push(left[i].x, left[i].y + surfaceOffsetM, left[i].z);
     positions.push(right[i].x, right[i].y + surfaceOffsetM, right[i].z);
-    uvs.push(distanceM / uvRepeatM, 0, distanceM / uvRepeatM, 1);
+    uvs.push(distanceM / uvRepeatM, 0, distanceM / uvRepeatM, width / uvRepeatM);
     if (i > 0) {
       const n = i * 2;
       const previousLeft = n - 2, currentLeft = n;
@@ -132,7 +132,7 @@ export function createRoadSurfaceMesh(THREE, foundation, options = {}) {
     physicalRoadId: foundation.physicalRoadId,
     carriagewayId: foundation.carriagewayId,
     roadFoundationVersion: foundation.schemaVersion,
-    roadSurfaceVersion: 1,
+    roadSurfaceVersion: 2,
     vertexCount: data.vertexCount,
     triangleCount: data.triangleCount,
     widthRangeM: [data.minWidthM, data.maxWidthM],

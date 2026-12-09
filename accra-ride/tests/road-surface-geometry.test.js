@@ -25,6 +25,15 @@ test("RD-04 generates indexed upward-facing surface with stable UVs and preserve
   assert.equal(mesh.diagnostics.invertedTriangles, 0);
   assert.ok(Math.abs(mesh.minWidthM - 7) < 1e-8);
   assert.ok(mesh.maxWidthM >= mesh.minWidthM);
+  const firstBoundaryWidth = Math.hypot(
+    foundation.boundaries.left[0].x - foundation.boundaries.right[0].x,
+    foundation.boundaries.left[0].y - foundation.boundaries.right[0].y,
+    foundation.boundaries.left[0].z - foundation.boundaries.right[0].z
+  );
+  assert.ok(Math.abs(mesh.uvs[3] - firstBoundaryWidth / 8) < 1e-8,
+    "across-road UVs must preserve the same world-metre repeat as longitudinal UVs");
+  const tighter = buildRoadSurfaceData(foundation, { uvRepeatM: 4 });
+  assert.ok(Math.abs(tighter.uvs[3] - firstBoundaryWidth / 4) < 1e-8);
 });
 
 test("RD-04 rejects collapsed or mismatched boundary geometry", () => {
