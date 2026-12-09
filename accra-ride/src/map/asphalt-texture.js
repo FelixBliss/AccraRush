@@ -12,7 +12,8 @@ export function buildAsphaltTextureData({ width = 256, height = 256, seed = 0xAC
     throw new Error("Asphalt texture dimensions must be integers from 16 to 2048 and seed must be an integer");
   }
   const data = new Uint8Array(width * height * 4);
-  const phase = ((seed >>> 0) / 0xffffffff) * TAU;
+  const phaseSeed = Math.imul(seed >>> 0, 0x9e3779b1) >>> 0;
+  const phase = (phaseSeed / 0xffffffff) * TAU;
   const harmonics = [
     [1, 2, 5.2, 0.1], [2, 3, 4.1, 1.3], [5, 2, 2.8, 2.1],
     [11, 13, 2.0, 0.7], [29, 23, 1.5, 1.8], [61, 47, 1.1, 2.7],
