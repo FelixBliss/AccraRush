@@ -37,7 +37,8 @@ test("asphalt albedo is deterministic, bounded, RGBA and visibly non-uniform", (
   assert.deepEqual(a.data, b.data);
   assert.notDeepEqual(a.data, c.data);
   assert.equal(a.data.length, 64 * 64 * 4);
-  assert.equal(a.diagnostics.seamless, true);\n  assert.equal(a.diagnostics.aggregateGrain, true);
+  assert.equal(a.diagnostics.seamless, true);
+  assert.equal(a.diagnostics.aggregateGrain, true);
   assert.ok(a.diagnostics.max - a.diagnostics.min >= 8);
   for (let i = 3; i < a.data.length; i += 4) assert.equal(a.data[i], 255);
   for (const channel of [0, 1, 2]) {
