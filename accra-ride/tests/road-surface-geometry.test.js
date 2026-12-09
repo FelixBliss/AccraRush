@@ -1,5 +1,5 @@
 import test from "node:test";
-// Full-network regressions remain enabled for both imported OSM areas.
+// Full-network regressions cover all three selectable AccraRush road areas.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { buildRoadFoundation } from "../src/map/road-foundations.js";
@@ -25,6 +25,15 @@ test("RD-04 generates indexed upward-facing surface with stable UVs and preserve
   assert.equal(mesh.diagnostics.invertedTriangles, 0);
   assert.ok(Math.abs(mesh.minWidthM - 7) < 1e-8);
   assert.ok(mesh.maxWidthM >= mesh.minWidthM);
+  const firstBoundaryWidth = Math.hypot(
+    foundation.boundaries.left[0].x - foundation.boundaries.right[0].x,
+    foundation.boundaries.left[0].y - foundation.boundaries.right[0].y,
+    foundation.boundaries.left[0].z - foundation.boundaries.right[0].z
+  );
+  assert.ok(Math.abs(mesh.uvs[3] - firstBoundaryWidth / 8) < 1e-8,
+    "across-road UVs must preserve the same world-metre repeat as longitudinal UVs");
+  const tighter = buildRoadSurfaceData(foundation, { uvRepeatM: 4 });
+  assert.ok(Math.abs(tighter.uvs[3] - firstBoundaryWidth / 4) < 1e-8);
 });
 
 test("RD-04 rejects collapsed or mismatched boundary geometry", () => {
@@ -57,7 +66,7 @@ test("endpoint transition only fills a short, graph-connected, near-straight gap
   assert.equal(buildRoadEndpointTransition(a, turn).reason, "turning-junction-reserved-for-rd05");
 });
 
-for (const areaId of ["accra-central", "lapaz"]) {
+for (const areaId of ["accra-central", "lapaz", "circle-kaneshie"]) {
   test(`RD-04 creates valid surfaces for every imported ${areaId} edge`, async () => {
     const document = JSON.parse(await readFile(new URL(`../data/osm/${areaId}.network.json`, import.meta.url), "utf8"));
     let edgeCount = 0, triangleCount = 0, minWidthM = Infinity, maxWidthM = 0;

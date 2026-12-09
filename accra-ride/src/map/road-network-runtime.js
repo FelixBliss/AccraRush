@@ -199,6 +199,7 @@ export async function loadRoadNetworkRuntime({
         if (Array.isArray(object.material)) object.material.forEach(material => material.dispose?.());
         else object.material?.dispose?.();
       });
+      for (const texture of roadGroup.userData?.ownedTextures ?? []) texture.dispose?.();
     }
   };
   return runtime;
