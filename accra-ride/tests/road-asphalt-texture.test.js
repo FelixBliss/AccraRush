@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { buildAsphaltTextureData, createAsphaltTexture } from "../src/map/asphalt-texture.js";
 import { createRoadMeshes } from "../src/map/three-road-renderer.js";
 
@@ -80,3 +81,23 @@ test("road batches share one asphalt texture and expose it for deterministic dis
   group.userData.ownedTextures[0].dispose();
   assert.equal(group.userData.ownedTextures[0].disposed, true);
 });
+
+for (const areaId of ["lapaz", "accra-central", "circle-kaneshie"]) {
+  test(`shared asphalt material renders on the ${areaId} road network`, async () => {
+    const document = JSON.parse(await readFile(new URL(`../data/osm/${areaId}.network.json`, import.meta.url), "utf8"));
+    let verified = false;
+    for (const edge of document.network.edges) {
+      const group = createRoadMeshes(mockThree(), { ...document.network, edges: [edge] });
+      if (group.userData.edgeCount > 0) {
+        const road = group.children.find(child => child.name.startsWith("osm-roads:"));
+        assert.ok(road?.material?.options?.map, `${areaId} road must use the asphalt texture`);
+        assert.equal(group.userData.asphaltTexture, true);
+        for (const texture of group.userData.ownedTextures) texture.dispose();
+        verified = true;
+        break;
+      }
+      for (const texture of group.userData.ownedTextures) texture.dispose();
+    }
+    assert.ok(verified, `${areaId} must contain a renderable road edge for asphalt coverage validation`);
+  });
+}
