@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>AccraRush — Terrain relief inspection</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#eef3f5;font:14px system-ui,sans-serif}
+#view{display:block;width:100%;height:100%}
+#panel{position:fixed;top:10px;left:10px;max-width:min(440px,calc(100vw - 44px));max-height:calc(100vh - 40px);overflow:auto;padding:12px 14px;background:#101820ed;border:1px solid #52616b;border-radius:10px;line-height:1.4;box-sizing:border-box}
+#status{color:#9fe3bd;margin-top:5px}#detail,#credits{font-size:11px;color:#b6c1c8;margin-top:7px}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{background:#263b49;color:#fff;border:1px solid #668092;border-radius:7px;padding:7px 10px;font:inherit}
+button[aria-pressed=true]{background:#37644c;border-color:#9fe3bd}
+input{width:120px;accent-color:#9fe3bd}
+.legend{display:flex;gap:9px;flex-wrap:wrap;font-size:11px;margin-top:9px}
+.key{display:inline-flex;align-items:center;gap:4px}.swatch{width:10px;height:10px;border-radius:2px;display:inline-block}
+#grades{font-size:11px;color:#e3e9ed;margin-top:8px;max-height:115px;overflow:auto}#indicator-status{font-size:11px;color:#9fe3bd;margin-top:7px;font-weight:600}
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="panel">
+<strong>AccraRush terrain — relief inspection</strong>
+<div id="status">Loading real Accra elevation data…</div>
+<div id="detail">Isolated terrain diagnostics. No live roads, vehicles or gameplay are loaded.</div>
+<div class="controls">
+<label for="exaggeration">Relief: <strong id="scaleValue">4×</strong></label>
+<input id="exaggeration" type="range" min="1" max="8" step="1" value="4">
+<button id="flat" type="button" aria-pressed="false">True height</button>
+<button id="relief" type="button" aria-pressed="true">Exaggerated</button>
+</div>
+<div class="legend">
+<span class="key"><i class="swatch" style="background:#648b70"></i>Lower</span>
+<span class="key"><i class="swatch" style="background:#b2a77f"></i>Middle</span>
+<span class="key"><i class="swatch" style="background:#d9d7c9"></i>Higher</span>
+<span class="key"><i class="swatch" style="background:#ef765f"></i>Uphill</span>
+<span class="key"><i class="swatch" style="background:#61b8e8"></i>Downhill arrows</span><span class="key"><i class="swatch" style="background:#26343a"></i>Elevation contours</span>
+</div>
+<div id="grades">Route slope diagnostics will appear after loading.</div><div id="indicator-status">Waiting for terrain overlays…</div>
+<div id="credits">Elevation: Copernicus DEM GLO-30 DSM. Broad landform data, not surveyed road heights.</div>
+</div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three-map-terrain":"https://cdn.jsdelivr.net/npm/three-map-terrain@3.5.4/dist/index.mjs"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import {Map as TerrainMap,ElevationSource} from 'three-map-terrain';
+const status=document.querySelector('#status'),detail=document.querySelector('#detail'),grades=document.querySelector('#grades');
+const canvas=document.querySelector('#view'),scene=new THREE.Scene();scene.background=new THREE.Color(0x101820);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,1,150000);camera.up.set(0,1,0);camera.position.set(0,2300,3000);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.enableDamping=true;controls.update();
+scene.add(new THREE.HemisphereLight(0xddeeff,0x39434a,2));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4000,8000,5000);scene.add(sun);
+const center={lat:5.616,lon:-0.195},zoom=12,world=2**zoom;
+const tileX=lon=>Math.floor((lon+180)/360*world),tileY=lat=>Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*world);
+const bounds={west:-0.2510,south:5.5580,east:-0.1380,north:5.6745};
+const grid={minX:tileX(bounds.west),maxX:tileX(bounds.east),minY:tileY(bounds.north),maxY:tileY(bounds.south)};
+async function loadTile({z,x,y,signal}){
+ const response=await fetch(`../../data/terrain-stage-2/tiles/${z}/${x}/${y}.png`,{signal});
+ if(response.status===404)throw new Error(`Required real DEM tile missing: ${z}/${x}/${y}`);
+ if(!response.ok)throw new Error(`DEM tile HTTP ${response.status}`);
+ const bitmap=await createImageBitmap(await response.blob()),c=document.createElement('canvas');c.width=bitmap.width;c.height=bitmap.height;
+ const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0);bitmap.close();
+ const pixels=ctx.getImageData(0,0,c.width,c.height);return {width:pixels.width,height:pixels.height,data:pixels.data};
+}
+const elevation=new ElevationSource({load:loadTile,encoding:'terrarium',maxZoom:zoom,attribution:'Copernicus DEM GLO-30 Public (DSM), © European Union / Copernicus'});
+const map=new TerrainMap({location:center,source:{api:'none'},elevation,options:{zoom,grid,tileSize:1000,tileSegments:64,exaggeration:1,imageryZoomOffset:0},material:{color:0x8b9a83,lights:true}});
+const orientedTerrain=new THREE.Group();orientedTerrain.rotation.x=-Math.PI/2;
+const gridCenterX=((grid.minX+grid.maxX)/2-map.center.x)*map.options.tileSize,gridCenterY=(map.center.y-(grid.minY+grid.maxY)/2)*map.options.tileSize;
+orientedTerrain.position.set(-gridCenterX,0,gridCenterY);orientedTerrain.add(map.terrain);scene.add(orientedTerrain);
+const routeLines=[],terrainMeshes=[];
+let exaggeration=4,contourSegmentCount=0,routeArrowCount=0;
+function applyExaggeration(){
+ for(const item of terrainMeshes){const p=item.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,item.base[i]*exaggeration);p.needsUpdate=true;item.geometry.computeVertexNormals();}
+ for(const item of routeLines){const p=item.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,item.base[i]*exaggeration);p.needsUpdate=true;}
+ document.querySelector('#scaleValue').textContent=exaggeration+'×';
+}
+try{
+ await map.init();
+ const manifestResponse=await fetch('../../data/terrain-stage-2/manifest.json');if(!manifestResponse.ok)throw new Error('Processed DEM manifest missing');
+ const manifest=await manifestResponse.json();
+ const loadedTiles=Object.values(map.tileCache).filter(t=>t.loaded);
+ const tileHeights=loadedTiles.map(tile=>{const p=tile.geometry.attributes.position,h=new Float32Array(p.count);for(let i=0;i<p.count;i++)h[i]=p.getZ(i);return {tile,h};});
+ const allHeights=tileHeights.flatMap(x=>Array.from(x.h)),minElevation=Math.min(...allHeights),maxElevation=Math.max(...allHeights);
+ const low=new THREE.Color(0x245b70),mid=new THREE.Color(0xd5a84b),high=new THREE.Color(0xf2eee0);
+ const contourStep=Math.max(2,Math.ceil((maxElevation-minElevation)/12/2)*2);
+ for(const entry of tileHeights){
+  const geometry=entry.tile.geometry,position=geometry.attributes.position,colors=new Float32Array(entry.h.length*3),color=new THREE.Color();
+  for(let i=0;i<entry.h.length;i++){const t=Math.max(0,Math.min(1,(entry.h[i]-minElevation)/Math.max(.001,maxElevation-minElevation)));if(t<.5)color.copy(low).lerp(mid,t*2);else color.copy(mid).lerp(high,(t-.5)*2);colors.set([color.r,color.g,color.b],i*3);}
+  geometry.setAttribute('color',new THREE.BufferAttribute(colors,3));
+  const base=new Float32Array(position.count);for(let i=0;i<base.length;i++)base[i]=position.getZ(i);
+  terrainMeshes.push({geometry,base});
+  entry.tile.mesh.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0,side:THREE.DoubleSide});
+  // Draw real DEM contour isolines over each regular 65×65 terrain tile.
+  const width=Math.round(Math.sqrt(position.count));
+  if(width*width===position.count){
+   const contourPositions=[];
+   const point=(a,b,level)=>{const t=(level-a.z)/(b.z-a.z);return [THREE.MathUtils.lerp(a.x,b.x,t),THREE.MathUtils.lerp(a.y,b.y,t),THREE.MathUtils.lerp(a.z,b.z,t)+3];};
+   for(let level=Math.ceil(minElevation/contourStep)*contourStep;level<maxElevation;level+=contourStep){
+    for(let row=0;row<width-1;row++)for(let col=0;col<width-1;col++){
+     const ids=[row*width+col,row*width+col+1,(row+1)*width+col+1,(row+1)*width+col];
+     const v=ids.map(i=>({x:position.getX(i),y:position.getY(i),z:position.getZ(i)})),cross=[];
+     for(let e=0;e<4;e++){const a=v[e],b=v[(e+1)%4];if((a.z<level&&b.z>=level)||(b.z<level&&a.z>=level))cross.push(point(a,b,level));}
+     if(cross.length>=2){for(let k=0;k+1<cross.length;k+=2)contourPositions.push(...cross[k],...cross[k+1]);}
+    }
+   }
+   if(contourPositions.length){contourSegmentCount+=contourPositions.length/6;const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(contourPositions,3));entry.tile.mesh.add(new THREE.LineSegments(cg,new THREE.LineBasicMaterial({color:0x26343a,transparent:true,opacity:.78})));const contourBase=new Float32Array(cg.attributes.position.count);for(let i=0;i<contourBase.length;i++)contourBase[i]=cg.attributes.position.getZ(i);routeLines.push({geometry:cg,base:contourBase}); }
+  }
+ }
+ function nodeLatLon(id){const m=/^osm-node-(-?\d+\.\d+)_(-?\d+\.\d+)$/.exec(id||'');return m?{lat:+m[1],lon:+m[2]}:null;}
+ function terrainPoint(lat,lon){const p=map.getTerrainPositionSync({lat,lon},{loadTile:false});return p?new THREE.Vector3(p.x,p.y,p.z):null;}
+ function distanceMeters(a,b){const r=6371000,toRad=Math.PI/180,dLat=(b.lat-a.lat)*toRad,dLon=(b.lon-a.lon)*toRad,s=Math.sin(dLat/2)**2+Math.cos(a.lat*toRad)*Math.cos(b.lat*toRad)*Math.sin(dLon/2)**2;return 2*r*Math.asin(Math.sqrt(s));}
+ async function addRoute(url,color,label){
+  const response=await fetch(url);if(!response.ok)throw new Error(label+' route manifest HTTP '+response.status);
+  const route=await response.json(),steps=[...(route.steps||[]),...(route.returnSteps||[])],linePositions=[],up=[],down=[];let count=0,steep=0;
+  for(const step of steps){const a=nodeLatLon(step.fromNodeId),b=nodeLatLon(step.toNodeId);if(!a||!b)continue;const pa=terrainPoint(a.lat,a.lon),pb=terrainPoint(b.lat,b.lon);if(!pa||!pb)continue;
+   linePositions.push(pa.x,pa.y,pa.z,pb.x,pb.y,pb.z);const grade=(pb.z-pa.z)/Math.max(1,distanceMeters(a,b))*100;
+   if(Math.abs(grade)>=2)steep++;(grade>=0?up:down).push(grade);count++;
+  }
+  if(linePositions.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(linePositions,3));const l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color,transparent:true,opacity:.55}));orientedTerrain.add(l);}
+  const gradeText=up.length||down.length?`${label}: ${count} sampled segments; ${steep} segments at ≥2% grade; uphill ${up.length?Math.max(...up).toFixed(1):'—'}% max; downhill ${down.length?Math.min(...down).toFixed(1):'—'}% max.`:`${label}: no route samples.`;
+  return {label,count,steep,gradeText};
+ }
+ const results=await Promise.all([addRoute('../../data/osm/accra-labadi-route.json',0xffc857,'Accra–Labadi'),addRoute('../../data/osm/lapaz-madina-route.json',0x66d9ef,'Lapaz–Madina')]);
+ // Add coloured slope diagnostics as a separate overlay; red arrowheads = uphill direction, blue arrowheads = downhill direction; dark lines = DEM elevation contours.
+ for(const result of results){const routeName=result.label;const route=await (await fetch(routeName==='Accra–Labadi'?'../../data/osm/accra-labadi-route.json':'../../data/osm/lapaz-madina-route.json')).json();const segs=[];for(const step of [...(route.steps||[]),...(route.returnSteps||[])]){const a=nodeLatLon(step.fromNodeId),b=nodeLatLon(step.toNodeId);if(!a||!b)continue;const pa=terrainPoint(a.lat,a.lon),pb=terrainPoint(b.lat,b.lon);if(!pa||!pb)continue;const grade=(pb.z-pa.z)/Math.max(1,distanceMeters(a,b))*100;segs.push({pa,pb,grade});}
+  const arrowPositions=[],arrowColours=[];
+  for(const s of segs){
+   const colour=s.grade>=0?new THREE.Color(0xff3d32):new THREE.Color(0x19b9ff),offset=12,dx=s.pb.x-s.pa.x,dy=s.pb.y-s.pa.y,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;
+   const a=new THREE.Vector3(s.pa.x,s.pa.y,s.pa.z+offset),b=new THREE.Vector3(s.pb.x,s.pb.y,s.pb.z+offset);
+   const mid=new THREE.Vector3((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2),head=36,wing=19,tip=new THREE.Vector3(mid.x+ux*head,mid.y+uy*head,mid.z);
+   const left=new THREE.Vector3(tip.x-ux*head-uy*wing,tip.y-uy*head+ux*wing,tip.z),right=new THREE.Vector3(tip.x-ux*head+uy*wing,tip.y-uy*head-ux*wing,tip.z);
+   arrowPositions.push(a.x,a.y,a.z,b.x,b.y,b.z,tip.x-ux*head,tip.y-uy*head,tip.z,tip.x,tip.y,tip.z,tip.x,tip.y,tip.z,left.x,left.y,left.z,tip.x,tip.y,tip.z,right.x,right.y,right.z);
+   for(let i=0;i<8;i++)arrowColours.push(colour.r,colour.g,colour.b);
+  }
+  if(arrowPositions.length){routeArrowCount+=segs.length;const ag=new THREE.BufferGeometry();ag.setAttribute('position',new THREE.Float32BufferAttribute(arrowPositions,3));ag.setAttribute('color',new THREE.Float32BufferAttribute(arrowColours,3));orientedTerrain.add(new THREE.LineSegments(ag,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:1})));const base=new Float32Array(ag.attributes.position.count);for(let i=0;i<base.length;i++)base[i]=ag.attributes.position.getZ(i);routeLines.push({geometry:ag,base});}
+ }
+ grades.innerHTML=results.map(r=>r.gradeText).join('<br>');document.querySelector('#indicator-status').textContent=`Visible overlays: ${contourSegmentCount.toLocaleString()} contour segments · ${routeArrowCount.toLocaleString()} directional route arrows.`;
+ const cached=Object.values(map.tileCache),loaded=cached.filter(t=>t.loaded).length;if(loaded!==cached.length)throw new Error(`Only ${loaded}/${cached.length} DEM tiles loaded`);
+ status.textContent=`Loaded ${loaded} real elevation tiles.`;
+ detail.textContent=`Copernicus GLO-30 DSM · zoom ${manifest.processing.zoom} · sampled elevation range ${minElevation.toFixed(1)}–${maxElevation.toFixed(1)} m. Relief is vertically exaggerated for inspection only; slope readings are approximate DEM diagnostics, not surveyed road grades.`;
+ document.querySelector('#credits').textContent=map.attributions.join(' · ');
+ applyExaggeration();
+}catch(error){console.error(error);status.textContent='Terrain did not load: '+error.message;detail.textContent='No synthetic fallback is used. '+error.message;}
+const slider=document.querySelector('#exaggeration');slider.addEventListener('input',()=>{exaggeration=Number(slider.value);document.querySelector('#flat').setAttribute('aria-pressed',String(exaggeration===1));document.querySelector('#relief').setAttribute('aria-pressed',String(exaggeration!==1));applyExaggeration();});
+document.querySelector('#flat').addEventListener('click',()=>{exaggeration=1;slider.value='1';document.querySelector('#flat').setAttribute('aria-pressed','true');document.querySelector('#relief').setAttribute('aria-pressed','false');applyExaggeration();});
+document.querySelector('#relief').addEventListener('click',()=>{exaggeration=4;slider.value='4';document.querySelector('#flat').setAttribute('aria-pressed','false');document.querySelector('#relief').setAttribute('aria-pressed','true');applyExaggeration();});
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+</script>
+</body>
+</html>

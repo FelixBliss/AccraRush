@@ -1,0 +1,84 @@
+name: AccraRush Terrain Stage 2
+on:
+  push:
+    branches:
+      - terrain/stage-2-real-accra-dem
+    paths:
+      - "accra-ride/prototypes/terrain-stage-2/**"
+      - ".github/workflows/terrain-stage-2.yml"
+  pull_request:
+    branches: [master]
+    paths:
+      - "accra-ride/prototypes/terrain-stage-2/**"
+      - ".github/workflows/terrain-stage-2.yml"
+concurrency:
+  group: terrain-stage-2-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  real-dem-prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out Stage 2 branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install raster processing dependencies
+        run: python -m pip install -r accra-ride/prototypes/terrain-stage-2/requirements.txt
+      - name: Run Stage 2 unit tests
+        run: python -m unittest discover -s accra-ride/prototypes/terrain-stage-2 -p "test_*.py" -v
+      - name: Acquire Copernicus GLO-30 COG
+        run: |
+          curl --fail --location --retry 3 --retry-delay 3 \
+            "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N05_00_W001_00_DEM/Copernicus_DSM_COG_10_N05_00_W001_00_DEM.tif" \
+            --output /tmp/copernicus-glo30-N05-W001.tif
+          test -s /tmp/copernicus-glo30-N05-W001.tif
+          file /tmp/copernicus-glo30-N05-W001.tif
+      - name: Build real Accra XYZ terrain tiles
+        run: |
+          python accra-ride/prototypes/terrain-stage-2/prepare_dem_tiles.py \
+            --input /tmp/copernicus-glo30-N05-W001.tif \
+            --out accra-ride/data/terrain-stage-2
+      - name: Validate generated manifest and tiles
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("accra-ride/data/terrain-stage-2")
+          manifest = json.loads((root / "manifest.json").read_text())
+          assert manifest["source"]["source_sha256"]
+          assert manifest["processing"]["encoding"].startswith("Mapzen Terrarium")
+          assert manifest["tiles"], "No terrain tiles were generated"
+          for tile in manifest["tiles"]:
+              path = root / tile["path"]
+              assert path.is_file() and path.stat().st_size > 0, path
+          print(f"Validated {len(manifest['tiles'])} real DEM tiles")
+          PY
+      - name: Install browser test dependency
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Serve and inspect the real DEM viewer
+        run: |
+          python -m http.server 4173 --directory accra-ride >/tmp/terrain-stage-2-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:4173/prototypes/terrain-stage-2/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --silent --fail http://127.0.0.1:4173/prototypes/terrain-stage-2/index.html >/dev/null
+          node accra-ride/prototypes/terrain-stage-2/browser-smoke.mjs
+      - name: Upload processed DEM package
+        uses: actions/upload-artifact@v4
+        with:
+          name: accrarush-stage-2-real-dem
+          path: |
+            accra-ride/data/terrain-stage-2/
+            artifacts/terrain-stage-2-real-dem.png
+          if-no-files-found: error

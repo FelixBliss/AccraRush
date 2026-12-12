@@ -1,0 +1,84 @@
+{
+  "processing": {
+    "bounds_wsen": [
+      -0.251,
+      5.558,
+      -0.138,
+      5.6745
+    ],
+    "encoding": "Mapzen Terrarium RGB; elevation_m = R*256 + G + B/256 - 32768",
+    "nodata_policy": "source NoData pixels are encoded as 0 m because three-map-terrain decodes RGB and ignores alpha; verify inland voids and coastline before acceptance",
+    "resampling": "bilinear",
+    "target_crs": "EPSG:3857",
+    "tile_size": 256,
+    "vertical_exaggeration": 1,
+    "zoom": 12
+  },
+  "schema": "accrarush-terrain-stage-2/1",
+  "source": {
+    "horizontal_crs": "EPSG:4326",
+    "model": "DSM; includes surface objects such as vegetation and buildings",
+    "product": "Copernicus DEM GLO-30 Public",
+    "retrieved_at_utc": "2026-12-06T13:54:55.348678+00:00",
+    "source_bounds": [
+      -1.000138888888889,
+      5.0001388888888885,
+      -0.0001388888888889106,
+      6.0001388888888885
+    ],
+    "source_file": "copernicus-glo30-N05-W001.tif",
+    "source_nodata": null,
+    "source_pixel_size": [
+      0.0002777777777777778,
+      0.0002777777777777778
+    ],
+    "source_sha256": "149c3b27ad1009c991ab52d97e38a878dd3fe97a20b583a51e17aacaa0a8634d",
+    "tags": {
+      "AREA_OR_POINT": "Point"
+    },
+    "vertical_reference": "EGM2008 geoid (orthometric height; EPSG:3855), per Copernicus DEM product specification",
+    "vertical_unit": "m"
+  },
+  "tiles": [
+    {
+      "max_elevation_m": 189.36465454101562,
+      "min_elevation_m": 13.577250480651855,
+      "path": "tiles/12/2045/1983.png",
+      "sha256": "add42c12310eba5bee2fe2ba7d90c27d1f3f2e6948d06e1ed8d55c249d5ddd95",
+      "valid_pixels": 65536,
+      "x": 2045,
+      "y": 1983,
+      "z": 12
+    },
+    {
+      "max_elevation_m": 67.95658874511719,
+      "min_elevation_m": 0,
+      "path": "tiles/12/2045/1984.png",
+      "sha256": "5eca833fcac948274a9972d2af7eb1c41de85992aa69330098d6491b0e59657a",
+      "valid_pixels": 65536,
+      "x": 2045,
+      "y": 1984,
+      "z": 12
+    },
+    {
+      "max_elevation_m": 93.56883239746094,
+      "min_elevation_m": 14.617865562438965,
+      "path": "tiles/12/2046/1983.png",
+      "sha256": "f476e78a6b2e637d443f9f327cd18d4cbb41ef710400b0bed07b8dae7dd0287b",
+      "valid_pixels": 65536,
+      "x": 2046,
+      "y": 1983,
+      "z": 12
+    },
+    {
+      "max_elevation_m": 74.24346923828125,
+      "min_elevation_m": 0,
+      "path": "tiles/12/2046/1984.png",
+      "sha256": "7b1c075e14758427d464b7316b265950ccd17930022217d1def31adc9f9f526d",
+      "valid_pixels": 65536,
+      "x": 2046,
+      "y": 1984,
+      "z": 12
+    }
+  ]
+}
