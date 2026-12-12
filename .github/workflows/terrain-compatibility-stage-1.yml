@@ -1,0 +1,70 @@
+name: Terrain Compatibility Stage 1
+
+on:
+  pull_request:
+    paths:
+      - "accra-ride/prototypes/terrain-compatibility-stage-1.html"
+      - ".github/workflows/terrain-compatibility-stage-1.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  terrain-browser-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Serve prototype
+        run: |
+          python3 -m http.server 4173 --directory accra-ride/prototypes > /tmp/terrain-http.log 2>&1 &
+          echo $! > /tmp/terrain-http.pid
+      - name: Verify terrain package, coordinate conversion and WebGL render
+        run: |
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch({
+            headless: true,
+            args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist']
+          });
+          const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+          const errors = [];
+          page.on('pageerror', error => errors.push(error.message));
+          page.on('console', message => {
+            if (message.type() === 'error') errors.push(message.text());
+          });
+          try {
+            await page.goto('http://127.0.0.1:4173/terrain-compatibility-stage-1.html', { waitUntil: 'domcontentloaded' });
+            await page.waitForFunction(() => {
+              const status = document.querySelector('#status')?.textContent || '';
+              return status.startsWith('PASS') || status.startsWith('FAIL');
+            }, { timeout: 60000 });
+            const result = await page.evaluate(() => ({
+              status: document.querySelector('#status')?.textContent,
+              details: document.querySelector('#details')?.textContent,
+              canvasCount: document.querySelectorAll('canvas').length,
+              webgl: (() => {
+                const canvas = document.querySelector('canvas');
+                return !!canvas && !!(canvas.getContext('webgl2') || canvas.getContext('webgl'));
+              })()
+            }));
+            console.log(JSON.stringify({ ...result, errors }, null, 2));
+            if (!result.status?.startsWith('PASS')) throw new Error('Prototype did not pass: ' + result.status);
+            if (result.canvasCount !== 1 || !result.webgl) throw new Error('Expected one WebGL canvas.');
+            if (errors.length) throw new Error('Browser console errors: ' + errors.join(' | '));
+          } finally {
+            await browser.close();
+          }
+          NODE
+      - name: Stop prototype server
+        if: always()
+        run: |
+          if [ -f /tmp/terrain-http.pid ]; then kill "$(cat /tmp/terrain-http.pid)" || true; fi
